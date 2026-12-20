@@ -3,6 +3,7 @@
 > 一个 Windows 上的流氓软件残留清理工具：不调用官方卸载器，按固定工序把 360、2345、腾讯、金山四系 53 款全家桶卸载后留下的安装目录、注册表主键、服务、计划任务、失效右键菜单逐项清干净。删除前先进隔离区保留 7 天可还原，卸载前后各出对比报告。永久免费，引擎开源（C# / .NET 8 / Avalonia）。当前版本 1.4.8.261220.1（2026-12-20）。
 
 - 项目主页（功能、更新日志、各版本下载）：https://a13zhy.github.io/ResidualCleaner/
+- 清理手册：360 卸载后 8 个残留位置与命令：https://a13zhy.github.io/ResidualCleaner/guide-360.html
 - 源码仓库（清理引擎、规则库、CLI）：https://github.com/a13zhy/ResidualCleaner
 - 发布包下载：https://github.com/a13zhy/ResidualCleaner/releases
 - 国内镜像（蓝奏云固定文件夹，提取码 1234）：https://wwbsq.lanzouq.com/b01i61fcvg

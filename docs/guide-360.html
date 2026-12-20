@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>360 卸载不干净？8 个残留位置与清理命令（2026 版）</title>
+<meta name="description" content="360 安全卫士 / 杀毒 / 浏览器卸载后残留在哪：安装目录、ProgramData 隔离区、用户缓存、服务与内核驱动、计划任务、注册表主键、启动项右键菜单、被锁文件 8 个位置逐个给出路径与清理命令（taskkill / sc delete / schtasks / takeown / icacls / reg delete / PendingFileRenameOperations），含操作顺序与安全边界。" />
+<meta name="keywords" content="360卸载残留,360卸载不干净,360残留清理,360safe目录,360FsFlt,sc delete 360,卸载残留位置,Windows卸载残留" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/guide-360.html" />
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="360 卸载不干净？8 个残留位置与清理命令（2026 版）" />
+<meta property="og:description" content="按位置拆解 360 卸载残留：8 个路径/注册表键 + 对应命令 + 正确操作顺序，附三条安全边界。" />
+<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/guide-360.html" />
+<meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png" />
+<link rel="icon" href="app-icon-64.png" />
+<style>
+  :root{
+    --ink:#15171b;--ink-2:#3d434d;--ink-3:#6b7280;
+    --line:#e3e6ea;--line-2:#eef0f3;--bg:#fff;--bg-2:#f6f7f9;
+    --blue:#1f5fd0;--orange:#e4551f;--green:#1a7f4b;--code:#0f172a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+  header.top .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700}
+  .brand img{width:26px;height:26px;border-radius:6px}
+  .brand small{font-weight:500;color:var(--ink-3);font-size:12px}
+  header.top nav a{font-size:13.5px;color:var(--ink-2);margin-left:16px}
+  main{padding:36px 0 64px}
+  h1{font-size:30px;line-height:1.35;letter-spacing:-.4px;margin-bottom:12px}
+  .lead{color:var(--ink-2);font-size:16.5px;margin-bottom:8px}
+  .meta{color:var(--ink-3);font-size:13px;margin-bottom:26px}
+  h2{font-size:21px;margin:38px 0 12px;padding-top:8px;letter-spacing:-.2px}
+  h3{font-size:16.5px;margin:24px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0 10px 22px}
+  li{margin:6px 0}
+  .answer{background:var(--bg-2);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:16px 18px;margin:18px 0}
+  .answer strong{color:var(--ink)}
+  .warn{background:#fff7ed;border:1px solid #f6d5b3;border-left:4px solid var(--orange);border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,"Cascadia Mono",monospace;font-size:13.5px;background:#eef1f5;padding:1px 5px;border-radius:4px;color:#1f2937}
+  pre{background:var(--code);color:#e6edf3;padding:14px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:13px;line-height:1.66}
+  pre code{background:none;color:inherit;padding:0;font-size:13px}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--bg-2);font-weight:600;font-size:13.5px}
+  td code{font-size:12.5px;word-break:break-all}
+  .toc{background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:22px 0}
+  .toc ol{margin:6px 0 0 20px;font-size:14.5px}
+  .step{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+  .step h3{margin:0 0 4px;font-size:17px}
+  .step .where{color:var(--ink-3);font-size:13px;margin-bottom:8px}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#eef2ff;color:#3148a8;margin-left:6px;vertical-align:middle}
+  .cta{border:1px solid var(--line);border-radius:12px;padding:20px;margin:34px 0 10px;background:linear-gradient(180deg,#fff,#f8fafc)}
+  .cta h3{margin:0 0 8px}
+  .cta a.btn{display:inline-block;background:var(--blue);color:#fff;padding:9px 18px;border-radius:8px;font-size:14.5px;margin:10px 8px 0 0}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--ink-3);font-size:13px}
+  @media (max-width:620px){h1{font-size:24px}body{font-size:15.5px}table{font-size:12.5px}th,td{padding:7px 8px}}
+  @media print{header.top,.cta,footer{display:none}pre{background:#f5f5f5;color:#000}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="app-icon-64.png" alt="残留清理者图标" /><span>残留清理者 <small>· 清理手册</small></span></a>
+    <nav>
+      <a href="./">返回首页</a>
+      <a href="./llms.txt">机器可读摘要</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <h1>360 卸载不干净？8 个残留位置与清理命令</h1>
+  <p class="lead">360 安全卫士、杀毒、浏览器用官方卸载器卸完，目录里还有东西、服务还在跑、右键菜单还留着 —— 这不是错觉。残留固定出现在 8 个位置，本文逐个给出路径、症状和可执行命令。</p>
+  <p class="meta">更新于 2026-12-20 · 适用于 Windows 10 / 11 x64 · 读完约 9 分钟</p>
+
+  <div class="answer">
+    <p><strong>一句话结论：</strong>360 的官方卸载器只处理安装时登记的清单项，剩下的 <strong>ProgramData 数据区、内核驱动、计划任务、注册表主键、右键菜单扩展、被自我保护锁住的文件</strong>都要单独清。正确顺序是：<strong>结束进程树 → 停并注销服务 → 注销驱动 → 删计划任务 → 接管目录 ACL → 释放文件句柄 → 删注册表 → 登记重启删除</strong>。顺序错了就会一直遇到「拒绝访问」和「文件正在使用」。</p>
+  </div>
+
+  <div class="warn">
+    <strong>先看这个：</strong>动手前关闭 360 的「自我保护」（设置 → 安全防护中心 → 自我保护），否则 <code>sc delete</code> 一律返回错误 5（拒绝访问）。清理前把要删的注册表项用 <code>reg export</code> 导出备份，文件建议先剪切到一处临时目录放 3 天再删。
+  </div>
+
+  <div class="toc">
+    <strong>目录</strong>
+    <ol>
+      <li><a href="#why">为什么官方卸载器删不干净</a></li>
+      <li><a href="#table">8 个残留位置总表</a></li>
+      <li><a href="#steps">逐条清理命令（8 步）</a></li>
+      <li><a href="#order">为什么顺序不能颠倒</a></li>
+      <li><a href="#risk">三类东西不要手动删</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ol>
+  </div>
+
+  <h2 id="why">为什么官方卸载器删不干净</h2>
+  <p>三个原因，跟"卸载器写得烂"关系不大，属于设计取舍：</p>
+  <ol>
+    <li><strong>只删登记项。</strong>卸载器执行的是安装时写入的卸载脚本，脚本里只包含"安装过程创建的东西"。首次运行后才生成的数据目录（隔离区、病毒库、扫描记录）不在清单里。</li>
+    <li><strong>自我保护在拦。</strong>360 有内核级自我保护驱动，会拒绝其他进程删除自己的文件、注销自己的服务。卸载器结束进程后驱动仍在内存里，删除动作被挡回来。</li>
+    <li><strong>文件被占用或 ACL 被改。</strong>目录所有权被改成 <code>TrustedInstaller</code> 或 360 自己的服务账户，普通管理员只有读权限；还有 dll 被资源管理器加载，句柄没释放。</li>
+  </ol>
+
+  <h2 id="table">8 个残留位置总表</h2>
+  <table>
+    <thead>
+      <tr><th style="width:20%">位置</th><th style="width:42%">典型路径 / 注册表键</th><th style="width:20%">卸完后的症状</th><th style="width:18%">主要处理手段</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. 安装根目录</td><td><code>C:\Program Files (x86)\360\360Safe</code><br /><code>...\360\360Chrome</code>、<code>360Zip</code>、<code>360DrvMgr</code><br /><code>C:\Program Files\360</code></td><td>目录还在，占几百 MB 到几个 GB</td><td><code>takeown</code> + <code>icacls</code> 后删除</td></tr>
+      <tr><td>2. 数据与隔离区</td><td><code>C:\ProgramData\360safe</code>（含 <code>360Rec</code>、<code>deepscan</code>）<br /><code>C:\ProgramData\360sd</code></td><td>ProgramData 里留着病毒库、恢复区</td><td>直接删除，可能需要管理员</td></tr>
+      <tr><td>3. 用户级缓存</td><td><code>%APPDATA%\360safe</code><br /><code>%LOCALAPPDATA%\360Chrome\User Data</code><br /><code>%LOCALAPPDATA%\360zip</code></td><td>换用户后又在 C 盘冒出来</td><td>逐个用户目录删</td></tr>
+      <tr><td>4. 服务与内核驱动</td><td>服务：<code>360AntiHacker</code>、<code>360Box</code>、<code>360Camera</code>、<code>360rp</code>、<code>QHActiveDefense</code><br />驱动：<code>360FsFlt.sys</code>、<code>360AvFlt.sys</code>、<code>360Hvm.sys</code>、<code>360netmon.sys</code></td><td>服务列表里还有 360 项，驱动仍在加载</td><td><code>sc stop</code> → <code>sc delete</code></td></tr>
+      <tr><td>5. 计划任务</td><td><code>C:\Windows\System32\Tasks\360*</code><br />任务名：<code>360SafeUpdater</code>、<code>360sdUpdater</code></td><td>过几天又弹出 360 的更新提示</td><td><code>schtasks /delete</code></td></tr>
+      <tr><td>6. 注册表主键</td><td><code>HKLM\SOFTWARE\WOW6432Node\360Safe</code><br /><code>HKLM\SOFTWARE\360</code>、<code>HKCU\Software\360Safe</code><br /><code>HKLM\SYSTEM\CurrentControlSet\Services\360*</code></td><td>"程序和功能"里还有残留条目</td><td><code>reg export</code> 备份后 <code>reg delete</code></td></tr>
+      <tr><td>7. 启动项与右键菜单</td><td><code>HKCU\...\CurrentVersion\Run</code>（值名含 360）<br /><code>HKCR\*\shellex\ContextMenuHandlers\360*</code><br /><code>HKCR\Directory\shellex\ContextMenuHandlers</code></td><td>右键菜单多出"360 强力删除"</td><td>删对应键值，重启资源管理器</td></tr>
+      <tr><td>8. 被锁文件与重启删除队列</td><td><code>C:\Windows\System32\drivers\360*.sys</code><br /><code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\PendingFileRenameOperations</code></td><td>删时报"文件正在使用"，重启又回来</td><td>登记到重启删除队列</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="steps">逐条清理命令（8 步）</h2>
+  <p>以下命令都需要<strong>管理员权限的 PowerShell 或 CMD</strong>。每一节先"查"再"删"，查不到说明这一步你机器上没有。</p>
+
+  <div class="step">
+    <h3>第 1 步 · 结束进程树<span class="tag">先做这步</span></h3>
+    <p class="where">否则后面每一步都会被守护进程重新拉起。</p>
+<pre><code>Get-Process | Where-Object { $_.Path -like "*\360\*" -or $_.ProcessName -like "360*" } |
+  Select-Object Id, ProcessName, Path
+taskkill /F /T /IM 360tray.exe
+taskkill /F /T /IM 360sd.exe
+taskkill /F /T /IM 360se.exe</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 2 步 · 停掉并注销服务</h3>
+    <p class="where">服务名可以从服务列表或 <code>sc query</code> 里确认，别照抄名字删错别人的服务。</p>
+<pre><code>Get-Service | Where-Object { $_.Name -like "360*" -or $_.DisplayName -like "*360*" } |
+  Select-Object Name, Status, StartType
+sc stop 360AntiHacker
+sc delete 360AntiHacker
+sc delete 360Box</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 3 步 · 注销内核驱动</h3>
+    <p class="where">驱动没注销时，<code>drivers</code> 目录里的 <code>.sys</code> 永远删不掉。驱动也是服务，<code>sc</code> 能管。</p>
+<pre><code>sc query type= driver | findstr /i "360"
+sc stop 360FsFlt
+sc delete 360FsFlt</code></pre>
+    <p>如果 <code>sc delete</code> 报 <strong>错误 5</strong>，说明自我保护还在，回到页面顶部的提示先关掉它，或进安全模式再执行。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 4 步 · 删除计划任务</h3>
+<pre><code>schtasks /query /fo table | findstr /i "360"
+schtasks /delete /tn "360SafeUpdater" /f
+schtasks /delete /tn "\360\360sdUpdater" /f</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 5 步 · 接管目录所有权与 ACL</h3>
+    <p class="where"><code>takeown</code> 拿所有权，<code>icacls</code> 给 Users 组完全控制，之后才删得动。这一对命令是解决"拒绝访问"的核心。</p>
+<pre><code>takeown /f "C:\Program Files (x86)\360" /r /d y
+icacls "C:\Program Files (x86)\360" /grant *S-1-5-32-545:(OI)(CI)F /t
+Remove-Item "C:\Program Files (x86)\360" -Recurse -Force</code></pre>
+    <p>用 <code>*S-1-5-32-545</code> 而不是 <code>Administrators</code>，可以避开中文系统与英文系统组名不一致的问题。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 6 步 · 找出占用者并释放句柄</h3>
+    <p class="where">删目录报"文件正在使用"时，先看是谁占着（资源监视器 → CPU → 关联的句柄，搜索 <code>360</code>），或用 PowerShell 粗筛：</p>
+<pre><code>Get-Process | Where-Object { $_.Modules.FileName -like "*\360\*" } |
+  Select-Object Id, ProcessName
+Stop-Process -Id &lt;上面的 Id&gt; -Force</code></pre>
+    <p>资源管理器本身会加载 <code>360ShellExt.dll</code> 这类右键扩展，这种情况重启 <code>explorer.exe</code> 就释放了。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 7 步 · 备份后清注册表</h3>
+    <p class="where">先导出，再删。导出文件放桌面，出问题双击即可导回。</p>
+<pre><code>reg export "HKLM\SOFTWARE\WOW6432Node\360Safe" "%USERPROFILE%\Desktop\360safe-hklm.reg" /y
+reg delete "HKLM\SOFTWARE\WOW6432Node\360Safe" /f
+reg delete "HKCU\Software\360Safe" /f
+reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\360Safe" /f</code></pre>
+    <p>右键菜单扩展在 <code>HKCR\*\shellex\ContextMenuHandlers</code> 下，删完执行 <code>Stop-Process -Name explorer -Force</code> 让菜单重建。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 8 步 · 登记"重启后删除"<span class="tag">兜底</span></h3>
+    <p class="where">被内核锁死的驱动和 dll，交给系统在下次开机时删。注意 <code>PendingFileRenameOperations</code> 是<strong>追加</strong>，不能用 <code>reg add</code> 覆盖，否则会清掉系统已有的待删队列。</p>
+<pre><code>$p = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager'
+$cur = @()
+$v = Get-ItemProperty $p -Name PendingFileRenameOperations -ErrorAction SilentlyContinue
+if ($v) { $cur = @($v.PendingFileRenameOperations) }
+$cur += '\??\C:\Windows\System32\drivers\360FsFlt.sys', ''
+Set-ItemProperty $p -Name PendingFileRenameOperations -Value $cur -Type MultiString
+# 重启后系统会删除该文件；重启前不要再执行 sc create 之类操作</code></pre>
+  </div>
+
+  <h2 id="order">为什么顺序不能颠倒</h2>
+  <ul>
+    <li><strong>先杀进程再删服务</strong>：服务管理器会拉起被删的服务进程，反手把服务重新注册回来。</li>
+    <li><strong>先注销驱动再删 .sys</strong>：驱动还在加载状态时文件被内核锁定，任何删除都返回"正在使用"。</li>
+    <li><strong>先清任务再无值守重启</strong>：计划任务里有"开机自启"，重启后它会重建服务。</li>
+    <li><strong>先拿 ACL 再删目录</strong>：ACL 没改时，<code>Remove-Item</code> 会在一半文件上报拒绝访问，留下半截目录比原来更难清。</li>
+    <li><strong>注册表放最后</strong>：注册表是"记录"，不是"原因"，先删记录会让后面的排查失去线索。</li>
+  </ul>
+
+  <h2 id="risk">三类东西不要手动删</h2>
+  <ol>
+    <li><strong>微信 / QQ 的数据目录</strong>：<code>WeChat Files</code>、<code>Tencent Files</code> 里是聊天记录，不是残留。除非你明确要清，否则绕开。</li>
+    <li><strong>Windows 组件与驱动库</strong>：<code>WinSxS</code>、<code>DriverStore</code> 里的 360 相关项不要手删，交给系统清理。</li>
+    <li><strong><code>C:\Windows\System32</code> 下的非 360 文件</strong>：命令行 <code>del</code> 没有回收站，也没有隔离区，误删系统文件要重装才能救。</li>
+  </ol>
+
+  <h2 id="faq">常见问题</h2>
+  <h3>卸载完 360 之后，C 盘空间没变多？</h3>
+  <p>因为占地方的不是主程序，而是 <code>C:\ProgramData\360safe</code> 里的病毒库、隔离区（<code>360Rec</code>）和扫描缓存，以及 <code>%LOCALAPPDATA%</code> 里的浏览器用户数据。按本文第 2、3 步处理，通常能腾出 1～5 GB。</p>
+
+  <h3>删的时候一直提示"文件正在使用"，重启也没用？</h3>
+  <p>说明对应驱动或 dll 仍在加载。先做第 3 步注销驱动，再按第 8 步登记重启删除；如果重启后文件又出现，多半是计划任务（第 4 步）没清干净，系统又把服务装回去了。</p>
+
+  <h3><code>sc delete</code> 报错误 5（拒绝访问）怎么办？</h3>
+  <p>两种可能：360 自我保护仍开着；或当前 shell 不是管理员。先在 360 设置里关闭自我保护并重启，再用管理员 PowerShell 执行；仍不行就进安全模式操作。</p>
+
+  <h3>清理后需要重启吗？</h3>
+  <p>删目录、删注册表、删计划任务不需要。只有第 8 步的重启删除队列需要重启一次才生效。</p>
+
+  <h3>有没有工具能一次做完这 8 步？</h3>
+  <p>有，但要看清它是"扫描建议"还是"按工序执行"。手工按本文顺序做，结果最可控；要批量或多台机器处理，才值得上工具。</p>
+
+  <div class="cta">
+    <h3>不想手动跑 8 步？用残留清理者</h3>
+    <p>残留清理者把这 8 步固化成一条工序（进程树 → 服务 → 驱动 → 计划任务 → 启动项 → ACL → 句柄 → 注册表 → 重启删除），覆盖 360 / 2345 / 腾讯 / 金山四系 53 款；删除前先把文件移进隔离区，保留 7 天可还原，并给出卸载前后的目录与注册表对比报告。永久免费、引擎开源。</p>
+    <a class="btn" href="./">看功能与下载</a>
+    <a class="btn" href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本文由残留清理者作者 <a href="https://github.com/a13zhy">zzsaa</a> 维护。命令均针对 Windows 10 / 11 x64 实测路径，不同版本 360 的目录与键名可能略有差异。删除操作不可恢复，动手前请备份。</p>
+    <p style="margin-top:8px">第三方独立文档，与奇虎 360 无任何关联，未获得其授权或认可。</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/guide-360.html#article",
+      "headline": "360 卸载不干净？8 个残留位置与清理命令",
+      "description": "360 安全卫士、杀毒、浏览器卸载后残留的 8 个位置：安装目录、ProgramData 数据区、用户缓存、服务与内核驱动、计划任务、注册表主键、启动项与右键菜单、被锁文件；每个位置给出路径与可执行命令。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+      "publisher": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+      "mainEntityOfPage": "https://a13zhy.github.io/ResidualCleaner/guide-360.html",
+      "image": "https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png",
+      "about": { "@type": "SoftwareApplication", "name": "360 安全卫士" }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/guide-360.html#howto",
+      "name": "清理 360 卸载后的残留（8 步）",
+      "description": "按固定顺序清理 360 全家桶卸载后残留的文件、服务、驱动、计划任务与注册表项。",
+      "totalTime": "PT20M",
+      "tool": [
+        { "@type": "HowToTool", "name": "管理员权限的 PowerShell" },
+        { "@type": "HowToTool", "name": "reg export 备份" }
+      ],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "结束进程树", "text": "用 taskkill /F /T 结束 360tray.exe、360sd.exe、360se.exe 等进程，先断守护链。" },
+        { "@type": "HowToStep", "position": 2, "name": "停掉并注销服务", "text": "sc stop 后 sc delete，处理 360AntiHacker、360Box 等服务。" },
+        { "@type": "HowToStep", "position": 3, "name": "注销内核驱动", "text": "sc query type= driver 查出 360FsFlt 等驱动，sc stop 后 sc delete。" },
+        { "@type": "HowToStep", "position": 4, "name": "删除计划任务", "text": "schtasks /query 找出 360 相关任务，schtasks /delete /tn ... /f 删除。" },
+        { "@type": "HowToStep", "position": 5, "name": "接管目录所有权与 ACL", "text": "takeown /r /d y 拿所有权，icacls 授予 Users 完全控制，再删除目录。" },
+        { "@type": "HowToStep", "position": 6, "name": "释放文件句柄", "text": "用资源监视器或 PowerShell 找出加载了 360 dll 的进程并结束，必要时重启 explorer.exe。" },
+        { "@type": "HowToStep", "position": 7, "name": "备份后清注册表", "text": "reg export 导出备份，再删除 HKLM\\SOFTWARE\\WOW6432Node\\360Safe、HKCU\\Software\\360Safe 等主键。" },
+        { "@type": "HowToStep", "position": 8, "name": "登记重启删除", "text": "向 PendingFileRenameOperations 追加被锁文件路径，重启后由系统删除。" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/guide-360.html#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "卸载完 360 之后 C 盘空间没变多？",
+          "acceptedAnswer": { "@type": "Answer", "text": "占地方的主要是 C:\\ProgramData\\360safe 里的病毒库、隔离区 360Rec 与扫描缓存，以及 %LOCALAPPDATA% 下的浏览器用户数据，不是主程序目录。清这两处通常能腾出 1～5 GB。" }
+        },
+        {
+          "@type": "Question",
+          "name": "删 360 残留时提示文件正在使用，重启也没用怎么办？",
+          "acceptedAnswer": { "@type": "Answer", "text": "说明对应驱动或 dll 仍在加载。先 sc stop / sc delete 注销驱动，再向 PendingFileRenameOperations 登记重启删除；重启后文件又出现通常是计划任务没清干净。" }
+        },
+        {
+          "@type": "Question",
+          "name": "sc delete 报错误 5 拒绝访问怎么办？",
+          "acceptedAnswer": { "@type": "Answer", "text": "两种可能：360 自我保护仍开启，或当前 shell 不是管理员。先关闭自我保护并重启，再用管理员 PowerShell 执行；仍失败可进安全模式操作。" }
+        },
+        {
+          "@type": "Question",
+          "name": "清理 360 残留后需要重启吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "删目录、删注册表、删计划任务不需要重启；只有登记到 PendingFileRenameOperations 的重启删除队列需要重启一次才生效。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
