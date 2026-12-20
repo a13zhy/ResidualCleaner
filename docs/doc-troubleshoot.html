@@ -127,6 +127,8 @@
       <li><a href="#review">评价区发不出去</a></li>
       <li><a href="#where">日志和报告在哪</a></li>
       <li><a href="#report">怎么提一个问题</a></li>
+      <li><a href="#rm">怎么找出占用者</a></li>
+      <li><a href="#err">错误码对照</a></li>
     </ul>
   </aside>
 
@@ -250,6 +252,41 @@ Get-ChildItem "$env:LOCALAPPDATA\ResidualCleaner\reports" -Directory |
     <blockquote>
       <p>"清不掉"这种描述没法定位。"日志第 137 行说拒绝访问，路径是 xxx，我以管理员运行过"——这种一句就够。</p>
     </blockquote>
+
+    <h2 id="rm">它怎么找出占用者</h2>
+    <p>路径被占用时，日志会写"被 xxxx.exe 占用"。这个结论不是猜的，走的是 Windows 自带的 Restart Manager：把路径登记进去，系统反查持有句柄的进程。所以不需要装 Sysinternals 那一套工具。</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>ForceRemove.cs · 调用链</div>
+      <pre><code>RmStartSession      → 开会话
+RmRegisterResources → 登记要删的路径
+RmGetList           → 拿到占用进程 PID 与名称
+RmEndSession        → 关会话</code></pre>
+    </div>
+    <p>拿到 PID 之后才决定下一步：能结束的进程先结束（同用户、非系统关键进程），属于服务或驱动的转去停服务。停不掉就落到"待重启删除"，不会硬删。</p>
+    <div class="callout">
+      <div class="ic">i</div>
+      <div>
+        <b class="t">为什么有时报的是"未找到占用者"</b>
+        <p>Restart Manager 只认文件句柄。目录被某进程设为当前工作目录、或被内存映射文件间接引用时，它可能查不出来。这种情况下删目录会报共享冲突，但说不出是谁——日志里就是错误码 32，不是程序偷懒。</p>
+      </div>
+    </div>
+
+    <h2 id="err">错误码对照</h2>
+    <p>日志里的失败行带 Windows 错误码，对照这张表就知道该怎么处理，不用去猜。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:12%">错误码</th><th style="width:26%">含义</th><th style="width:32%">常见原因</th><th style="width:30%">处理</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>找不到文件</td><td>已被别的操作删掉</td><td>忽略，属正常</td></tr>
+          <tr><td>3</td><td>找不到路径</td><td>父目录已消失</td><td>忽略</td></tr>
+          <tr><td>5</td><td>拒绝访问</td><td>权限不足、目录被 ACL 锁死</td><td>用"超级提权"接管所有权，或管理员重开</td></tr>
+          <tr><td>32</td><td>共享冲突</td><td>有进程正打开这个文件</td><td>先结束占用进程，或重启后再清</td></tr>
+          <tr><td>33</td><td>锁定冲突</td><td>文件被独占锁</td><td>同上</td></tr>
+          <tr><td>303</td><td>删除挂起</td><td>已经登记删除，等待句柄释放</td><td>不用管，会自动消失</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>顺序建议：先看 5，再看 32/33。5 是权限问题，重试多少次都一样，必须换权限；32/33 是时序问题，等或结束进程就行。把 5 当成 32 反复重试，是最常见的白费功夫。</p>
 
     <div class="promo">
       <div class="k">如果这篇没解决</div>

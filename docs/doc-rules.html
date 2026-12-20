@@ -125,7 +125,9 @@
       <li><a href="#fields">九个字段</a></li>
       <li><a href="#sample">一条真实规则</a></li>
       <li><a href="#update">怎么更新</a></li>
+      <li><a href="#merge">和内置清单怎么合并</a></li>
       <li><a href="#add">自己加一条</a></li>
+      <li><a href="#self">写完怎么自测</a></li>
       <li><a href="#warn">写错的后果</a></li>
     </ul>
   </aside>
@@ -198,6 +200,31 @@
     </div>
     <p>注意 <code>dirs</code> 里的反斜杠要写两个。JSON 里单个 <code>\</code> 是转义符，写错整个文件就解析失败。</p>
 
+    <h2 id="merge">远端规则和内置清单怎么合并</h2>
+    <p>程序里有两份东西：一份是编译进去的内置清单（认出哪款软件、键名是什么），另一份是 <code>apps.json</code> 里的特征（目录、服务、任务、注册表、进程）。运行时先加载内置清单，再把规则逐条应用上去。</p>
+    <p>合并是按字段做并集，一个软件有七个字段会被追加，重复的跳过：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:22%">字段</th><th style="width:38%">追加什么</th><th style="width:40%">典型例子</th></tr></thead>
+        <tbody>
+          <tr><td><code>dirs</code></td><td>目录，写之前会展开环境变量</td><td><code>%ProgramData%\360safe\deepscan</code></td></tr>
+          <tr><td><code>services</code></td><td>服务名</td><td><code>360Antivirus</code></td></tr>
+          <tr><td><code>tasks</code></td><td>计划任务名</td><td><code>360安全卫士极速版</code></td></tr>
+          <tr><td><code>processes</code></td><td>进程名</td><td><code>360se6.exe</code></td></tr>
+          <tr><td><code>regs</code></td><td>注册表键路径</td><td><code>HKLM\SOFTWARE\WOW6432Node\DriverGenius</code></td></tr>
+          <tr><td><code>shortcuts</code></td><td>快捷方式名</td><td>开始菜单里的条目</td></tr>
+          <tr><td><code>keywords</code></td><td>关键词</td><td>没有固定路径时兜底用</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>关键点：<b>合并只增不减</b>。远端某条规则少写了两个目录，内置清单里原有的不会因此消失；反过来，远端新加的目录会立刻生效。</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 看这次合并加了多少</div>
+      <pre><code>rc rules
+# 规则库 v8，附加特征 N 条，远端 https://raw.githubusercontent.com/...</code></pre>
+    </div>
+    <p>"附加特征 N 条"就是这个差值：当前加载后，从 <code>apps.json</code> 里真正新增了多少条特征，已经在内置清单里的不重复计数。这个数字长期不涨，说明规则库对你的机器没什么新东西。</p>
+
     <h2 id="update">怎么更新</h2>
     <p>远端地址固定，程序只认这一个：</p>
     <div class="codeblock">
@@ -246,6 +273,47 @@ $p.apps += [pscustomobject]@{
 }
 $p | ConvertTo-Json -Depth 8 | Set-Content $f -Encoding UTF8
 (Get-Item $f).IsReadOnly = $true</code></pre>
+    </div>
+
+    <h2 id="self">写完怎么自测</h2>
+    <p>规则写错最怕的是"看起来生效了，其实一条都没命中"。按这个顺序验，每步都能看出问题出在哪一层：</p>
+    <div class="step">
+      <span class="n">1</span>
+      <h3>确认文件被读进去了</h3>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+        <pre><code>rc rules</code></pre>
+      </div>
+      <p>版本号必须是你改后的 <code>version</code>。还是旧号说明文件没被读到——多数是 JSON 语法错，或者存成了带 BOM 的编码以外的格式。</p>
+    </div>
+    <div class="step">
+      <span class="n">2</span>
+      <h3>确认能扫出条目</h3>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+        <pre><code>rc scan --size
+# 只看你新加的那条
+rc scan | Select-String '示例软件'</code></pre>
+      </div>
+      <p>条目数不为 0 才算路径写对了。0 条通常有三种原因：路径在这个系统上不存在、环境变量名写错、反斜杠转义写错。</p>
+    </div>
+    <div class="step">
+      <span class="n">3</span>
+      <h3>预览一遍，看清单对不对</h3>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+        <pre><code>rc clean --app=示例键名</code></pre>
+      </div>
+      <p>不带 <code>--yes</code> 只打印。逐行看"类型 + 标签 + 体积"，确认没有把不该删的目录带进来，再决定要不要真跑。</p>
+    </div>
+    <div class="step">
+      <span class="n">4</span>
+      <h3>看日志确认工序走完</h3>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+        <pre><code>Get-Content "$env:LOCALAPPDATA\ResidualCleaner\cleaner.log" -Tail 40</code></pre>
+      </div>
+      <p>每条操作一行，失败会带原因。到这一步还剩问题，就不是规则的问题了，去第 8 篇按现象查。</p>
     </div>
 
     <h2 id="warn">写错的后果</h2>

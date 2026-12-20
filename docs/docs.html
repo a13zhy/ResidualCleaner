@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文档专区 · 残留清理者 ResidualCleaner</title>
-<meta name="description" content="残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、功能应用清单、以及各类疑难问题的排查。">
+<meta name="description" content="残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、功能应用清单、四系残留路径速查表，以及各类疑难问题的排查。全站支持搜索。">
 <link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/docs.html">
 <link rel="stylesheet" href="doc.css">
 <script type="application/ld+json">
@@ -13,7 +13,7 @@
   "@type": "CollectionPage",
   "@id": "https://a13zhy.github.io/ResidualCleaner/docs.html#collection",
   "name": "文档专区",
-  "description": "残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、功能应用清单、以及各类疑难问题的排查。",
+  "description": "残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、功能应用清单、四系残留路径速查表，以及各类疑难问题的排查。全站支持搜索。",
   "inLanguage": "zh-CN",
   "url": "https://a13zhy.github.io/ResidualCleaner/docs.html",
   "datePublished": "2026-12-20",
@@ -76,10 +76,16 @@
         "position": 8,
         "url": "https://a13zhy.github.io/ResidualCleaner/doc-troubleshoot.html",
         "name": "疑难排查"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "url": "https://a13zhy.github.io/ResidualCleaner/doc-paths.html",
+        "name": "四系残留路径速查表"
       }
     ],
     "@type": "ItemList",
-    "numberOfItems": 8
+    "numberOfItems": 9
   }
 }
 </script>
@@ -87,7 +93,7 @@
 <meta property="og:site_name" content="残留清理者" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="文档专区 · 残留清理者 ResidualCleaner" />
-<meta property="og:description" content="残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、功能应用清单、以及各类疑难问题的排查。" />
+<meta property="og:description" content="残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、功能应用清单、四系残留路径速查表，以及各类疑难问题的排查。全站支持搜索。" />
 <meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/docs.html" />
 <meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/shots/home.png" />
 <meta property="og:image:width" content="1120" />
@@ -95,7 +101,7 @@
 <meta property="og:image:alt" content="残留清理者文档专区" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="文档专区 · 残留清理者 ResidualCleaner" />
-<meta name="twitter:description" content="残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、功能应用清单、以及各类疑难问题的排查。" />
+<meta name="twitter:description" content="残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、功能应用清单、四系残留路径速查表，以及各类疑难问题的排查。全站支持搜索。" />
 <meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/shots/home.png" />
 <script type="application/ld+json">
 {
@@ -136,7 +142,7 @@
   <div class="hero-in">
     <p class="eyebrow">文档专区</p>
     <h1>把这个工具用到底，而不是点完就忘</h1>
-    <p class="lead">八篇正篇讲清楚软件本身怎么用、为什么这么设计；三篇手册讲不装软件时怎么手删。有代码块的地方都能一键复制。</p>
+    <p class="lead">九篇正篇讲清楚软件本身怎么用、为什么这么设计，三篇手册讲不装软件时怎么手删。右上角搜索框能搜全站正文，按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd>+<kbd>K</kbd> 随时唤出。</p>
     <div class="hero-meta">
       <span class="chip">当前版本 <b>1.4.8</b></span>
       <span class="chip">规则库 <b>v8</b> · 29 条</span>
@@ -174,10 +180,10 @@
         <div class="foot"><em>6 节</em><em>含界面图</em></div>
       </a>
 
-      <a class="card" href="doc-scan.html" data-search="扫描 清理 原理 七类 条目 进程 服务 计划任务 目录 文件 注册表 快捷方式 用户数据">
+      <a class="card" href="doc-scan.html" data-search="扫描 清理 原理 八类 条目 进程 服务 计划任务 目录 文件 注册表 快捷方式 用户数据">
         <div class="no">02 · 原理</div>
         <h3>扫描到底扫了什么，清理按什么顺序</h3>
-        <p>七类条目的定义、固定的删除工序、什么算"用户数据"因此默认不删、以及体积是怎么算出来的。</p>
+        <p>八类条目的定义、固定的删除工序、什么算"用户数据"因此默认不删、以及体积是怎么算出来的。</p>
         <div class="foot"><em>5 节</em><em>含代码</em></div>
       </a>
 
@@ -221,6 +227,13 @@
         <h3>清不掉、扫不到、被拦了</h3>
         <p>目录被占用、拒绝访问、杀软误报、扫描 0 项、主页一直"准备中"——按现象找原因，附日志与报告的位置。</p>
         <div class="foot"><em>8 节</em><em>含命令</em></div>
+      </a>
+
+      <a class="card" href="doc-paths.html" data-search="速查 路径 表 360safe ProgramData AppData 服务名 计划任务 进程 2345 腾讯 金山 WPS 删除顺序 自查 命令">
+        <div class="no">09 · 速查</div>
+        <h3>四系残留路径速查表</h3>
+        <p>360、2345、腾讯、金山四系卸完之后还剩什么：目录、服务名、计划任务、进程逐条列，附自查命令与删除顺序。</p>
+        <div class="foot"><em>8 节</em><em>29 条规则</em></div>
       </a>
 
     </div>

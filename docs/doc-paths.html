@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>四系残留路径速查表 · 残留清理者文档</title>
+<meta name="description" content="360、2345、腾讯、金山四系软件卸载后的残留路径速查：安装目录、数据目录、服务名、计划任务、进程名逐条列出，全部来自规则库 v8 的实际登记项，附自查命令与删除顺序。" />
+<meta name="keywords" content="360残留路径,2345残留目录,腾讯残留,金山残留,WPS残留,360safe目录,ProgramData 残留,卸载残留路径" />
+<meta name="theme-color" content="#0f1115" />
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-paths.html" />
+<link rel="icon" href="app-icon-64.png" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:site_name" content="残留清理者" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="四系残留路径速查表 · 残留清理者文档" />
+<meta property="og:description" content="360、2345、腾讯、金山四系软件卸载后的残留路径速查，附自查命令与删除顺序。" />
+<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/doc-paths.html" />
+<meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/shots/home.png" />
+<meta property="og:image:width" content="1120" />
+<meta property="og:image:height" content="791" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="四系残留路径速查表 · 残留清理者文档" />
+<meta name="twitter:description" content="360、2345、腾讯、金山四系软件卸载后的残留路径速查，附自查命令与删除顺序。" />
+<meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/shots/home.png" />
+<link rel="stylesheet" href="doc.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://a13zhy.github.io/ResidualCleaner/doc-paths.html#article",
+  "headline": "四系残留路径速查表",
+  "name": "四系残留路径速查表 · 残留清理者文档",
+  "description": "360、2345、腾讯、金山四系软件卸载后的残留路径速查：安装目录、数据目录、服务名、计划任务、进程名逐条列出，附自查命令与删除顺序。",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/doc-paths.html",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://a13zhy.github.io/ResidualCleaner/doc-paths.html" },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "image": "https://a13zhy.github.io/ResidualCleaner/shots/home.png",
+  "articleSection": "速查",
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+  "publisher": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+  "isPartOf": { "@type": "WebSite", "@id": "https://a13zhy.github.io/ResidualCleaner/#website", "name": "残留清理者 ResidualCleaner" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "残留清理者", "item": "https://a13zhy.github.io/ResidualCleaner/" },
+    { "@type": "ListItem", "position": 2, "name": "文档专区", "item": "https://a13zhy.github.io/ResidualCleaner/docs.html" },
+    { "@type": "ListItem", "position": 3, "name": "四系残留路径速查表", "item": "https://a13zhy.github.io/ResidualCleaner/doc-paths.html" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">速查 · 第 9 篇</p>
+    <h1>四系残留路径速查表</h1>
+    <p class="lead">下面这些路径、服务名、任务名，全部来自内置规则库 v8 里实际登记的条目。要找某个软件卸完还剩什么，先在这张表里定位，再去机器上核对。</p>
+    <div class="hero-meta">
+      <span class="chip">规则库 <b>v8</b></span>
+      <span class="chip">覆盖 <b>29 条</b> 规则</span>
+      <span class="chip">适配 <b>四系 53 款</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="toc">
+    <h4>本篇目录</h4>
+    <ul>
+      <li><a href="#how">怎么用这张表</a></li>
+      <li><a href="#s360">360 系</a></li>
+      <li><a href="#s2345">2345 系</a></li>
+      <li><a href="#sqq">腾讯系</a></li>
+      <li><a href="#sks">金山系</a></li>
+      <li><a href="#self">规则里没有的软件怎么查</a></li>
+      <li><a href="#order">删除顺序</a></li>
+      <li><a href="#bound">哪些不能删</a></li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+
+    <h2 id="how">怎么用这张表</h2>
+    <p>表的每一行是一个规则项，对应一个软件或软件的一个组件。路径里出现的 <code>%ProgramFiles(x86)%</code>、<code>%ProgramData%</code> 这类写法是环境变量，粘到资源管理器地址栏或命令行里会自动展开。</p>
+    <p>先看路径存不存在，再看服务、计划任务、进程。四者里只要还有一项活着，删掉目录也会被重新建回来——这不是玄学，是驻留进程或计划任务在恢复。</p>
+
+    <div class="callout warn">
+      <span class="ic">!</span>
+      <div>
+        <span class="t">表里是规则库登记项，不是全盘清单</span>
+        <p>同一款软件的不同版本、不同安装方式，实际路径会有出入。核对时以机器上真实存在为准，表的作用是帮你缩小范围。</p>
+      </div>
+    </div>
+
+    <h2 id="s360">360 系</h2>
+    <table>
+      <thead>
+        <tr><th style="width:16%">规则项</th><th style="width:44%">目录 / 数据位置</th><th style="width:40%">服务 · 任务 · 进程</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>360 安全卫士</td>
+          <td><code>%ProgramFiles(x86)%\360\360Safe\deepscan</code><br /><code>%ProgramData%\360safe\deepscan</code></td>
+          <td>服务 <code>360Antivirus</code><br />任务 <code>360安全卫士极速版</code></td>
+        </tr>
+        <tr>
+          <td>360 安全浏览器</td>
+          <td><code>%APPDATA%\360se6</code><br /><code>%LOCALAPPDATA%\360Chrome\Chrome\Application</code></td>
+          <td>进程 <code>360se6.exe</code></td>
+        </tr>
+        <tr>
+          <td>360 极速浏览器</td>
+          <td><code>%LOCALAPPDATA%\360ChromeX\Chrome\Application</code></td>
+          <td>进程 <code>360ChromeX.exe</code></td>
+        </tr>
+        <tr>
+          <td>360 压缩</td>
+          <td><code>%LOCALAPPDATA%\360zip</code><br /><code>%APPDATA%\360zip</code></td>
+          <td>进程 <code>360zip.exe</code> / <code>360ZIP.exe</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>360 系最容易漏的是 <code>%ProgramData%\360safe</code> 里的病毒库和隔离区（<code>360Rec</code>），体积通常比主程序大。主程序卸掉后这个目录不会自己消失，几百 MB 到几 GB 都见过。</p>
+
+    <h2 id="s2345">2345 系</h2>
+    <table>
+      <thead>
+        <tr><th style="width:18%">规则项</th><th style="width:48%">目录 / 数据位置</th><th style="width:34%">进程</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2345 浏览器</td>
+          <td><code>%LOCALAPPDATA%\2345Explorer\User Data</code><br /><code>%ProgramData%\2345\2345Explorer</code><br /><code>%APPDATA%\2345Explorer</code></td>
+          <td><code>2345Explorer.exe</code><br /><code>2345ExplorerHelper.exe</code></td>
+        </tr>
+        <tr>
+          <td>2345 好压</td>
+          <td><code>%APPDATA%\2345Haozip</code><br /><code>%LOCALAPPDATA%\2345Haozip</code></td>
+          <td><code>HaoZip.exe</code> / <code>HaoZipC.exe</code></td>
+        </tr>
+        <tr>
+          <td>2345 加速浏览器</td>
+          <td><code>%ProgramData%\2345\2345Chrome</code><br /><code>%APPDATA%\2345Chrome</code></td>
+          <td><code>2345Chrome.exe</code></td>
+        </tr>
+        <tr>
+          <td>2345 影视大全</td>
+          <td><code>%ProgramFiles(x86)%\2345Soft\2345Video</code><br /><code>%LOCALAPPDATA%\2345Video</code> / <code>%APPDATA%\2345Video</code></td>
+          <td><code>2345Video.exe</code> / <code>2345YS.exe</code></td>
+        </tr>
+        <tr>
+          <td>2345 天气王</td>
+          <td><code>%ProgramFiles(x86)%\2345Soft\2345Weather</code><br /><code>%LOCALAPPDATA%\2345Weather</code> / <code>%APPDATA%\2345Weather</code></td>
+          <td><code>2345Weather.exe</code></td>
+        </tr>
+        <tr>
+          <td>2345 小说</td>
+          <td><code>%ProgramFiles(x86)%\2345Soft\2345Novel</code><br /><code>%LOCALAPPDATA%\2345Novel</code> / <code>%APPDATA%\2345Novel</code></td>
+          <td><code>2345Novel.exe</code></td>
+        </tr>
+        <tr>
+          <td>2345 壁纸</td>
+          <td><code>%ProgramFiles(x86)%\2345Soft\2345Wallpaper</code><br /><code>%LOCALAPPDATA%\2345Wallpaper</code> / <code>%APPDATA%\2345Wallpaper</code></td>
+          <td><code>2345Wallpaper.exe</code></td>
+        </tr>
+        <tr>
+          <td>2345 装机大师</td>
+          <td><code>%ProgramFiles(x86)%\2345Soft\2345Zhuangji</code><br /><code>%LOCALAPPDATA%\2345Zhuangji</code> / <code>%APPDATA%\2345Zhuangji</code></td>
+          <td><code>2345Zhuangji.exe</code><br /><code>2345SetupMaster.exe</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>2345 这一系的特点是安装目录相对规整：程序在 <code>%ProgramFiles(x86)%\2345Soft\</code> 下按产品分文件夹，用户数据散在 <code>%APPDATA%</code> 和 <code>%LOCALAPPDATA%</code> 的同名目录。卸完先删 ProgramData 和 AppData 两侧，最后删 Program Files。</p>
+
+    <h2 id="sqq">腾讯系</h2>
+    <table>
+      <thead>
+        <tr><th style="width:18%">规则项</th><th style="width:48%">目录 / 数据位置</th><th style="width:34%">服务 · 任务 · 进程</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>QQ（NT 版）</td>
+          <td><code>%LOCALAPPDATA%\Tencent\QQNT</code><br /><code>%APPDATA%\Tencent\QQ</code><br /><code>%USERPROFILE%\Documents\Tencent Files</code><br /><code>%ProgramData%\Tencent\QQ</code> · <code>QQNT</code></td>
+          <td>进程 <code>QQ.exe</code><br /><code>QQScLauncher.exe</code><br /><code>QQNT.exe</code></td>
+        </tr>
+        <tr>
+          <td>微信</td>
+          <td><code>%APPDATA%\Tencent\xwechat</code><br /><code>%LOCALAPPDATA%\Tencent\xwechat</code><br /><code>%USERPROFILE%\Documents\xwechat_files</code></td>
+          <td>进程 <code>Weixin.exe</code><br /><code>WeChatAppEx.exe</code><br /><code>WeChat.exe</code></td>
+        </tr>
+        <tr>
+          <td>QQ 浏览器</td>
+          <td><code>%LOCALAPPDATA%\Tencent\QQBrowser\User Data</code></td>
+          <td>进程 <code>QQBrowser.exe</code></td>
+        </tr>
+        <tr>
+          <td>腾讯会议</td>
+          <td><code>%APPDATA%\Tencent\WeMeet</code><br /><code>%LOCALAPPDATA%\Tencent\WeMeet</code></td>
+          <td>进程 <code>wemeetapp.exe</code></td>
+        </tr>
+        <tr>
+          <td>QQ 音乐</td>
+          <td><code>%LOCALAPPDATA%\Tencent\QQMusic</code><br /><code>%APPDATA%\Tencent\QQMusic</code></td>
+          <td>进程 <code>QQMusic.exe</code></td>
+        </tr>
+        <tr>
+          <td>腾讯视频</td>
+          <td><code>%APPDATA%\Tencent\QQLive</code><br /><code>%LOCALAPPDATA%\Tencent\QQLive</code></td>
+          <td>进程 <code>QQLive.exe</code></td>
+        </tr>
+        <tr>
+          <td>电脑管家</td>
+          <td><code>%ProgramData%\Tencent\QQPCMgr</code><br /><code>%APPDATA%\Tencent\QQPCMgr</code></td>
+          <td>服务 <code>QQPCRTP</code> / <code>QQPCMgr</code><br />进程 <code>QQPCTray.exe</code></td>
+        </tr>
+        <tr>
+          <td>微信输入法</td>
+          <td><code>%ProgramFiles%\Tencent\WeType</code><br /><code>%LOCALAPPDATA%\Tencent\WeType</code> / <code>%APPDATA%\Tencent\WeType</code></td>
+          <td>进程 <code>WeType.exe</code><br /><code>WeTypeService.exe</code></td>
+        </tr>
+        <tr>
+          <td>腾讯微云</td>
+          <td><code>%ProgramFiles%\Tencent\Weiyun</code><br /><code>%LOCALAPPDATA%\Tencent\Weiyun</code> / <code>%APPDATA%\Tencent\Weiyun</code></td>
+          <td>进程 <code>Weiyun.exe</code><br /><code>WeiyunSync.exe</code></td>
+        </tr>
+        <tr>
+          <td>QQ 影音</td>
+          <td><code>%ProgramFiles(x86)%\Tencent\QQPlayer</code><br /><code>%APPDATA%\Tencent\QQPlayer</code></td>
+          <td>进程 <code>QQPlayer.exe</code></td>
+        </tr>
+        <tr>
+          <td>QQ 拼音</td>
+          <td><code>%ProgramFiles(x86)%\Tencent\QQPinyin</code><br /><code>%APPDATA%\Tencent\QQPinyin</code></td>
+          <td>进程 <code>QQPinyin.exe</code><br /><code>QQPYConfig.exe</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout danger">
+      <span class="ic">×</span>
+      <div>
+        <span class="t">Documents 下那两个目录是聊天记录</span>
+        <p><code>Tencent Files</code>（QQ）和 <code>xwechat_files</code>（微信）存的是聊天记录、图片、收到的文件。程序里默认不勾选这两项，手动清理时也别顺手删掉——删了不可恢复。</p>
+      </div>
+    </div>
+
+    <h2 id="sks">金山系</h2>
+    <table>
+      <thead>
+        <tr><th style="width:18%">规则项</th><th style="width:48%">目录 / 数据位置</th><th style="width:34%">服务 · 任务 · 进程</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>WPS Office</td>
+          <td><code>%APPDATA%\kingsoft\office6</code><br /><code>%LOCALAPPDATA%\Kingsoft\WPS Office</code><br /><code>%ProgramData%\Kingsoft\office6</code><br /><code>%APPDATA%\Kingsoft\office6\addons</code></td>
+          <td>服务 <code>WPSCloudSvr</code><br />任务 <code>WPS Office 云服务</code><br />任务 <code>Kingsoft WPS Update</code></td>
+        </tr>
+        <tr>
+          <td>金山毒霸</td>
+          <td><code>%ProgramData%\Kingsoft\Antivirus</code><br /><code>%APPDATA%\Kingsoft\Antivirus</code></td>
+          <td>服务 <code>kxescore</code> / <code>kxetray</code><br />服务 <code>kisknl</code></td>
+        </tr>
+        <tr>
+          <td>猎豹浏览器</td>
+          <td><code>%LOCALAPPDATA%\Kingsoft\Liebao\User Data</code><br /><code>%APPDATA%\Kingsoft\Liebao</code></td>
+          <td>进程 <code>liebao.exe</code></td>
+        </tr>
+        <tr>
+          <td>金山打字通</td>
+          <td><code>%APPDATA%\Kingsoft\TypeEasy</code></td>
+          <td>进程 <code>TypeEasy.exe</code></td>
+        </tr>
+        <tr>
+          <td>驱动精灵</td>
+          <td><code>%ProgramFiles(x86)%\DriverGenius</code><br /><code>%ProgramData%\DriverGenius</code><br /><code>%APPDATA%\DriverGenius</code></td>
+          <td>服务 <code>DriverGenius</code><br />进程 <code>DgService.exe</code></td>
+        </tr>
+        <tr>
+          <td>金山词霸</td>
+          <td><code>%ProgramFiles(x86)%\Kingsoft\PowerWord</code><br /><code>%APPDATA%\Kingsoft\PowerWord</code><br /><code>%ProgramData%\Kingsoft\PowerWord</code></td>
+          <td>进程 <code>PowerWord.exe</code><br /><code>XDICT.exe</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WPS 的情况特殊一点：卸载后 <code>%APPDATA%\kingsoft\office6</code> 里可能还有个人配置和云文档缓存。确认不再用 WPS 再清；只是换版本的话，这个目录留着能省一次重新登录。</p>
+
+    <h2 id="self">规则里没有的软件怎么查</h2>
+    <p>四步，命令都能直接粘。以「某软件」为例，先找安装路径，再查服务和任务，最后看进程。</p>
+
+    <div class="step">
+      <span class="n">1</span>
+      <h3>从注册表读安装位置</h3>
+      <p>卸载信息在三个位置，32 位和 64 位分开存：</p>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>PowerShell</span></div>
+        <pre><code>Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+                 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+                 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+  Where-Object DisplayName -like '*关键词*' |
+  Select-Object DisplayName, InstallLocation, UninstallString</code></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="n">2</span>
+      <h3>查服务与驱动</h3>
+      <p>服务名通常和软件名接近，但不会完全一样。按可执行文件路径反查更准：</p>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>PowerShell（管理员）</span></div>
+        <pre><code>Get-CimInstance Win32_Service |
+  Where-Object PathName -like '*关键词*' |
+  Select-Object Name, DisplayName, State, StartMode, PathName</code></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="n">3</span>
+      <h3>查计划任务</h3>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>PowerShell</span></div>
+        <pre><code>Get-ScheduledTask |
+  Where-Object { $_.TaskName -like '*关键词*' -or $_.Actions.Execute -like '*关键词*' } |
+  Select-Object TaskPath, TaskName, State</code></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="n">4</span>
+      <h3>查谁占着目录</h3>
+      <p>目录删不掉时，先找出占用它的进程，别急着强制删除：</p>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>PowerShell（管理员）</span></div>
+        <pre><code># 用 handle.exe（Sysinternals）查句柄
+handle.exe -accepteula "C:\Program Files (x86)\目标目录"
+
+# 没有 handle 时，按模块反查
+Get-Process | Where-Object { $_.Path -like '*目标目录*' } |
+  Select-Object Id, ProcessName, Path</code></pre>
+      </div>
+    </div>
+
+    <h2 id="order">删除顺序</h2>
+    <p>顺序错了会白干。固定按这个来：</p>
+    <ol>
+      <li><strong>结束进程树</strong>：先父进程后子进程，托盘常驻的先退出。</li>
+      <li><strong>停服务并注销</strong>：<code>sc stop</code> 再 <code>sc delete</code>，驱动用 <code>sc delete</code> 后重启才彻底卸载。</li>
+      <li><strong>删计划任务</strong>：否则重启后服务被重新装回来。</li>
+      <li><strong>接管目录权限</strong>：<code>takeown /f</code> + <code>icacls /grant</code>。</li>
+      <li><strong>删目录</strong>：先 ProgramData 和 AppData，再 Program Files。</li>
+      <li><strong>清注册表</strong>：删前导出 .reg 备份。</li>
+      <li><strong>登记重启删除</strong>：仍被占用的文件写进 <code>PendingFileRenameOperations</code>。</li>
+    </ol>
+    <p>这套顺序不是猜的，程序里的清理引擎就是按这个工序执行，每一步失败会在日志里留下具体条目。</p>
+
+    <h2 id="bound">哪些不能删</h2>
+    <div class="callout ok">
+      <span class="ic">✓</span>
+      <div>
+        <span class="t">三条边界</span>
+        <p>一，<code>Documents</code> 下的聊天记录、下载的文件属于用户数据；二，<code>ProgramData</code> 里不带软件名的公共目录不属于任何产品；三，<code>Windows</code>、<code>System32</code> 下的同名文件不要因为名字里有软件关键词就删。</p>
+      </div>
+    </div>
+    <p>拿不准的条目，先看它属于哪个规则项、被哪个进程引用，再决定。删之前进隔离区放 7 天，是最省事的保险。</p>
+
+    <div class="promo">
+      <div class="k">这张表程序里已经内置</div>
+      <h4>不用一条条核对，让它按规则跑</h4>
+      <p>规则库里的 29 条规则就是上面这些路径的集合，卸载时按品牌逐项扫描、勾选、清理，删前先进隔离区。规则库每 12 小时检查一次更新。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="index.html#download">下载 1.4.8</a>
+        <a class="btn ghost" href="doc-rules.html">规则库怎么写</a>
+      </div>
+    </div>
+
+    <div class="promo">
+      <div class="k">下一篇</div>
+      <h4>规则库 apps.json：自己加一条</h4>
+      <p>表里没有的软件，可以照格式写一条规则，程序就能认出来。</p>
+      <div class="btn-row">
+        <a class="btn" href="doc-rules.html">第 6 篇：规则库写法</a>
+        <a class="btn ghost" href="docs.html">回文档目录</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="docs.html">文档目录</a>
+    <a href="doc-rules.html">下一篇</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>

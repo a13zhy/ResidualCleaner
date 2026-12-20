@@ -126,6 +126,7 @@
       <li><a href="#boot">开机巡检</a></li>
       <li><a href="#off">怎么关掉</a></li>
       <li><a href="#manual">手动查名单</a></li>
+      <li><a href="#two">监护和巡检的区别</a></li>
     </ul>
   </aside>
 
@@ -222,9 +223,32 @@ var withDelay = new List&lt;string&gt; { "/create", "/tn", TaskName, "/tr", cmd,
 Get-Content "$env:LOCALAPPDATA\ResidualCleaner\revival.json" -Raw |
   ConvertFrom-Json | Where-Object {
     ([datetime]::Now - [datetime]$_.Created).TotalHours -le 24
-  } | Select-Object Kind, Path, Created</code></pre>
+  } | Select-Object Kind, Target, Label, Created</code></pre>
     </div>
-    <p>字段名以实际文件为准，<code>Kind</code> / <code>Path</code> / <code>Created</code> 是最常见的三个。看清路径再动手，别对着 JSON 直接批量删。</p>
+    <p>每条四个字段：<code>Kind</code>（条目类型，如服务、计划任务）、<code>Target</code>（被监视的名字或路径）、<code>Label</code>（给人看的说明）、<code>Created</code>（登记时间）。看清 <code>Target</code> 再动手，别对着 JSON 直接批量删。</p>
+
+    <h2 id="two">监护和巡检不是一回事</h2>
+    <p>两者都靠"检查服务与计划任务是否重新出现"来判断，但触发时机和持续时间完全不同，经常被混着说。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:20%">对比项</th><th style="width:40%">24 小时监护</th><th style="width:40%">开机巡检</th></tr></thead>
+        <tbody>
+          <tr><td>何时检查</td><td>程序运行期间，按间隔轮询</td><td>每次登录后，延迟 20 秒</td></tr>
+          <tr><td>持续多久</td><td>登记后 24 小时内</td><td>一次，跑完即止</td></tr>
+          <tr><td>依赖程序运行</td><td>是，退出即停</td><td>否，任务由系统拉起</td></tr>
+          <tr><td>名单存在哪</td><td><code>revival.json</code></td><td>同一份 <code>revival.json</code></td></tr>
+          <tr><td>发现后</td><td>托盘变动态图标 + 弹窗等确认</td><td>开机后提示，同样等确认</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>所以"关了开机巡检"不等于"关了监护"：只要程序开着，24 小时窗口内照样会盯。反过来，程序退出后监护停止，但开机时任务还会再查一次名单里没过期的条目。</p>
+    <div class="callout ok">
+      <div class="ic">✓</div>
+      <div>
+        <b class="t">两个都开着才算闭环</b>
+        <p>监护负责"当场抓住"，巡检负责"重启后补一刀"。只开一个，中间那段空档就是残留被重建的机会。</p>
+      </div>
+    </div>
 
     <div class="promo">
       <div class="k">下一步</div>

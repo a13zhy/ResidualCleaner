@@ -7,16 +7,20 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
+      <image:loc>https://a13zhy.github.io/ResidualCleaner/app-icon-glow-xs.gif</image:loc>
+      <image:title>app-icon-glow-xs.gif</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://a13zhy.github.io/ResidualCleaner/app-icon-glow.gif</image:loc>
+      <image:title>残留清理者图标</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png</image:loc>
-      <image:title>残留清理者主界面</image:title>
+      <image:title>残留清理者免费版主页</image:title>
     </image:image>
     <image:image>
       <image:loc>https://a13zhy.github.io/ResidualCleaner/free-support-20261218.png</image:loc>
-      <image:title>支持作者页</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/app-icon-512.png</image:loc>
-      <image:title>残留清理者图标</image:title>
+      <image:title>残留清理者免费支持页与打赏入口</image:title>
     </image:image>
   </url>
   <url>
@@ -25,12 +29,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/f</image:loc>
-      <image:title>r</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/残</image:loc>
-      <image:title>留</image:title>
+      <image:loc>https://a13zhy.github.io/ResidualCleaner/app-icon-64.png</image:loc>
+      <image:title>残留清理者图标</image:title>
     </image:image>
   </url>
   <url>
@@ -39,12 +39,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/f</image:loc>
-      <image:title>r</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/残</image:loc>
-      <image:title>留</image:title>
+      <image:loc>https://a13zhy.github.io/ResidualCleaner/app-icon-64.png</image:loc>
+      <image:title>残留清理者图标</image:title>
     </image:image>
   </url>
   <url>
@@ -53,19 +49,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/f</image:loc>
-      <image:title>r</image:title>
+      <image:loc>https://a13zhy.github.io/ResidualCleaner/app-icon-64.png</image:loc>
+      <image:title>残留清理者图标</image:title>
     </image:image>
-    <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/残</image:loc>
-      <image:title>留</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://a13zhy.github.io/ResidualCleaner/llms.txt</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://a13zhy.github.io/ResidualCleaner/docs.html</loc>
@@ -74,11 +60,11 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://a13zhy.github.io/ResidualCleaner/shots/home.png</image:loc>
-      <image:title>主界面</image:title>
+      <image:title>残留清理者主界面：左侧功能栏、检测概览与批量清理</image:title>
     </image:image>
     <image:image>
       <image:loc>https://a13zhy.github.io/ResidualCleaner/shots/uninstall-360.png</image:loc>
-      <image:title>360 残留扫描</image:title>
+      <image:title>腾讯系软件卸载页：检测到的产品与残留条目分类</image:title>
     </image:image>
   </url>
   <url>
@@ -87,12 +73,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/s</image:loc>
-      <image:title>h</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/主</image:loc>
-      <image:title>界</image:title>
+      <image:loc>https://a13zhy.github.io/ResidualCleaner/shots/home.png</image:loc>
+      <image:title>残留清理者主界面，左侧功能栏与检测概览</image:title>
     </image:image>
   </url>
   <url>
@@ -101,12 +83,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/s</image:loc>
-      <image:title>h</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/3</image:loc>
-      <image:title>6</image:title>
+      <image:loc>https://a13zhy.github.io/ResidualCleaner/shots/uninstall-360.png</image:loc>
+      <image:title>腾讯系软件页：产品列表与分好类的残留条目</image:title>
     </image:image>
   </url>
   <url>
@@ -115,12 +93,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/s</image:loc>
-      <image:title>h</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://a13zhy.github.io/ResidualCleaner/隔</image:loc>
-      <image:title>离</image:title>
+      <image:loc>https://a13zhy.github.io/ResidualCleaner/shots/quarantine.png</image:loc>
+      <image:title>隔离区页面：条目、原路径、大小、剩余天数</image:title>
     </image:image>
   </url>
   <url>
@@ -148,9 +122,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a13zhy.github.io/ResidualCleaner/doc-paths.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a13zhy.github.io/ResidualCleaner/doc-troubleshoot.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a13zhy.github.io/ResidualCleaner/llms.txt</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

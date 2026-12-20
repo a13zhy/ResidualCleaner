@@ -125,6 +125,7 @@
       <li><a href="#three">三步跑完一次</a></li>
       <li><a href="#log">日志和报告在哪</a></li>
       <li><a href="#bound">安全边界</a></li>
+      <li><a href="#data">程序把东西放在哪</a></li>
     </ul>
   </aside>
 
@@ -189,7 +190,7 @@
     <div class="step">
       <span class="n">2</span>
       <h3>勾选</h3>
-      <p>勾要清的产品。注意这里<b>不调用官方卸载器</b>：它自己按七类条目清，因为官方卸载器正是留下残留的那个环节。软件还在运行的话会先结束进程。</p>
+      <p>勾要清的产品。注意这里<b>不调用官方卸载器</b>：它自己按八类条目清，因为官方卸载器正是留下残留的那个环节。软件还在运行的话会先结束进程。</p>
     </div>
 
     <div class="step">
@@ -223,10 +224,41 @@
     </blockquote>
     <p>这条边界决定了它的能力上限：规则库里没有的软件，它认不出来。想让它认，要么等规则库更新，要么自己往 <code>apps.json</code> 里加一条——写法在第 6 篇。</p>
 
+    <h2 id="data">程序把东西放在哪</h2>
+    <p>所有运行数据集中在一个目录，换包重装不会丢隔离区和日志。想知道某次清理删了什么、原始文件还在不在，都从这里找。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:30%">路径</th><th style="width:40%">存什么</th><th style="width:30%">能不能手删</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>cleaner.log</code></td><td>逐条操作日志，追加写入</td><td>能，会重新生成</td></tr>
+          <tr><td><code>reports\</code></td><td>每次清理的 HTML 对比报告，按时间戳分目录</td><td>能，纯记录</td></tr>
+          <tr><td><code>quarantine\</code></td><td>隔离的文件本体 + <code>manifest.json</code></td><td><b>不要</b>，删了就没法还原</td></tr>
+          <tr><td><code>reg_backup\</code></td><td>注册表项的 <code>.reg</code> 备份</td><td><b>不要</b>，注册表就靠它还原</td></tr>
+          <tr><td><code>revival.json</code></td><td>24 小时监护名单</td><td>删了监护失效，见第 4 篇</td></tr>
+          <tr><td><code>update\</code></td><td>更新包下载缓存</td><td>能，占地方时优先删这个</td></tr>
+          <tr><td><code>safe_mode\</code></td><td>安全模式清理用到的辅助文件</td><td>不建议，清完再动</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 看这个目录占多大</div>
+      <pre><code>$d = "$env:LOCALAPPDATA\ResidualCleaner"
+Get-ChildItem $d | ForEach-Object {
+  $s = if ($_.PSIsContainer) {
+    (Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue |
+      Measure-Object Length -Sum).Sum
+  } else { $_.Length }
+  [pscustomobject]@{ 项目 = $_.Name; 大小MB = [math]::Round($s/1MB,1) }
+} | Sort-Object 大小MB -Descending</code></pre>
+    </div>
+    <p>通常占地方的是 <code>quarantine</code> 和 <code>update</code>：前者取决于你清了多少东西，后者取决于更新包体积。想立刻腾空间，先清 <code>update</code>；<code>quarantine</code> 里的东西过了 7 天再清，那时候已经不能还原了。</p>
+
     <div class="promo">
       <div class="k">下一步</div>
       <h4>先搞懂它删的是什么，再决定删不删</h4>
-      <p>第 2 篇讲七类条目和固定工序，看完你就知道为什么有些东西清了还得重启。</p>
+      <p>第 2 篇讲八类条目和固定工序，看完你就知道为什么有些东西清了还得重启。</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="doc-scan.html">第 2 篇：扫描与清理原理</a>
         <a class="btn ghost" href="docs.html">回文档目录</a>

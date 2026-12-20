@@ -105,7 +105,7 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 
 ## 文档专区
 
-站点设有文档专区（https://a13zhy.github.io/ResidualCleaner/docs.html），八篇正篇 + 三篇手工手册：
+站点设有文档专区（https://a13zhy.github.io/ResidualCleaner/docs.html），九篇正篇 + 三篇手工手册：
 
 - 入门（怎么选包、首屏四个数字、三步清理）：/doc-basics.html
 - 原理（八类条目、固定七道工序、用户数据边界、体积口径）：/doc-scan.html
@@ -115,6 +115,7 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 - 规则库（apps.json 九个字段、12 小时缓存、自己加一条）：/doc-rules.html
 - 功能应用（云端清单、直链与 GitHub 多链路测速、rc-app.txt 识别）：/doc-apps.html
 - 排查（占用、拒绝访问、扫描 0 项、杀软误报、主页准备中）：/doc-troubleshoot.html
+- 速查（360 / 2345 / 腾讯 / 金山四系的残留目录、服务名、计划任务、进程，附自查命令与删除顺序）：/doc-paths.html
 
 手工清理手册：/guide-360.html、/guide-2345.html、/guide-tencent-kingsoft.html
 

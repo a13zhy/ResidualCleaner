@@ -123,6 +123,7 @@
       <li><a href="#card">一张卡片有什么</a></li>
       <li><a href="#dl">下载怎么走</a></li>
       <li><a href="#rcapp">rc-app.txt 是什么</a></li>
+      <li><a href="#own">给自己的软件写一个</a></li>
       <li><a href="#limit">已知限制</a></li>
     </ul>
   </aside>
@@ -201,6 +202,47 @@
       </table>
     </div>
     <p>自己写的时候，键名要和上表一致；多写字段不影响，少写 <code>id</code> 就只能靠名称匹配，容易误判。</p>
+
+    <h2 id="own">给自己的软件写一个</h2>
+    <p>如果你也在发绿色软件，想让这个客户端认出"用户装过你的东西"，只需要在发布包的根目录放一个 <code>rc-app.txt</code>。不需要注册表、不需要安装器。</p>
+    <div class="step">
+      <span class="n">1</span>
+      <h3>确定 id</h3>
+      <p>小写、无空格、跟你其他发行物保持一致，以后不要改。改了等于换了一个软件，用户那边的"已安装"会断掉。</p>
+    </div>
+    <div class="step">
+      <span class="n">2</span>
+      <h3>生成文件</h3>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 在发布目录里执行</div>
+        <pre><code>$o = [ordered]@{
+  '名称'    = '示例工具'
+  'id'      = 'demo-tool'
+  'version' = '1.0.0'
+  '作者'    = '你的名字'
+  '简介'    = '一句话说清它是干什么的'
+}
+($o | ConvertTo-Json -Compress) |
+  Set-Content -LiteralPath '.\rc-app.txt' -Encoding UTF8 -NoNewline</code></pre>
+      </div>
+      <p><code>-Compress</code> 让它成为单行，<code>-NoNewline</code> 去掉结尾换行。读取端按行 JSON 解析，多一个换行通常没事，但保持一致更省事。</p>
+    </div>
+    <div class="step">
+      <span class="n">3</span>
+      <h3>验证</h3>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 反向检查能不能解析</div>
+        <pre><code>Get-Content '.\rc-app.txt' -Raw -Encoding UTF8 | ConvertFrom-Json</code></pre>
+      </div>
+      <p>能原样打印出对象就没问题。报错说明引号或逗号有问题，改完再打包。</p>
+    </div>
+    <div class="callout warn">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">三件容易踩的事</b>
+        <p>一是别把它放进子目录——只扫根目录，层级深了认不到。二是别写进许可证密钥、机器码这类信息，这个文件是明文、也是公开的。三是压缩包解压后要保持原位置，用户把 exe 单独拖出来，标记文件就不在同一个目录了。</p>
+      </div>
+    </div>
 
     <h2 id="limit">已知限制</h2>
     <ul>

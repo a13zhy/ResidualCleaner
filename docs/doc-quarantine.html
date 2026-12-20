@@ -125,6 +125,7 @@
       <li><a href="#restore">还原与四种失败</a></li>
       <li><a href="#expire">7 天后怎么清</a></li>
       <li><a href="#cli">命令行看隔离区</a></li>
+      <li><a href="#space">隔离区占多少空间</a></li>
     </ul>
   </aside>
 
@@ -216,6 +217,29 @@ rc q --restore=20261220193640_9fa3c1  # 还原指定条目
 rc q --purge                        # 清掉过期条目</code></pre>
     </div>
     <p>列表输出带原路径和剩余天数，跟界面一致。脚本里还原失败会返回非 0 退出码，方便判断。</p>
+
+    <h2 id="space">隔离区会占多少空间</h2>
+    <p>一句实话：隔离区不是"压缩存档"，东西搬进去还是原样大小。<b>清掉 3 GB，隔离区就先占 3 GB</b>，7 天后才真正释放。这是"能还原"的代价。</p>
+    <p>列表页显示的总占用只统计文件与目录条目，注册表条目不计——它存的是几十 KB 的 <code>.reg</code> 文本，不是注册表本身。</p>
+    <h3>同盘搬家和跨盘搬家的差别</h3>
+    <p>隔离区固定放在 <code>%LOCALAPPDATA%\ResidualCleaner\quarantine</code>，也就是系统盘。清理目标在同一分区时，移动是改目录项，瞬间完成，不额外占空间；跨分区时没有别的办法，只能复制过去再删源，于是：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:26%">场景</th><th style="width:34%">实际动作</th><th style="width:40%">对你的影响</th></tr></thead>
+        <tbody>
+          <tr><td>清 C 盘的东西</td><td>同分区移动</td><td>几乎不耗时，不多占空间</td></tr>
+          <tr><td>清 D / E 盘的东西</td><td>复制到 C 盘，再删源</td><td>C 盘剩余空间要够，耗时按体积算</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">C 盘快满了先别清大目录</b>
+        <p>清 D 盘一个 5 GB 的游戏残留，等于先往 C 盘塞 5 GB。先清 <code>update</code> 缓存、或先把隔离区里过期的条目删掉，再动手。</p>
+      </div>
+    </div>
+    <p>7 天是写死的宽限期，没有"改成 30 天"的设置项。想让某些东西留久一点，唯一的办法是在到期前把文件从隔离区复制出去。</p>
 
     <div class="promo">
       <div class="k">下一步</div>

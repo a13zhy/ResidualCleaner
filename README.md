@@ -100,9 +100,9 @@ QQ                        tn      3     -
 
 **扫描只列本机真实存在的项**，没装的不会硬凑数字；名字里带 360 的无关目录（比如某个叫 `360TestMove` 的自建文件夹）不会被当成全家桶。
 
-## 文档专区（八篇正篇）
+## 文档专区（九篇正篇）
 
-站点 https://a13zhy.github.io/ResidualCleaner/docs.html 收录八篇文档，覆盖从选包到排查的完整流程，含可复制代码块与实机界面图：
+站点 https://a13zhy.github.io/ResidualCleaner/docs.html 收录九篇文档，覆盖从选包到排查的完整流程，含可复制代码块与实机界面图：
 
 | 篇目 | 回答什么 |
 | --- | --- |
@@ -113,7 +113,10 @@ QQ                        tn      3     -
 | [命令行 rc](https://a13zhy.github.io/ResidualCleaner/doc-cli.html) | 五个子命令、退出码、任务计划定期巡检 |
 | [规则库 apps.json](https://a13zhy.github.io/ResidualCleaner/doc-rules.html) | 字段含义、12 小时缓存、自己加一条的正确写法 |
 | [功能应用](https://a13zhy.github.io/ResidualCleaner/doc-apps.html) | 云端清单、直链与 GitHub 多链路测速、`rc-app.txt` 识别已安装 |
-| [排查](https://a13zhy.github.io/ResidualCleaner/doc-troubleshoot.html) | 占用、拒绝访问、扫 0 项、杀软误报、主页一直"准备中" |
+| [排查](https://a13zhy.github.io/ResidualCleaner/doc-troubleshoot.html) | 占用、拒绝访问、扫 0 项、杀软误报、主页一直"准备中"、错误码 5/32/33/303 对照 |
+| [四系路径速查表](https://a13zhy.github.io/ResidualCleaner/doc-paths.html) | 360 / 2345 / 腾讯 / 金山四系的目录、数据位置、服务名、计划任务、进程逐条列出，附自查命令与删除顺序 |
+
+文档站支持全站搜索：右上角搜索框，或按 <kbd>/</kbd> 与 <kbd>Ctrl</kbd>+<kbd>K</kbd> 唤出，结果按标题优先排序并高亮关键词。
 
 ## 手工清理手册（不装软件也能用）
 

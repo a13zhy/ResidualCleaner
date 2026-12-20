@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>扫描到底扫了什么，清理按什么顺序 · 残留清理者文档</title>
-<meta name="description" content="残留清理者的七类条目（进程、服务、计划任务、目录、文件、注册表、右键菜单、快捷方式）、固定的删除工序、用户数据目录默认跳过规则、目录体积的统计口径，以及残留为什么会产生。">
+<meta name="description" content="残留清理者的八类条目（进程、服务、计划任务、目录、文件、注册表、右键菜单、快捷方式）、固定的删除工序、用户数据目录默认跳过规则、目录体积的统计口径，以及残留为什么会产生。">
 <link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-scan.html">
 <link rel="stylesheet" href="doc.css">
 <script type="application/ld+json">
@@ -14,7 +14,7 @@
   "@id": "https://a13zhy.github.io/ResidualCleaner/doc-scan.html#article",
   "headline": "扫描与清理原理",
   "name": "扫描到底扫了什么，清理按什么顺序 · 残留清理者文档",
-  "description": "残留清理者的七类条目（进程、服务、计划任务、目录、文件、注册表、右键菜单、快捷方式）、固定的删除工序、用户数据目录默认跳过规则、目录体积的统计口径，以及残留为什么会产生。",
+  "description": "残留清理者的八类条目（进程、服务、计划任务、目录、文件、注册表、右键菜单、快捷方式）、固定的删除工序、用户数据目录默认跳过规则、目录体积的统计口径，以及残留为什么会产生。",
   "inLanguage": "zh-CN",
   "url": "https://a13zhy.github.io/ResidualCleaner/doc-scan.html",
   "mainEntityOfPage": {
@@ -52,7 +52,7 @@
 <meta property="og:site_name" content="残留清理者" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="扫描到底扫了什么，清理按什么顺序 · 残留清理者文档" />
-<meta property="og:description" content="残留清理者的七类条目（进程、服务、计划任务、目录、文件、注册表、右键菜单、快捷方式）、固定的删除工序、用户数据目录默认跳过规则、目录体积的统计口径，以及残留为什么会产生。" />
+<meta property="og:description" content="残留清理者的八类条目（进程、服务、计划任务、目录、文件、注册表、右键菜单、快捷方式）、固定的删除工序、用户数据目录默认跳过规则、目录体积的统计口径，以及残留为什么会产生。" />
 <meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/doc-scan.html" />
 <meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/shots/uninstall-360.png" />
 <meta property="og:image:width" content="1120" />
@@ -60,7 +60,7 @@
 <meta property="og:image:alt" content="残留清理者扫描 360 残留" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="扫描到底扫了什么，清理按什么顺序 · 残留清理者文档" />
-<meta name="twitter:description" content="残留清理者的七类条目（进程、服务、计划任务、目录、文件、注册表、右键菜单、快捷方式）、固定的删除工序、用户数据目录默认跳过规则、目录体积的统计口径，以及残留为什么会产生。" />
+<meta name="twitter:description" content="残留清理者的八类条目（进程、服务、计划任务、目录、文件、注册表、右键菜单、快捷方式）、固定的删除工序、用户数据目录默认跳过规则、目录体积的统计口径，以及残留为什么会产生。" />
 <meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/shots/uninstall-360.png" />
 <script type="application/ld+json">
 {
@@ -124,6 +124,8 @@
       <li><a href="#userdata">什么算用户数据</a></li>
       <li><a href="#size">体积怎么算</a></li>
       <li><a href="#why">残留是怎么产生的</a></li>
+      <li><a href="#pending">待重启删除</a></li>
+      <li><a href="#shell">空壳目录回收</a></li>
     </ul>
   </aside>
 
@@ -214,6 +216,61 @@ rc clean --app=wechat --yes --allow-user-data  # 连 xwechat_files 一起删（�
     <blockquote>
       <p>一个软件卸载后留下 1 GB，一年装十个这样的软件，就是 10 GB。这不是"强迫症"，是真实的磁盘占用。</p>
     </blockquote>
+
+    <h2 id="pending">删不掉的那部分：待重启删除</h2>
+    <p>有些文件正在被驱动或系统进程持有，句柄放不掉，权限也够了，就是删不动。这类文件硬来会失败，正确的做法是登记给系统，让它在下一次启动的早期阶段删掉。</p>
+    <p>Windows 提供的机制是 <code>MoveFileEx</code> 加 <code>MOVEFILE_DELAY_UNTIL_REBOOT</code> 标志，登记进去之后，路径会写在这个位置：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>注册表</div>
+      <pre><code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager
+  → PendingFileRenameOperations</code></pre>
+    </div>
+    <p>所以清理结果里的三类数字要分开看：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:22%">状态</th><th style="width:38%">含义</th><th style="width:40%">何时真正消失</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>成功</td><td>文件已在隔离区，占位已释放</td><td>立刻</td></tr>
+          <tr><td>失败</td><td>权限不足或路径异常，没动它</td><td>不会，需要换方式重试</td></tr>
+          <tr><td>待重启</td><td>已登记进上面的注册表值</td><td>下次重启的早期阶段</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">"待重启 6 项"不代表清理失败</b>
+        <p>它的意思是这 6 个文件要等重启。重启前它们的体积还占着，所以报告里的"已释放"不含这部分。别为了凑数字反复点清理——第二次扫到同样的路径，结果还是待重启。</p>
+      </div>
+    </div>
+    <p>想现在就看队列里有什么，读这个值即可：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell（管理员）</div>
+      <pre><code>(Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager').PendingFileRenameOperations</code></pre>
+    </div>
+    <p>输出是一串成对的路径，<code>\??\</code> 前缀是 NT 路径写法，奇数位是源、偶数位是目标（删除操作的目标为空）。成对结构中混着别的软件登记的项，属正常。</p>
+
+    <h2 id="shell">空壳目录为什么也一起消失</h2>
+    <p>清掉一个文件之后，它所在的目录可能就空了；空的父目录再上一级也空，一路空到安装根目录。留着这些空壳，下次"按目录存在与否"判断有没有残留就会误判。</p>
+    <p>所以每删完一个路径，程序会向上逐级检查父目录，同时满足三个条件才删：</p>
+    <div class="step">
+      <span class="n">1</span>
+      <h3>这个目录和规则相关</h3>
+      <p>它的名字或路径要能对上规则库里的某条特征，不是随便一个空目录都删。</p>
+    </div>
+    <div class="step">
+      <span class="n">2</span>
+      <h3>在允许的边界内</h3>
+      <p>不会越过 <code>Program Files</code>、<code>ProgramData</code>、用户目录这些根节点，也不会往上删到盘符。</p>
+    </div>
+    <div class="step">
+      <span class="n">3</span>
+      <h3>确实是空的</h3>
+      <p>目录里还有任何文件或子目录就停下，不再往上。</p>
+    </div>
+    <p>三个条件任一不满足就终止，所以日志里出现"清理空壳目录"通常只连删两三级。<b>这些空目录不进隔离区</b>——它们本身没有内容，重建一个同名空目录零成本。</p>
 
     <div class="promo">
       <div class="k">下一步</div>
