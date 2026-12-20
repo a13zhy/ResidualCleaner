@@ -100,6 +100,18 @@ QQ                        tn      3     -
 
 **扫描只列本机真实存在的项**，没装的不会硬凑数字；名字里带 360 的无关目录（比如某个叫 `360TestMove` 的自建文件夹）不会被当成全家桶。
 
+## 手工清理手册（不装软件也能用）
+
+三篇按品牌的清理手册都放在站点上，结构一致：位置总表 → 卸完后的症状 → 逐条命令 → 为什么顺序不能颠倒 → 哪些不能删 → 常见问题。命令一律「先查再删」，可以直接抄进管理员 PowerShell。
+
+| 品牌 | 手册内容 |
+| --- | --- |
+| [360 系](https://a13zhy.github.io/ResidualCleaner/guide-360.html) | 8 个残留位置；`sc delete` 报错误 5 怎么办；`PendingFileRenameOperations` 兜底 |
+| [2345 系](https://a13zhy.github.io/ResidualCleaner/guide-2345.html) | 10 个位置；IE 主页与 `.lnk` 快捷方式尾部劫持的修复脚本 |
+| [腾讯 / 金山系](https://a13zhy.github.io/ResidualCleaner/guide-tencent-kingsoft.html) | 共用目录 `Tencent`、`Kingsoft` 的安全删法；毒霸 `kisknl` 内核驱动；WPS 云服务 |
+
+给机器读的版本在 [`llms.txt`](https://a13zhy.github.io/ResidualCleaner/llms.txt)：定位、工序、覆盖范围、包体积、常见问答压成一页纯文本，便于检索与引用。
+
 ## 三分钟上手
 
 1. 从上面选一个包，或到[介绍页下载区](https://a13zhy.github.io/ResidualCleaner/#download)按版本、镜像挑。
