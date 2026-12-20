@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>腾讯电脑管家 / QQ / 微信 / WPS / 金山毒霸卸载后残留怎么清（2026 版）</title>
+<meta name="description" content="腾讯系与金山系软件共用 Tencent、Kingsoft 目录，卸载一个不删共用组件。本文给出 QQ 电脑管家 QQPCMgr/QQPCRTP 服务、微信 QQNT 目录、WPS 的 WPSCloudSvr 云服务、金山毒霸 kxescore/kxetray/kisknl 驱动、驱动精灵服务的清理顺序与命令，并标明哪些目录不能整删。" />
+<meta name="keywords" content="腾讯电脑管家卸载残留,QQ卸载残留,微信残留,WPS卸载残留,金山毒霸卸载残留,QQPCRTP,kisknl,kingsoft目录,Tencent目录清理" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/guide-tencent-kingsoft.html" />
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="腾讯电脑管家 / QQ / 微信 / WPS / 金山毒霸卸载后残留怎么清（2026 版）" />
+<meta property="og:description" content="腾讯与金山共 20+ 款产品，残留集中在 Tencent、Kingsoft 三处共用目录，本文按产品给出只删自己子目录的做法与命令。" />
+<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/guide-tencent-kingsoft.html" />
+<meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png" />
+<link rel="icon" href="app-icon-64.png" />
+<style>
+  :root{
+    --ink:#15171b;--ink-2:#3d434d;--ink-3:#6b7280;
+    --line:#e3e6ea;--line-2:#eef0f3;--bg:#fff;--bg-2:#f6f7f9;
+    --blue:#1f5fd0;--orange:#e4551f;--green:#1a7f4b;--code:#0f172a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+  header.top .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700}
+  .brand img{width:26px;height:26px;border-radius:6px}
+  .brand small{font-weight:500;color:var(--ink-3);font-size:12px}
+  header.top nav a{font-size:13.5px;color:var(--ink-2);margin-left:16px}
+  main{padding:36px 0 64px}
+  h1{font-size:30px;line-height:1.35;letter-spacing:-.4px;margin-bottom:12px}
+  .lead{color:var(--ink-2);font-size:16.5px;margin-bottom:8px}
+  .meta{color:var(--ink-3);font-size:13px;margin-bottom:26px}
+  h2{font-size:21px;margin:38px 0 12px;padding-top:8px;letter-spacing:-.2px}
+  h3{font-size:16.5px;margin:24px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0 10px 22px}
+  li{margin:6px 0}
+  .answer{background:var(--bg-2);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:16px 18px;margin:18px 0}
+  .answer strong{color:var(--ink)}
+  .warn{background:#fff7ed;border:1px solid #f6d5b3;border-left:4px solid var(--orange);border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,"Cascadia Mono",monospace;font-size:13.5px;background:#eef1f5;padding:1px 5px;border-radius:4px;color:#1f2937}
+  pre{background:var(--code);color:#e6edf3;padding:14px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:13px;line-height:1.66}
+  pre code{background:none;color:inherit;padding:0;font-size:13px}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--bg-2);font-weight:600;font-size:13.5px}
+  td code{font-size:12.5px;word-break:normal;overflow-wrap:break-word}
+  .toc{background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:22px 0}
+  .toc ol{margin:6px 0 0 20px;font-size:14.5px}
+  .step{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+  .step h3{margin:0 0 4px;font-size:17px}
+  .step .where{color:var(--ink-3);font-size:13px;margin-bottom:8px}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#eef2ff;color:#3148a8;margin-left:6px;vertical-align:middle}
+  .cta{border:1px solid var(--line);border-radius:12px;padding:20px;margin:34px 0 10px;background:linear-gradient(180deg,#fff,#f8fafc)}
+  .cta h3{margin:0 0 8px}
+  .cta a.btn{display:inline-block;background:var(--blue);color:#fff;padding:9px 18px;border-radius:8px;font-size:14.5px;margin:10px 8px 0 0}
+  .series{border-top:1px solid var(--line);margin-top:38px;padding-top:16px;font-size:14.5px}
+  .series a{margin-right:14px}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--ink-3);font-size:13px}
+  @media (max-width:620px){h1{font-size:24px}body{font-size:15.5px}table{font-size:12.5px}th,td{padding:7px 8px}}
+  @media print{header.top,.cta,footer{display:none}pre{background:#f5f5f5;color:#000}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="app-icon-64.png" alt="残留清理者图标" /><span>残留清理者 <small>· 清理手册</small></span></a>
+    <nav>
+      <a href="./">返回首页</a>
+      <a href="guide-360.html">360 系</a>
+      <a href="guide-2345.html">2345 系</a>
+      <a href="./llms.txt">机器可读摘要</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <h1>腾讯电脑管家 / QQ / 微信 / WPS / 金山毒霸卸载后残留怎么清</h1>
+  <p class="lead">腾讯和金山这两家最容易踩的坑不是残留藏得深，而是<strong>目录是共用的</strong>：<code>%ProgramData%\Tencent</code> 里同时住着 QQ、电脑管家、QQ 浏览器，<code>%ProgramData%\Kingsoft</code> 里同时住着 WPS、毒霸、驱动精灵。按"看到 Tencent 就整删"的思路清，会把还在用的产品一起弄坏。</p>
+  <p class="meta">更新于 2026-12-20 · 适用于 Windows 10 / 11 x64 · 读完约 10 分钟</p>
+
+  <div class="answer">
+    <p><strong>一句话结论：</strong>腾讯系残留 = <strong>共用目录里的产品子目录</strong> + <strong>电脑管家的两个服务</strong>（<code>QQPCMgr</code>、<code>QQPCRTP</code>）+ <strong>注册表 <code>Tencent</code> 下的产品键</strong>；金山系残留 = <strong>毒霸的三个服务</strong>（<code>kxescore</code>、<code>kxetray</code>、<code>kisknl</code>）+ <strong>WPS 的云服务</strong>（<code>WPSCloudSvr</code>）+ <strong>驱动精灵服务</strong>（<code>DriverGenius</code>）。<strong>只删子目录、不删 Tencent / Kingsoft 根目录</strong>，是这两家清理的第一原则。</p>
+  </div>
+
+  <div class="warn">
+    <strong>先看这个：</strong><code>Documents\Tencent Files</code>（QQ）和 <code>Documents\xwechat_files</code>（微信）是<strong>聊天记录</strong>，不是残留，删了不可恢复；<code>%APPDATA%\kingsoft\office6</code> 里存着 WPS 的自定义模板与配置。动手前把这三处先排除掉，再开始清。
+  </div>
+
+  <div class="toc">
+    <strong>目录</strong>
+    <ol>
+      <li><a href="#why">为什么这两家的残留特别难清</a></li>
+      <li><a href="#table">10 个残留位置总表</a></li>
+      <li><a href="#steps">逐条清理命令（8 步）</a></li>
+      <li><a href="#shared">共用目录的安全删法</a></li>
+      <li><a href="#risk">四类东西不要手动删</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ol>
+  </div>
+
+  <h2 id="why">为什么这两家的残留特别难清</h2>
+  <ol>
+    <li><strong>共用目录。</strong><code>Tencent</code>、<code>Kingsoft</code> 是公司级目录，不是产品级。卸载 QQ 不会删 <code>%ProgramData%\Tencent\QQ</code> 之外的兄弟目录，反过来残留也就混在兄弟目录旁边。</li>
+    <li><strong>服务与托盘分离。</strong>电脑管家的服务叫 <code>QQPCMgr</code> / <code>QQPCRTP</code>，托盘进程叫 <code>QQPCTray.exe</code>；毒霸的界面进程和服务也不同名。只按"QQ"或"金山"去搜，会漏掉一半。</li>
+    <li><strong>内核驱动。</strong>毒霸的 <code>kisknl</code> 以驱动形态加载，服务没注销时 <code>Antivirus</code> 目录下的 <code>.sys</code> 永远删不掉，报"正在使用"。</li>
+    <li><strong>输入法与文件关联是"全局注册"。</strong>卸载 QQ 拼音、微信输入法后，输入法还留在候选列表；卸载 WPS 后 <code>.docx</code>、<code>.xlsx</code> 还在指向已删除的 <code>wps.exe</code>，双击报错。</li>
+  </ol>
+
+  <h2 id="table">10 个残留位置总表</h2>
+  <table>
+    <thead>
+      <tr><th style="width:18%">产品 / 位置</th><th style="width:46%">典型路径 / 服务 / 注册表键</th><th style="width:19%">卸完后的症状</th><th style="width:17%">处理手段</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. 电脑管家</td><td>服务 <code>QQPCMgr</code>、<code>QQPCRTP</code>；进程 <code>QQPCMgr.exe</code>、<code>QQPCTray.exe</code><br /><code>%ProgramData%\Tencent\QQPCMgr</code>、<code>%APPDATA%\Tencent\QQPCMgr</code></td><td>托盘还在、服务还在跑</td><td><code>sc stop</code> → <code>sc delete</code>，再删目录</td></tr>
+      <tr><td>2. QQ / QQNT</td><td><code>%LOCALAPPDATA%\Tencent\QQNT</code>、<code>%APPDATA%\Tencent\QQ</code><br /><code>%ProgramData%\Tencent\QQ</code>、<code>...\QQNT</code><br /><code>HKCU\Software\Tencent\QQNT</code></td><td>开始菜单还留着入口，登录框缓存还在</td><td>删子目录 + 删注册表键</td></tr>
+      <tr><td>3. 微信 / 微信输入法</td><td><code>%APPDATA%\Tencent\xwechat</code>、<code>%LOCALAPPDATA%\Tencent\xwechat</code><br /><code>HKCU\Software\Tencent\WeChat</code>、<code>...\xwechat</code>、<code>...\WeType</code></td><td>输入法还在候选列表</td><td>删目录 + 设置里移除输入法</td></tr>
+      <tr><td>4. QQ 浏览器</td><td><code>%LOCALAPPDATA%\Tencent\QQBrowser\User Data</code></td><td>书签、缓存留在用户目录</td><td>先导出书签再删</td></tr>
+      <tr><td>5. 腾讯视频 / QQ 音乐 / 腾讯会议 / 微云</td><td><code>%APPDATA%\Tencent\QQLive</code>、<code>...\QQMusic</code>、<code>...\WeMeet</code>、<code>...\Weiyun</code><br />对应的 <code>%LOCALAPPDATA%</code> 同名目录</td><td>缓存几百 MB 到几个 GB</td><td>逐个删，视频缓存最大</td></tr>
+      <tr><td>6. WPS</td><td><code>%APPDATA%\kingsoft\office6</code>、<code>%LOCALAPPDATA%\Kingsoft\WPS Office</code><br /><code>%ProgramData%\Kingsoft\office6</code><br />服务 <code>WPSCloudSvr</code>；任务 <code>WPS Office 云服务</code>、<code>Kingsoft WPS Update</code></td><td>云文档同步进程还在、更新提示还在</td><td>停服务 → 删任务 → 删子目录</td></tr>
+      <tr><td>7. 金山毒霸</td><td>服务 <code>kxescore</code>、<code>kxetray</code>、<code>kisknl</code>（内核驱动）<br /><code>%ProgramData%\Kingsoft\Antivirus</code>、<code>%APPDATA%\Kingsoft\Antivirus</code></td><td>驱动仍在加载，<code>.sys</code> 删不掉</td><td>先 <code>sc stop</code> 再删，最后靠重启删除兜底</td></tr>
+      <tr><td>8. 驱动精灵 / 猎豹 / 词霸 / 打字通</td><td>服务 <code>DriverGenius</code>；<code>%ProgramData%\DriverGenius</code>、<code>%APPDATA%\DriverGenius</code><br /><code>%LOCALAPPDATA%\Kingsoft\Liebao\User Data</code>、<code>%APPDATA%\Kingsoft\PowerWord</code>、<code>%APPDATA%\Kingsoft\TypeEasy</code></td><td>驱动检测还在后台跑</td><td>按服务 → 目录顺序清</td></tr>
+      <tr><td>9. 注册表</td><td><code>HKLM\SOFTWARE\WOW6432Node\Tencent</code> 下的产品子键<br /><code>HKCU\Software\Tencent\*</code><br /><code>HKLM\SOFTWARE\WOW6432Node\Kingsoft</code>、<code>HKCU\Software\Kingsoft\*</code><br /><code>...\Uninstall</code> 下的残条</td><td>"程序和功能"里有残条</td><td><code>reg export</code> 备份后删子键</td></tr>
+      <tr><td>10. 文件关联与输入法注册</td><td><code>HKCU\Software\Classes</code> 下指向 <code>wps.exe</code>、<code>et.exe</code> 的 <code>.docx</code>、<code>.xlsx</code> 关联<br />输入法：<code>HKLM\SOFTWARE\Microsoft\CTF\TIP</code> 下的 CLSID 项</td><td>双击文档报"找不到程序"；输入法列表有幽灵项</td><td>用系统设置改默认程序、移除输入法，别手删 CTF</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="steps">逐条清理命令（8 步）</h2>
+  <p>全部在<strong>管理员权限的 PowerShell</strong> 里执行。每一步都先查后删。</p>
+
+  <div class="step">
+    <h3>第 1 步 · 结束进程<span class="tag">先做这步</span></h3>
+<pre><code>Get-Process | Where-Object { $_.ProcessName -match 'QQPC|QQProtect|kxetray|kxescore|wps|ksolaunch|DgService|liebao|wemeetapp' } |
+  Select-Object Id, ProcessName, Path
+taskkill /F /T /IM QQPCTray.exe
+taskkill /F /T /IM kxetray.exe
+taskkill /F /T /IM wpscloudsvr.exe
+taskkill /F /T /IM ksolaunch.exe</code></pre>
+    <p class="where">注意：正在用 WPS 编辑文档时不要结束 <code>wps.exe</code>，先保存关闭。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 2 步 · 停掉并注销服务与驱动</h3>
+    <p class="where">这六个名字是这两家残留的主力，先全查一遍确认状态，再逐个停删。</p>
+<pre><code>Get-Service QQPCMgr,QQPCRTP,kxescore,kxetray,kisknl,WPSCloudSvr,DriverGenius -ErrorAction SilentlyContinue |
+  Select-Object Name, Status, StartType
+sc stop QQPCRTP
+sc delete QQPCRTP
+sc delete QQPCMgr
+sc stop kisknl
+sc delete kisknl
+sc delete kxescore
+sc delete WPSCloudSvr
+sc delete DriverGenius</code></pre>
+    <p><code>kisknl</code> 是驱动服务，<code>sc delete</code> 报错误 5 说明毒霸自我保护还在，先关掉自我保护或进安全模式；报"指定的服务未安装"说明已经清掉了。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 3 步 · 删除计划任务</h3>
+<pre><code>schtasks /query /fo table | findstr /i "Tencent Kingsoft WPS QQ 2345"
+schtasks /delete /tn "WPS Office 云服务" /f
+schtasks /delete /tn "Kingsoft WPS Update" /f</code></pre>
+    <p>腾讯系的任务名常带产品名（如 QQ 浏览器更新、腾讯会议升级），按上面 <code>findstr</code> 的结果逐条删。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 4 步 · 只删产品子目录（不删根）</h3>
+    <p class="where">先用 <code>Get-ChildItem</code> 看清 <code>Tencent</code>、<code>Kingsoft</code> 下有哪些子目录，再逐个删你确实卸载掉的那个。</p>
+<pre><code>Get-ChildItem "$env:ProgramData\Tencent" -Directory | Select-Object Name, LastWriteTime
+Get-ChildItem "$env:ProgramData\Kingsoft" -Directory | Select-Object Name, LastWriteTime
+
+Remove-Item "$env:ProgramData\Tencent\QQPCMgr" -Recurse -Force
+Remove-Item "$env:APPDATA\Tencent\QQPCMgr" -Recurse -Force
+Remove-Item "$env:ProgramData\Kingsoft\Antivirus" -Recurse -Force</code></pre>
+    <p>遇到"拒绝访问"，只对目标子目录做接管，<strong>不要对 <code>Tencent</code> 根做 <code>/r</code></strong>：</p>
+<pre><code>takeown /f "C:\ProgramData\Kingsoft\Antivirus" /r /d y
+icacls "C:\ProgramData\Kingsoft\Antivirus" /grant *S-1-5-32-545:(OI)(CI)F /t</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 5 步 · 备份后清注册表</h3>
+<pre><code>reg export "HKLM\SOFTWARE\WOW6432Node\Tencent" "$env:USERPROFILE\Desktop\tencent-hklm.reg" /y
+reg export "HKLM\SOFTWARE\WOW6432Node\Kingsoft" "$env:USERPROFILE\Desktop\kingsoft-hklm.reg" /y
+reg delete "HKLM\SOFTWARE\WOW6432Node\Tencent\QQPCMgr" /f
+reg delete "HKCU\Software\Tencent\QQNT" /f
+reg delete "HKLM\SOFTWARE\WOW6432Node\Kingsoft\Antivirus" /f</code></pre>
+    <p>只删产品子键。删完在 <code>Uninstall</code> 下核对残条：</p>
+<pre><code>reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall" /s /f "Tencent" | findstr /i "HKEY"</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 6 步 · 修文件关联与输入法</h3>
+    <p class="where">这两处用图形界面改，比手删注册表安全得多。</p>
+    <ul>
+      <li><strong>文件关联</strong>：设置 → 应用 → 默认应用 → 按文件类型指定，把 <code>.docx</code>、<code>.xlsx</code>、<code>.pptx</code>、<code>.pdf</code> 改回 Word / Excel / 浏览器。</li>
+      <li><strong>输入法</strong>：设置 → 时间和语言 → 语言和区域 → 中文(简体) → 语言选项 → 键盘，移除"QQ 拼音""微信输入法"等幽灵项；删完注销一次即可从托盘消失。</li>
+    </ul>
+    <p>命令行核对残留关联（只查不改）：</p>
+<pre><code>cmd /c assoc .docx
+cmd /c ftype | findstr /i "wps et wpp kingsoft"</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 7 步 · 登记"重启后删除"<span class="tag">兜底</span></h3>
+    <p class="where">被内核锁死的 <code>kisknl.sys</code> 和毒霸的 dll，交给系统在下次开机时删。这个值是<strong>追加</strong>，不能用 <code>reg add</code> 覆盖。</p>
+<pre><code>$p = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager'
+$cur = @()
+$v = Get-ItemProperty $p -Name PendingFileRenameOperations -ErrorAction SilentlyContinue
+if ($v) { $cur = @($v.PendingFileRenameOperations) }
+$cur += '\??\C:\Windows\System32\drivers\kisknl.sys', ''
+Set-ItemProperty $p -Name PendingFileRenameOperations -Value $cur -Type MultiString</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 8 步 · 重启后复查</h3>
+    <p class="where">重启后跑一遍，把"自己回来"的项找出来，说明还有服务或任务没清干净。</p>
+<pre><code>Get-ChildItem "$env:ProgramData\Tencent","$env:ProgramData\Kingsoft" -Directory -ErrorAction SilentlyContinue |
+  Select-Object FullName, LastWriteTime
+Get-Service | Where-Object { $_.Name -match 'QQPC|kxescore|kxetray|kisknl|WPSCloudSvr|DriverGenius' }</code></pre>
+  </div>
+
+  <h2 id="shared">共用目录的安全删法</h2>
+  <p><code>Tencent</code> 和 <code>Kingsoft</code> 是这两家的公共根目录，里面每个子目录对应一个产品。判断"能不能删"只看三件事：</p>
+  <ol>
+    <li><strong>这个产品你卸载了吗</strong>：还留着微信，就不要碰 <code>Tencent\xwechat</code>；只卸了管家，就只删 <code>Tencent\QQPCMgr</code>。</li>
+    <li><strong>子目录是不是共享的</strong>：<code>Tencent\QQ</code> 与 <code>Tencent\QQNT</code> 是两代 QQ 的数据目录，卸载 QQ 时两个都要看；<code>Kingsoft\office6</code> 被 WPS 与部分金山工具共用，只卸了毒霸就不要删它。</li>
+    <li><strong>删完之后有没有程序报错</strong>：删完重启，随便打开一个文档、一个网页验证；报错就立刻用 <code>reg export</code> 的备份回滚注册表，并从回收站还原目录。</li>
+  </ol>
+  <p>根目录本身<strong>不用删</strong>，它是空壳，占 0 字节。删根目录除了让下一个腾讯软件重新创建一遍，没有任何收益，还会让"撤回"变复杂。</p>
+
+  <h2 id="risk">四类东西不要手动删</h2>
+  <ol>
+    <li><strong>聊天记录</strong>：<code>Documents\Tencent Files</code>（QQ）、<code>Documents\xwechat_files</code>（微信）。这是用户数据，不在任何卸载清单里，删了找不回。</li>
+    <li><strong>WPS 配置与模板</strong>：<code>%APPDATA%\kingsoft\office6</code> 里有自定义模板、快捷键、最近文档记录。要保留就先整目录复制一份到 D 盘。</li>
+    <li><strong><code>HKLM\SOFTWARE\Microsoft\CTF</code></strong>：输入法的全局注册表，手删会让系统输入法框架异常，表现为切换输入法卡死。用设置界面移除。</li>
+    <li><strong><code>C:\Windows\System32\drivers</code> 下非目标 <code>.sys</code></strong>：命令行删除没有回收站，删错驱动开不了机。</li>
+  </ol>
+
+  <h2 id="faq">常见问题</h2>
+  <h3>卸载 QQ 后，<code>Tencent</code> 目录还要留着吗？</h3>
+  <p>要。根目录是空壳，还留着微信、QQ 浏览器等其他产品时会继续用；就算全卸了，删根目录也只是省 0 字节，没有意义。</p>
+
+  <h3>电脑管家卸载了，托盘里还有 QQ 小图标？</h3>
+  <p>那是 <code>QQPCTray.exe</code>，电脑管家的托盘进程，服务名是 <code>QQPCMgr</code> / <code>QQPCRTP</code>。按第 1、2 步结束进程并 <code>sc delete</code> 两个服务，重启后消失。</p>
+
+  <h3>金山毒霸的 <code>kisknl.sys</code> 一直删不掉？</h3>
+  <p>它是内核驱动，服务未注销时文件被内核锁定。先 <code>sc stop kisknl</code> 再 <code>sc delete kisknl</code>；仍被占用就按第 7 步登记重启删除，重启后系统会处理。</p>
+
+  <h3>卸了 WPS，双击 docx 提示找不到程序？</h3>
+  <p>文件关联还指向已删除的 <code>wps.exe</code>。在设置 → 默认应用里把 <code>.docx</code>、<code>.xlsx</code>、<code>.pptx</code> 重新指给 Office 或 WPS 的新安装位置即可，不用改注册表。</p>
+
+  <h3>清完这两家，C 盘能腾出多少？</h3>
+  <p>典型情况：QQ + 微信缓存 2～8 GB，腾讯视频缓存 1～10 GB（看你看了多少），电脑管家 300 MB～1 GB，WPS 缓存与云文档副本 500 MB～3 GB。真正的大头永远是视频与聊天缓存，不是你卸载的那个主程序。</p>
+
+  <div class="cta">
+    <h3>不想一条条敲？用残留清理者</h3>
+    <p>残留清理者按产品拆规则，共用目录只动你卸载的那个子目录；工序固定为进程 → 服务 → 驱动 → 计划任务 → 启动项 → ACL → 句柄 → 注册表 → 重启删除，覆盖 360 / 2345 / 腾讯 / 金山四系 53 款。删除前先把文件移进隔离区，保留 7 天可还原，并输出卸载前后的目录与注册表对比报告。永久免费、引擎开源。</p>
+    <a class="btn" href="./">看功能与下载</a>
+    <a class="btn" href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="series">
+    <strong>同系列手册：</strong>
+    <a href="guide-360.html">360 系 8 个残留位置</a>
+    <a href="guide-2345.html">2345 系与主页劫持</a>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本文由残留清理者作者 <a href="https://github.com/a13zhy">zzsaa</a> 维护。服务名与路径按 Windows 10 / 11 x64 实测整理，各产品版本迭代后可能变化，命令均写成"先查再删"，请以本机查询结果为准。删除操作不可恢复，动手前请备份。</p>
+    <p style="margin-top:8px">第三方独立文档，与腾讯、金山及其关联公司无任何关联，未获得其授权或认可。</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/guide-tencent-kingsoft.html#article",
+      "headline": "腾讯电脑管家 / QQ / 微信 / WPS / 金山毒霸卸载后残留怎么清",
+      "description": "腾讯系与金山系软件共用 Tencent、Kingsoft 目录，卸载一个不删共用组件。本文给出电脑管家 QQPCMgr/QQPCRTP 服务、QQ 与微信目录、WPS 的 WPSCloudSvr、毒霸 kxescore/kxetray/kisknl 驱动、驱动精灵服务的清理顺序与命令。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+      "publisher": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+      "mainEntityOfPage": "https://a13zhy.github.io/ResidualCleaner/guide-tencent-kingsoft.html",
+      "image": "https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png",
+      "about": { "@type": "SoftwareApplication", "name": "腾讯电脑管家" }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/guide-tencent-kingsoft.html#howto",
+      "name": "清理腾讯系与金山系软件卸载后的残留（8 步）",
+      "description": "按固定顺序清理腾讯电脑管家、QQ、微信、WPS、金山毒霸卸载后残留的进程、服务、驱动、计划任务、子目录与注册表项，并保留共用根目录。",
+      "totalTime": "PT25M",
+      "tool": [
+        { "@type": "HowToTool", "name": "管理员权限的 PowerShell" },
+        { "@type": "HowToTool", "name": "reg export 备份" }
+      ],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "结束进程", "text": "结束 QQPCTray.exe、kxetray.exe、wpscloudsvr.exe、ksolaunch.exe 等进程，注意 WPS 正在编辑时先保存。" },
+        { "@type": "HowToStep", "position": 2, "name": "停掉并注销服务与驱动", "text": "对 QQPCMgr、QQPCRTP、kxescore、kxetray、kisknl、WPSCloudSvr、DriverGenius 逐个 sc stop 与 sc delete。" },
+        { "@type": "HowToStep", "position": 3, "name": "删除计划任务", "text": "用 schtasks /query 配合 findstr 找出腾讯与金山的更新任务，schtasks /delete /tn ... /f 删除。" },
+        { "@type": "HowToStep", "position": 4, "name": "只删产品子目录", "text": "先列出 ProgramData 下 Tencent 与 Kingsoft 的子目录，只删已卸载产品的那个子目录，保留共用根目录。" },
+        { "@type": "HowToStep", "position": 5, "name": "备份后清注册表", "text": "reg export 导出 Tencent 与 Kingsoft 主键，再删除具体产品子键与 Uninstall 下的残条。" },
+        { "@type": "HowToStep", "position": 6, "name": "修文件关联与输入法", "text": "在系统设置里把 docx/xlsx/pptx 的默认程序改回，移除输入法列表中的幽灵项，不要手删 CTF 注册表。" },
+        { "@type": "HowToStep", "position": 7, "name": "登记重启删除", "text": "把被内核锁定的 kisknl.sys 等文件追加到 PendingFileRenameOperations，重启后由系统删除。" },
+        { "@type": "HowToStep", "position": 8, "name": "重启后复查", "text": "重启后重新列出 Tencent、Kingsoft 子目录与服务，找出复活的项，说明还有任务或服务未清。" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/guide-tencent-kingsoft.html#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "卸载 QQ 后 Tencent 目录还要留着吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "要。根目录是空壳，还留着微信、QQ 浏览器时会继续使用；全卸了删它也只省 0 字节，没有收益。" }
+        },
+        {
+          "@type": "Question",
+          "name": "电脑管家卸载了托盘里还有 QQ 小图标？",
+          "acceptedAnswer": { "@type": "Answer", "text": "那是 QQPCTray.exe，对应服务 QQPCMgr 与 QQPCRTP。结束进程并对两个服务 sc stop、sc delete，重启后消失。" }
+        },
+        {
+          "@type": "Question",
+          "name": "金山毒霸的 kisknl.sys 一直删不掉？",
+          "acceptedAnswer": { "@type": "Answer", "text": "它是内核驱动，服务未注销时文件被内核锁定。先 sc stop kisknl 再 sc delete kisknl；仍被占用就登记到 PendingFileRenameOperations，重启由系统删除。" }
+        },
+        {
+          "@type": "Question",
+          "name": "卸载 WPS 后双击 docx 提示找不到程序？",
+          "acceptedAnswer": { "@type": "Answer", "text": "文件关联仍指向已删除的 wps.exe。在设置 → 默认应用里把 .docx、.xlsx、.pptx 重新指定给 Office 或新安装的 WPS 即可。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

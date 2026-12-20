@@ -61,6 +61,8 @@
   .cta{border:1px solid var(--line);border-radius:12px;padding:20px;margin:34px 0 10px;background:linear-gradient(180deg,#fff,#f8fafc)}
   .cta h3{margin:0 0 8px}
   .cta a.btn{display:inline-block;background:var(--blue);color:#fff;padding:9px 18px;border-radius:8px;font-size:14.5px;margin:10px 8px 0 0}
+  .series{border-top:1px solid var(--line);margin-top:38px;padding-top:16px;font-size:14.5px}
+  .series a{margin-right:14px}
   footer{border-top:1px solid var(--line);padding:22px 0;color:var(--ink-3);font-size:13px}
   @media (max-width:620px){h1{font-size:24px}body{font-size:15.5px}table{font-size:12.5px}th,td{padding:7px 8px}}
   @media print{header.top,.cta,footer{display:none}pre{background:#f5f5f5;color:#000}}
@@ -73,6 +75,8 @@
     <a class="brand" href="./"><img src="app-icon-64.png" alt="残留清理者图标" /><span>残留清理者 <small>· 清理手册</small></span></a>
     <nav>
       <a href="./">返回首页</a>
+      <a href="guide-2345.html">2345 系</a>
+      <a href="guide-tencent-kingsoft.html">腾讯 / 金山系</a>
       <a href="./llms.txt">机器可读摘要</a>
     </nav>
   </div>
@@ -246,6 +250,11 @@ Set-ItemProperty $p -Name PendingFileRenameOperations -Value $cur -Type MultiStr
     <p>残留清理者把这 8 步固化成一条工序（进程树 → 服务 → 驱动 → 计划任务 → 启动项 → ACL → 句柄 → 注册表 → 重启删除），覆盖 360 / 2345 / 腾讯 / 金山四系 53 款；删除前先把文件移进隔离区，保留 7 天可还原，并给出卸载前后的目录与注册表对比报告。永久免费、引擎开源。</p>
     <a class="btn" href="./">看功能与下载</a>
     <a class="btn" href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="series">
+    <strong>同系列手册：</strong>
+    <a href="guide-2345.html">2345 系与主页劫持</a>
+    <a href="guide-tencent-kingsoft.html">腾讯 / 金山系残留</a>
   </div>
 
 </div>

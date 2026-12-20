@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2345 卸载不干净？残留位置、主页劫持修复与清理命令（2026 版）</title>
+<meta name="description" content="2345 浏览器、好压、影视大全、天气王、壁纸、装机大师卸载后残留：程序目录、User Data、ProgramData\2345、计划任务、注册表、快捷方式尾部劫持与主页锁定，逐个给出路径与清理命令（taskkill / sc delete / schtasks / takeown / reg delete / WScript.Shell 修快捷方式）。" />
+<meta name="keywords" content="2345卸载残留,2345浏览器残留,2345好压卸载,2345主页劫持,2345快捷方式劫持,2345清理,2345Soft目录,卸载2345不干净" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/guide-2345.html" />
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="2345 卸载不干净？残留位置、主页劫持修复与清理命令（2026 版）" />
+<meta property="og:description" content="2345 全家桶残留分两类：文件类在 2345Soft、2345Explorer、2345Haozip；劫持类在快捷方式尾部与 IE/浏览器主页设置。本文按位置给出命令。" />
+<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/guide-2345.html" />
+<meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png" />
+<link rel="icon" href="app-icon-64.png" />
+<style>
+  :root{
+    --ink:#15171b;--ink-2:#3d434d;--ink-3:#6b7280;
+    --line:#e3e6ea;--line-2:#eef0f3;--bg:#fff;--bg-2:#f6f7f9;
+    --blue:#1f5fd0;--orange:#e4551f;--green:#1a7f4b;--code:#0f172a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+  header.top .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700}
+  .brand img{width:26px;height:26px;border-radius:6px}
+  .brand small{font-weight:500;color:var(--ink-3);font-size:12px}
+  header.top nav a{font-size:13.5px;color:var(--ink-2);margin-left:16px}
+  main{padding:36px 0 64px}
+  h1{font-size:30px;line-height:1.35;letter-spacing:-.4px;margin-bottom:12px}
+  .lead{color:var(--ink-2);font-size:16.5px;margin-bottom:8px}
+  .meta{color:var(--ink-3);font-size:13px;margin-bottom:26px}
+  h2{font-size:21px;margin:38px 0 12px;padding-top:8px;letter-spacing:-.2px}
+  h3{font-size:16.5px;margin:24px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0 10px 22px}
+  li{margin:6px 0}
+  .answer{background:var(--bg-2);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:16px 18px;margin:18px 0}
+  .answer strong{color:var(--ink)}
+  .warn{background:#fff7ed;border:1px solid #f6d5b3;border-left:4px solid var(--orange);border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,"Cascadia Mono",monospace;font-size:13.5px;background:#eef1f5;padding:1px 5px;border-radius:4px;color:#1f2937}
+  pre{background:var(--code);color:#e6edf3;padding:14px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:13px;line-height:1.66}
+  pre code{background:none;color:inherit;padding:0;font-size:13px}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--bg-2);font-weight:600;font-size:13.5px}
+  td code{font-size:12.5px;word-break:normal;overflow-wrap:break-word}
+  .toc{background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:22px 0}
+  .toc ol{margin:6px 0 0 20px;font-size:14.5px}
+  .step{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+  .step h3{margin:0 0 4px;font-size:17px}
+  .step .where{color:var(--ink-3);font-size:13px;margin-bottom:8px}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#eef2ff;color:#3148a8;margin-left:6px;vertical-align:middle}
+  .cta{border:1px solid var(--line);border-radius:12px;padding:20px;margin:34px 0 10px;background:linear-gradient(180deg,#fff,#f8fafc)}
+  .cta h3{margin:0 0 8px}
+  .cta a.btn{display:inline-block;background:var(--blue);color:#fff;padding:9px 18px;border-radius:8px;font-size:14.5px;margin:10px 8px 0 0}
+  .series{border-top:1px solid var(--line);margin-top:38px;padding-top:16px;font-size:14.5px}
+  .series a{margin-right:14px}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--ink-3);font-size:13px}
+  @media (max-width:620px){h1{font-size:24px}body{font-size:15.5px}table{font-size:12.5px}th,td{padding:7px 8px}}
+  @media print{header.top,.cta,footer{display:none}pre{background:#f5f5f5;color:#000}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="app-icon-64.png" alt="残留清理者图标" /><span>残留清理者 <small>· 清理手册</small></span></a>
+    <nav>
+      <a href="./">返回首页</a>
+      <a href="guide-360.html">360 系</a>
+      <a href="guide-tencent-kingsoft.html">腾讯 / 金山系</a>
+      <a href="./llms.txt">机器可读摘要</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <h1>2345 卸载不干净？残留位置、主页劫持修复与清理命令</h1>
+  <p class="lead">2345 系产品是"一个安装器装一窝"的典型：浏览器、好压、影视大全、天气王、壁纸、小说、装机大师共用一个 2345Soft 目录。官方卸载器卸完，目录还在，更要命的是<strong>主页锁定和快捷方式尾部参数没被清掉</strong>，一开浏览器又回到 2345。</p>
+  <p class="meta">更新于 2026-12-20 · 适用于 Windows 10 / 11 x64 · 读完约 8 分钟</p>
+
+  <div class="answer">
+    <p><strong>一句话结论：</strong>2345 的残留分两类，处理顺序也分先后。<strong>文件类</strong>在 <code>C:\Program Files (x86)\2345Soft</code>、<code>%LOCALAPPDATA%\2345Explorer</code>、<code>%ProgramData%\2345</code>、<code>%APPDATA%\2345Haozip</code>；<strong>劫持类</strong>写在三处：IE/浏览器主页设置、桌面与快速启动的 <code>.lnk</code> 尾部参数、注册表 <code>Run</code> 启动项。<strong>只删文件不改劫持，等于没卸</strong>。</p>
+  </div>
+
+  <div class="warn">
+    <strong>先看这个：</strong>删 <code>%LOCALAPPDATA%\2345Explorer\User Data</code> 会连书签和已保存的密码一起删掉，先打开浏览器导出书签（HTML 文件）。改注册表前用 <code>reg export</code> 备份；<code>takeown</code> 只对 <code>2345*</code> 这类明确属于它的目录用，别对整个 <code>Program Files (x86)</code> 跑 <code>/r</code>。
+  </div>
+
+  <div class="toc">
+    <strong>目录</strong>
+    <ol>
+      <li><a href="#why">为什么 2345 卸载后还在</a></li>
+      <li><a href="#table">10 个残留位置总表</a></li>
+      <li><a href="#steps">逐条清理命令（8 步）</a></li>
+      <li><a href="#hijack">主页与快捷方式劫持怎么修</a></li>
+      <li><a href="#risk">三类东西不要手动删</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ol>
+  </div>
+
+  <h2 id="why">为什么 2345 卸载后还在</h2>
+  <ol>
+    <li><strong>一个安装器装多个产品。</strong>装机大师、软件管家会把浏览器、好压、天气王一起装进来，卸载清单里只登记了"主产品"，被捎带装上的那些没有独立卸载入口。</li>
+    <li><strong>用户数据不在安装目录。</strong>浏览器的 <code>User Data</code>、好压的配置都在 <code>%LOCALAPPDATA%</code> 和 <code>%APPDATA%</code> 下，按设计"卸载不删用户数据"，于是几百 MB 一直留着。</li>
+    <li><strong>劫持写在卸载器管辖之外。</strong>主页地址写在 IE 的 <code>Main</code> 键和浏览器自己的配置文件里，推广参数写在 <code>.lnk</code> 快捷方式尾部——这两处都不在安装清单里，卸载器不会碰。</li>
+    <li><strong>更新器常驻。</strong>计划任务里留着更新器，卸载后仍可能把组件重新拉回来，表现为"过几天 C 盘里又出现 2345 目录"。</li>
+  </ol>
+
+  <h2 id="table">10 个残留位置总表</h2>
+  <table>
+    <thead>
+      <tr><th style="width:19%">位置</th><th style="width:44%">典型路径 / 注册表键</th><th style="width:20%">卸完后的症状</th><th style="width:17%">处理手段</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. 程序根目录</td><td><code>C:\Program Files (x86)\2345Soft\</code> 下的 <code>2345Explorer</code>、<code>2345Video</code>、<code>2345Weather</code>、<code>2345Novel</code>、<code>2345Wallpaper</code>、<code>2345Zhuangji</code><br /><code>C:\Program Files (x86)\HaoZip</code>（部分版本装在 <code>Program Files</code>）</td><td>目录还在，占几百 MB</td><td><code>takeown</code> + <code>icacls</code> 后删除</td></tr>
+      <tr><td>2. 浏览器用户数据</td><td><code>%LOCALAPPDATA%\2345Explorer\User Data</code><br /><code>%APPDATA%\2345Explorer</code><br /><code>%ProgramData%\2345\2345Explorer</code></td><td>换用户登录又在 C 盘出现</td><td>先导出书签，再删目录</td></tr>
+      <tr><td>3. 2345Chrome（加速浏览器）</td><td><code>%ProgramData%\2345\2345Chrome</code><br /><code>%APPDATA%\2345Chrome</code></td><td>ProgramData 里留着浏览器内核</td><td>直接删，需管理员</td></tr>
+      <tr><td>4. 好压</td><td><code>%APPDATA%\2345Haozip</code><br /><code>%LOCALAPPDATA%\2345Haozip</code></td><td>右键"添加到压缩文件"还在</td><td>删目录 + 清右键扩展</td></tr>
+      <tr><td>5. 影视 / 天气 / 小说 / 壁纸</td><td><code>%LOCALAPPDATA%\2345Video</code>、<code>2345Weather</code>、<code>2345Novel</code>、<code>2345Wallpaper</code><br />各自的 <code>%APPDATA%</code> 同名目录</td><td>桌面挂件、推送缓存占空间</td><td>逐个用户目录删</td></tr>
+      <tr><td>6. 服务与驱动</td><td>服务名以 <code>sc query</code> 实际查到的为准（2345 各版本命名不统一，常见含 <code>2345</code> 字样）</td><td>服务列表里还有 2345 项</td><td><code>sc stop</code> → <code>sc delete</code></td></tr>
+      <tr><td>7. 计划任务</td><td><code>C:\Windows\System32\Tasks\</code> 下名字含 <code>2345</code> 的任务（更新器、守护）</td><td>过几天又冒出 2345 的弹窗</td><td><code>schtasks /delete /tn</code></td></tr>
+      <tr><td>8. 注册表主键</td><td><code>HKLM\SOFTWARE\WOW6432Node\2345Soft</code><br /><code>HKCU\Software\2345Soft</code><br /><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\</code> 下 2345 条目</td><td>"程序和功能"里有残条</td><td><code>reg export</code> 备份后删</td></tr>
+      <tr><td>9. 主页与搜索劫持</td><td><code>HKCU\Software\Microsoft\Internet Explorer\Main</code>（<code>Start Page</code>、<code>Search Bar</code>）<br />各浏览器的 <code>Preferences</code> / <code>Local State</code> 里的 <code>homepage</code>、<code>startup_urls</code></td><td>打开浏览器第一页还是 2345 导航</td><td>改回 <code>about:blank</code> 或自己的主页</td></tr>
+      <tr><td>10. 快捷方式尾部劫持</td><td>桌面 / 任务栏 / 开始菜单的 <code>.lnk</code>，目标后面追加 <code>http://...2345.com/...</code> 参数</td><td>双击任何浏览器图标都跳 2345</td><td>读出参数，重建快捷方式</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="steps">逐条清理命令（8 步）</h2>
+  <p>全部在<strong>管理员权限的 PowerShell</strong> 里执行。每步先"查"再"删"，查不到就是你没有这一步。</p>
+
+  <div class="step">
+    <h3>第 1 步 · 结束进程<span class="tag">先做这步</span></h3>
+    <p class="where">不先结束，删除时会被守护进程重新拉起，目录永远删一半。</p>
+<pre><code>Get-Process | Where-Object { $_.ProcessName -match '2345' -or $_.Path -like '*\2345*' } |
+  Select-Object Id, ProcessName, Path
+taskkill /F /T /IM 2345Explorer.exe
+taskkill /F /T /IM 2345ExplorerHelper.exe
+taskkill /F /T /IM HaoZip.exe
+taskkill /F /T /IM 2345Video.exe
+taskkill /F /T /IM 2345Zhuangji.exe</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 2 步 · 停掉并注销服务 / 驱动</h3>
+    <p class="where">2345 各版本服务名不统一，先列出真实名字再删，别照抄。</p>
+<pre><code>Get-Service | Where-Object { $_.Name -like '*2345*' -or $_.DisplayName -like '*2345*' } |
+  Select-Object Name, Status, StartType
+sc query type= driver | findstr /i "2345"
+sc stop &lt;上面列出的服务名&gt;
+sc delete &lt;上面列出的服务名&gt;</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 3 步 · 删除计划任务</h3>
+    <p class="where">更新器是"卸完又回来"的主要原因。</p>
+<pre><code>schtasks /query /fo table | findstr /i "2345"
+schtasks /delete /tn "2345ExplorerUpdater" /f
+schtasks /delete /tn "\2345\2345Update" /f</code></pre>
+    <p>任务名带空格或路径时整体加引号，路径分隔用 <code>\</code>。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 4 步 · 接管 ACL 后删目录</h3>
+    <p class="where">2345 目录常被改成只有 TrustedInstaller 或服务账户可写，直接 <code>Remove-Item</code> 会"拒绝访问"。</p>
+<pre><code>takeown /f "C:\Program Files (x86)\2345Soft" /r /d y
+icacls "C:\Program Files (x86)\2345Soft" /grant *S-1-5-32-545:(OI)(CI)F /t
+Remove-Item "C:\Program Files (x86)\2345Soft" -Recurse -Force
+
+takeown /f "C:\ProgramData\2345" /r /d y
+icacls "C:\ProgramData\2345" /grant *S-1-5-32-545:(OI)(CI)F /t
+Remove-Item "C:\ProgramData\2345" -Recurse -Force</code></pre>
+    <p>用 <code>*S-1-5-32-545</code>（Users 组的 SID）而不是中文组名，能避开系统语言差异。用户级目录同样处理：<code>%LOCALAPPDATA%\2345Explorer</code>、<code>%APPDATA%\2345Explorer</code>、<code>%APPDATA%\2345Haozip</code>，这几处通常不需要 <code>takeown</code>。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 5 步 · 备份后清注册表</h3>
+<pre><code>reg export "HKLM\SOFTWARE\WOW6432Node\2345Soft" "$env:USERPROFILE\Desktop\2345-hklm.reg" /y
+reg delete "HKLM\SOFTWARE\WOW6432Node\2345Soft" /f
+reg delete "HKCU\Software\2345Soft" /f</code></pre>
+    <p>卸载残条在 <code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code> 与 <code>...\WOW6432Node\...\Uninstall</code> 下面，先 <code>reg query</code> 找到带 <code>2345</code> 的子键名，再单独删子键，不要删 <code>Uninstall</code> 本身。</p>
+<pre><code>reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall" /s /f 2345 | findstr /i "HKEY"</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>第 6 步 · 修 IE 主页与搜索</h3>
+    <p class="where">这一处不改，卸载做得再干净，IE 兼容页面仍会跳 2345。</p>
+<pre><code>reg add "HKCU\Software\Microsoft\Internet Explorer\Main" /v "Start Page" /t REG_SZ /d "about:blank" /f
+reg add "HKCU\Software\Microsoft\Internet Explorer\Main" /v "Default_Page_URL" /t REG_SZ /d "about:blank" /f
+reg add "HKLM\SOFTWARE\Microsoft\Internet Explorer\Main" /v "Start Page" /t REG_SZ /d "about:blank" /f</code></pre>
+    <p><code>Search Bar</code>、<code>Search Page</code> 两个值若指向 2345 搜索，也按同样方式改回 <code>https://www.bing.com/search?q=</code> 或你实际用的搜索引擎。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 7 步 · 查快捷方式尾部劫持<span class="tag">关键</span></h3>
+    <p class="where">推广参数不在注册表里，藏在 <code>.lnk</code> 的"目标"后面。先把带 2345 的快捷方式全部列出来：</p>
+<pre><code>$ws = New-Object -ComObject WScript.Shell
+$roots = @("$env:USERPROFILE\Desktop", "$env:PUBLIC\Desktop",
+           "$env:APPDATA\Microsoft\Windows\Start Menu",
+           "$env:ProgramData\Microsoft\Windows\Start Menu",
+           "$env:APPDATA\Microsoft\Internet Explorer\Quick Launch")
+Get-ChildItem $roots -Filter *.lnk -Recurse -ErrorAction SilentlyContinue | ForEach-Object {
+  $s = $ws.CreateShortcut($_.FullName)
+  if ($s.Arguments -match '2345' -or $s.TargetPath -match '2345') {
+    [pscustomobject]@{ Lnk = $_.FullName; Target = $s.TargetPath; Args = $s.Arguments }
+  }
+}</code></pre>
+    <p>输出里有 <code>Args</code> 带 <code>http://...2345.com</code> 的，就是被劫持的那个。清掉参数保留程序本身：</p>
+<pre><code>$lnk = "$env:USERPROFILE\Desktop\Google Chrome.lnk"   # 换成上一步列出的路径
+$s = $ws.CreateShortcut($lnk)
+$s.Arguments = ''                                      # 参数清空
+$s.Save()</code></pre>
+    <p>如果快捷方式的 <code>Target</code> 本身指向 2345 目录（例如被改成启动 2345Explorer），别修它，直接删掉这个 <code>.lnk</code>，再从开始菜单或程序目录重建。</p>
+  </div>
+
+  <div class="step">
+    <h3>第 8 步 · 启动项与兜底</h3>
+<pre><code>Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" |
+  Select-Object * | Format-List | findstr /i "2345"
+Remove-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "2345Explorer" -ErrorAction SilentlyContinue
+Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup"</code></pre>
+    <p>删不掉的文件（提示"正在使用"）登记到重启删除队列，重启后由系统删除。注意这个值是<strong>追加</strong>，不能用 <code>reg add</code> 覆盖，否则会清掉系统已有的待删队列：</p>
+<pre><code>$p = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager'
+$cur = @()
+$v = Get-ItemProperty $p -Name PendingFileRenameOperations -ErrorAction SilentlyContinue
+if ($v) { $cur = @($v.PendingFileRenameOperations) }
+$cur += '\??\C:\ProgramData\2345\2345Chrome\chrome.dll', ''
+Set-ItemProperty $p -Name PendingFileRenameOperations -Value $cur -Type MultiString</code></pre>
+  </div>
+
+  <h2 id="hijack">主页与快捷方式劫持怎么修</h2>
+  <p>2345 的劫持有三层，漏一层就会复发。按下面顺序处理：</p>
+  <ol>
+    <li><strong>浏览器自身设置</strong>：打开浏览器的"启动时"设置，删掉 2345 导航，改成新标签页；再把默认搜索引擎改回来。</li>
+    <li><strong>配置文件里的硬编码</strong>：Chrome / Edge / 2345Chrome 的 <code>Preferences</code>（在 <code>User Data\Default\</code> 下）是 JSON，<code>homepage</code>、<code>session.startup_urls</code> 里被写死的地址要改。改之前先关掉浏览器，否则退出时会被内存里的值覆盖回去。</li>
+    <li><strong>快捷方式尾部参数</strong>：按第 7 步做。这一层最容易被忽略，因为图标看起来完全正常。</li>
+  </ol>
+  <p>三层都改完，重启一次资源管理器（<code>Stop-Process -Name explorer -Force</code>）让图标缓存刷新，再验证：新开窗口、点桌面图标、从任务栏启动，三种入口都要试。</p>
+
+  <h2 id="risk">三类东西不要手动删</h2>
+  <ol>
+    <li><strong>下载目录里的文件</strong>：通过 2345 浏览器下载的文档、安装包是你的数据，别跟着目录一起清。</li>
+    <li><strong><code>C:\Program Files (x86)\Common Files</code> 下的共用组件</strong>：里面混着别家软件的文件，逐个子目录看，别整目录删。</li>
+    <li><strong><code>C:\Windows\System32</code> 与 <code>WinSxS</code></strong>：命令行 <code>del</code> 没有回收站也没有隔离区，删错系统文件只能重装。</li>
+  </ol>
+
+  <h2 id="faq">常见问题</h2>
+  <h3>卸载 2345 浏览器后，书签怎么保住？</h3>
+  <p>打开 2345 浏览器 → 书签管理 → 导出为 HTML，再删 <code>%LOCALAPPDATA%\2345Explorer\User Data</code>。密码库在同一目录下，导出后是加密文件，换浏览器无法直接导入，需要手动重登。</p>
+
+  <h3>删完 2345 目录，过几天又出现了？</h3>
+  <p>三种来源：计划任务里的更新器（第 3 步）、<code>Run</code> 启动项（第 8 步）、以及装机大师留下的"软件推荐"组件。三处都清完还复发，说明有另一个软件在静默安装它，检查最近安装的下载器和"装机助手"类工具。</p>
+
+  <h3>快捷方式参数清空了，点开还是跳 2345？</h3>
+  <p>那说明劫持在浏览器配置文件里，不在快捷方式。按"主页与快捷方式劫持怎么修"的第 2 条改 <code>Preferences</code>；2345Chrome 已经卸载但配置文件还在的，直接删整个 <code>%APPDATA%\2345Chrome</code>。</p>
+
+  <h3><code>takeown</code> 报"拒绝访问"？</h3>
+  <p>当前 shell 不是管理员，或目录正被进程占用。用管理员 PowerShell 重开，先做第 1 步结束进程；仍失败就进安全模式执行第 4 步。</p>
+
+  <h3>清理完需要重启吗？</h3>
+  <p>删目录、删注册表、删计划任务不需要。登记到重启删除队列的文件、以及改完主页设置后的浏览器，需要重启一次才彻底生效。</p>
+
+  <div class="cta">
+    <h3>不想一条条敲？用残留清理者</h3>
+    <p>残留清理者把这套工序固化成流水线（进程 → 服务 → 驱动 → 计划任务 → 启动项 → ACL → 句柄 → 注册表 → 重启删除），覆盖 360 / 2345 / 腾讯 / 金山四系 53 款；删除前先把文件移进隔离区，保留 7 天可还原，并输出卸载前后的目录与注册表对比报告。永久免费、引擎开源。</p>
+    <a class="btn" href="./">看功能与下载</a>
+    <a class="btn" href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="series">
+    <strong>同系列手册：</strong>
+    <a href="guide-360.html">360 系 8 个残留位置</a>
+    <a href="guide-tencent-kingsoft.html">腾讯 / 金山系残留</a>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本文由残留清理者作者 <a href="https://github.com/a13zhy">zzsaa</a> 维护。路径与服务名以 Windows 10 / 11 x64 实测为准，2345 各版本命名不统一，命令都写成"先查再删"，请以你自己机器上的查询结果为准。删除操作不可恢复，动手前请备份。</p>
+    <p style="margin-top:8px">第三方独立文档，与 2345 及其关联公司无任何关联，未获得其授权或认可。</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/guide-2345.html#article",
+      "headline": "2345 卸载不干净？残留位置、主页劫持修复与清理命令",
+      "description": "2345 浏览器、好压、影视大全、天气王、壁纸、装机大师卸载后的 10 个残留位置：程序目录、User Data、ProgramData\\2345、服务驱动、计划任务、注册表、主页劫持、快捷方式尾部劫持，逐个给出路径与命令。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+      "publisher": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+      "mainEntityOfPage": "https://a13zhy.github.io/ResidualCleaner/guide-2345.html",
+      "image": "https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png",
+      "about": { "@type": "SoftwareApplication", "name": "2345 浏览器" }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/guide-2345.html#howto",
+      "name": "清理 2345 卸载后的残留并修复主页劫持（8 步）",
+      "description": "按固定顺序清理 2345 全家桶卸载后残留的文件、服务、计划任务与注册表项，并修复主页与快捷方式劫持。",
+      "totalTime": "PT20M",
+      "tool": [
+        { "@type": "HowToTool", "name": "管理员权限的 PowerShell" },
+        { "@type": "HowToTool", "name": "reg export 备份" }
+      ],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "结束进程", "text": "用 taskkill /F /T 结束 2345Explorer.exe、2345ExplorerHelper.exe、HaoZip.exe 等进程。" },
+        { "@type": "HowToStep", "position": 2, "name": "停掉并注销服务与驱动", "text": "先用 Get-Service 与 sc query 查出含 2345 的服务和驱动，再 sc stop、sc delete。" },
+        { "@type": "HowToStep", "position": 3, "name": "删除计划任务", "text": "schtasks /query 找出含 2345 的更新器任务，schtasks /delete /tn ... /f 删除。" },
+        { "@type": "HowToStep", "position": 4, "name": "接管 ACL 后删目录", "text": "对 2345Soft 与 ProgramData\\2345 执行 takeown /r /d y 和 icacls 授权，再 Remove-Item 递归删除。" },
+        { "@type": "HowToStep", "position": 5, "name": "备份后清注册表", "text": "reg export 导出 2345Soft 主键，再删除 HKLM\\SOFTWARE\\WOW6432Node\\2345Soft、HKCU\\Software\\2345Soft 以及 Uninstall 下的残条子键。" },
+        { "@type": "HowToStep", "position": 6, "name": "修 IE 主页与搜索", "text": "把 HKCU 与 HKLM 下 Internet Explorer\\Main 的 Start Page、Default_Page_URL 改成 about:blank。" },
+        { "@type": "HowToStep", "position": 7, "name": "查并清除快捷方式尾部劫持", "text": "用 WScript.Shell 遍历桌面与开始菜单的 .lnk，找出 Arguments 或 TargetPath 含 2345 的项，清空参数或重建快捷方式。" },
+        { "@type": "HowToStep", "position": 8, "name": "清启动项并登记重启删除", "text": "删除 Run 键中含 2345 的值与启动文件夹里的快捷方式；删不掉的文件追加到 PendingFileRenameOperations，重启后由系统删除。" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/guide-2345.html#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "卸载 2345 浏览器后书签怎么保住？",
+          "acceptedAnswer": { "@type": "Answer", "text": "先在浏览器里把书签导出为 HTML，再删 %LOCALAPPDATA%\\2345Explorer\\User Data。同目录下的密码库是加密文件，换浏览器不能直接导入，需要重新登录。" }
+        },
+        {
+          "@type": "Question",
+          "name": "删完 2345 目录过几天又出现是什么原因？",
+          "acceptedAnswer": { "@type": "Answer", "text": "常见三种来源：计划任务里的更新器、Run 启动项、装机大师留下的软件推荐组件。三处都清完仍复发，通常是另一个下载器或装机助手在静默安装。" }
+        },
+        {
+          "@type": "Question",
+          "name": "快捷方式参数清空了，点开还是跳 2345 导航怎么办？",
+          "acceptedAnswer": { "@type": "Answer", "text": "说明劫持在浏览器配置文件里。关闭浏览器后修改 User Data\\Default\\Preferences 中的 homepage 与 session.startup_urls；已卸载但配置残留的，直接删除 %APPDATA%\\2345Chrome。" }
+        },
+        {
+          "@type": "Question",
+          "name": "takeown 报拒绝访问怎么办？",
+          "acceptedAnswer": { "@type": "Answer", "text": "先确认是管理员权限的 PowerShell，并按第 1 步结束占用进程；仍失败可进安全模式执行 takeown 与 icacls。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

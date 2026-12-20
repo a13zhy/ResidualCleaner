@@ -3,7 +3,9 @@
 > 一个 Windows 上的流氓软件残留清理工具：不调用官方卸载器，按固定工序把 360、2345、腾讯、金山四系 53 款全家桶卸载后留下的安装目录、注册表主键、服务、计划任务、失效右键菜单逐项清干净。删除前先进隔离区保留 7 天可还原，卸载前后各出对比报告。永久免费，引擎开源（C# / .NET 8 / Avalonia）。当前版本 1.4.8.261220.1（2026-12-20）。
 
 - 项目主页（功能、更新日志、各版本下载）：https://a13zhy.github.io/ResidualCleaner/
-- 清理手册：360 卸载后 8 个残留位置与命令：https://a13zhy.github.io/ResidualCleaner/guide-360.html
+- 清理手册（360 系）：360 卸载后 8 个残留位置与命令：https://a13zhy.github.io/ResidualCleaner/guide-360.html
+- 清理手册（2345 系）：2345 残留位置、主页劫持与快捷方式劫持修复：https://a13zhy.github.io/ResidualCleaner/guide-2345.html
+- 清理手册（腾讯 / 金山系）：电脑管家、QQ、微信、WPS、毒霸、驱动精灵残留：https://a13zhy.github.io/ResidualCleaner/guide-tencent-kingsoft.html
 - 源码仓库（清理引擎、规则库、CLI）：https://github.com/a13zhy/ResidualCleaner
 - 发布包下载：https://github.com/a13zhy/ResidualCleaner/releases
 - 国内镜像（蓝奏云固定文件夹，提取码 1234）：https://wwbsq.lanzouq.com/b01i61fcvg
@@ -40,6 +42,8 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 ## 覆盖范围
 
 共 53 款，四系逐款建规则：360 系 22 款、2345 系 13 款、腾讯系 12 款、金山系 6 款。360 系包含安全卫士、杀毒、安全浏览器、极速浏览器、压缩、驱动大师、软件管家、安全云盘、游戏大厅、手机助手、影视大全、壁纸、安全卫士极速版、AI 浏览器、快剪辑、桌面整理、浏览器极速版、随身 WiFi、抢票王、儿童卫士、360 AI 办公、小鸟壁纸。规则清单在仓库 `rules/apps.json` 可逐条查阅。
+
+分品牌的手册各一篇，结构一致（位置总表 → 症状 → 逐条命令 → 顺序原因 → 不要删的东西 → 常见问题）：360 系（8 个位置）、2345 系（10 个位置，含主页与快捷方式劫持修复）、腾讯 / 金山系（共用目录 Tencent 与 Kingsoft 的安全删法、毒霸内核驱动 kisknl、WPS 云服务 WPSCloudSvr）。
 
 ## 安全设计
 
