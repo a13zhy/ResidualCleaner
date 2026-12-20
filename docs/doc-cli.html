@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>命令行 rc：批量处理与写进脚本 · 残留清理者文档</title>
+<meta name="description" content="残留清理者命令行工具 rc 的完整用法：scan / entries / clean / q / rules 五个子命令与参数、退出码 0/1/2 的含义、graph 界面的 --silent 批量模式、放进任务计划定期巡检的写法。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">
+<link rel="stylesheet" href="doc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "命令行 rc：批量处理与写进脚本",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/doc-cli.html",
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html" aria-current="page">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">进阶 · 第 5 篇</p>
+    <h1>命令行 rc：批量处理与写进脚本</h1>
+    <p class="lead">五个子命令，全部参数都在这一页。适合机房、适合写 .bat、适合不想点鼠标的时候。</p>
+    <div class="hero-meta">
+      <span class="chip">退出码 <b>0 / 1 / 2</b></span>
+      <span class="chip">默认<b>只预览</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="toc">
+    <h4>本页目录</h4>
+    <ul>
+      <li><a href="#get">rc.exe 从哪来</a></li>
+      <li><a href="#cmd">五个子命令</a></li>
+      <li><a href="#scan">scan：先看清楚</a></li>
+      <li><a href="#clean">clean：默认只预览</a></li>
+      <li><a href="#exit">退出码怎么用</a></li>
+      <li><a href="#gui">界面的批量模式</a></li>
+      <li><a href="#task">放进任务计划</a></li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+
+    <div class="callout warn">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">先说清楚</b>
+        <p>发布包主体是图形界面。<code>rc.exe</code> 是仓库里单独一个命令行工程（<code>src/ResidualCleaner.Cli</code>，程序名就叫 <code>rc</code>），要用就自己构建一次，命令在下面。</p>
+      </div>
+    </div>
+
+    <h2 id="get">rc.exe 从哪来</h2>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 需要 .NET 8 SDK</div>
+      <pre><code>git clone https://github.com/a13zhy/ResidualCleaner.git
+cd ResidualCleaner
+
+dotnet publish src\ResidualCleaner.Cli\ResidualCleaner.Cli.csproj `
+  -c Release -r win-x64 --self-contained false `
+  -o .\out\cli
+
+.\out\cli\rc.exe help</code></pre>
+    </div>
+    <p>它和图形界面共用同一套引擎（<code>ResidualCleaner.Core</code>），所以清理行为、隔离区、报告格式完全一致。</p>
+
+    <h2 id="cmd">五个子命令</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>命令</th><th>作用</th><th>参数</th></tr></thead>
+        <tbody>
+          <tr><td><code>rc scan</code></td><td>扫描目标软件及其残留</td><td><code>--brand=360|2345|tn|ks</code>、<code>--size</code></td></tr>
+          <tr><td><code>rc entries</code></td><td>列出注册表里的相关卸载项</td><td>无</td></tr>
+          <tr><td><code>rc clean</code></td><td>清理某个软件的残留</td><td><code>--app=&lt;key&gt;</code>、<code>--yes</code>、<code>--allow-user-data</code></td></tr>
+          <tr><td><code>rc q</code></td><td>隔离区：列出 / 还原 / 清过期</td><td><code>--restore=&lt;id&gt;</code>、<code>--purge</code></td></tr>
+          <tr><td><code>rc rules</code></td><td>规则库：看版本 / 立即更新</td><td><code>--update</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>rc help</code> 打出来的就是程序里写死的那段：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>rc help</div>
+      <pre><code>残留清理者 · 命令行
+
+  rc scan [--brand=360|2345|tn|ks] [--size]   扫描本机存在的目标软件及其残留
+  rc entries                                  列出注册表里的相关卸载项
+  rc clean --app=&lt;key&gt; [--yes]                清理某个软件的残留（默认只预览）
+  rc q [--restore=&lt;id&gt;] [--purge]             隔离区：列出 / 还原 / 清理过期
+  rc rules [--update]                         规则库：查看版本 / 立即更新</code></pre>
+    </div>
+
+    <h2 id="scan">scan：先看清楚</h2>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+      <pre><code>rc scan --size                # 全品牌，统计体积（慢）
+rc scan --brand=360           # 只看 360
+rc scan --brand=tn --size     # 腾讯系，带体积</code></pre>
+    </div>
+    <p>输出是软件名、品牌、条目数、占用。不加 <code>--size</code> 时体积列显示 <code>-</code>，扫描快很多。</p>
+    <div class="callout">
+      <div class="ic">i</div>
+      <div>
+        <b class="t">品牌简写</b>
+        <p><code>360</code>、<code>2345</code>、<code>tn</code>、<code>ks</code>。写错品牌时程序会直接把可选值列出来，不会静默返回空结果。</p>
+      </div>
+    </div>
+
+    <h2 id="clean">clean：默认只预览</h2>
+    <p>不带 <code>--yes</code> 只打印清单，不动手。这是有意设计的——命令行没有"确认框"，就不该有隐式删除。</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+      <pre><code>rc clean --app=360safe          # 预览
+rc clean --app=360safe --yes    # 执行，文件先进隔离区</code></pre>
+    </div>
+    <p>跑完输出三行：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>输出示例</div>
+      <pre><code>清理完成：成功 12，失败 1，释放 1.8 GB，待重启删除 1
+报告：C:\Users\...\ResidualCleaner\reports\20261220_193640\对比报告.html
+还原：rc q --restore=&lt;id&gt;</code></pre>
+    </div>
+    <p>如果剩下的条目全在用户数据目录里，它会直接告诉你"没有可清理的条目（剩下的都属于用户数据）"，而不是假装清完了。</p>
+
+    <h2 id="exit">退出码怎么用</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>码</th><th>含义</th><th>脚本里</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>成功（预览也算）</td><td>继续</td></tr>
+          <tr><td>1</td><td>参数错、找不到软件、没扫到残留、未知命令</td><td>打印提示并跳过</td></tr>
+          <tr><td>2</td><td>清理执行了，但有失败项</td><td>记录，多半被占用，重启后再跑</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>批处理 · 逐品牌清理</div>
+      <pre><code>@echo off
+for %%b in (360 2345 tn ks) do (
+  rc.exe clean --app=%%b --yes
+  if errorlevel 2 echo [%%b] 有失败项，重启后再试
+)</code></pre>
+    </div>
+    <p><code>--app</code> 要的是规则库里的键名（<code>360safe</code>、<code>360zip</code>、<code>qq</code>、<code>wps</code>…），不是品牌。不知道键名就先 <code>rc scan</code>，第一列就是。</p>
+
+    <h2 id="gui">界面的批量模式</h2>
+    <p>不构建命令行也能批量。主页"批量清理"区域下方写着一行小字，就是用法：</p>
+    <blockquote>
+      <p>一次卸载该品牌下检测到的全部产品，清理过程与结果确认和手动卸载完全一致。机房批量部署可用命令行 --silent --groups=360,tn。</p>
+      <cite>—— 程序主页原文</cite>
+    </blockquote>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+      <pre><code>.\ResidualCleaner.exe --silent --groups=360,tn</code></pre>
+    </div>
+    <p><code>--groups</code> 逗号分隔，取值同上四种。</p>
+
+    <h2 id="task">放进任务计划</h2>
+    <p>定期只扫不删，结果自己看：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 管理员</div>
+      <pre><code>$action  = New-ScheduledTaskAction -Execute 'C:\Tools\rc\rc.exe' -Argument 'scan --size'
+$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 3am
+Register-ScheduledTask -TaskName 'ResidualScanWeekly' `
+  -Action $action -Trigger $trigger -RunLevel Highest</code></pre>
+    </div>
+    <blockquote>
+      <p>要把输出存文件，得包一层 <code>cmd /c</code>：<code>-Argument '/c "C:\Tools\rc\rc.exe" scan --size &gt; D:\logs\rc.txt 2&gt;&amp;1'</code>。计划任务不会替你捕 stdout。</p>
+    </blockquote>
+
+    <div class="promo">
+      <div class="k">给运维</div>
+      <h4>先全量扫，把清单存下来再决定删什么</h4>
+      <p>机器多的时候最稳的流程是：所有机器跑 <code>rc scan --size</code> 存清单 → 人工看一遍 → 分品牌分批 <code>--yes</code>。别一上来全清。</p>
+      <div class="btn-row">
+        <a class="btn ghost" href="doc-rules.html">规则库怎么加自己的条目</a>
+        <a class="btn ghost" href="doc-troubleshoot.html">清不掉的时候看这里</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="docs.html">文档目录</a>
+    <a href="doc-guard.html">上一篇</a>
+    <a href="doc-rules.html">下一篇</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>

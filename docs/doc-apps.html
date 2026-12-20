@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功能应用与 rc-app.txt 标记 · 残留清理者文档</title>
+<meta name="description" content="残留清理者功能应用栏目的工作方式：云端清单从 NocoDB 拉取、卡片显示哪些字段、直链与 GitHub 多链路测速下载、以及每个软件根目录的 rc-app.txt 如何让客户端认出已安装的关联软件。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-apps.html">
+<link rel="stylesheet" href="doc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "功能应用与 rc-app.txt 标记",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/doc-apps.html",
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html" aria-current="page">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">扩展 · 第 7 篇</p>
+    <h1>功能应用与 rc-app.txt 标记</h1>
+    <p class="lead">这一栏放的是"和清理相关的小工具"。清单在云端，客户端只负责展示和下载。</p>
+    <div class="hero-meta">
+      <span class="chip">清单来源 <b>NocoDB</b></span>
+      <span class="chip">识别标记 <b>rc-app.txt</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="toc">
+    <h4>本页目录</h4>
+    <ul>
+      <li><a href="#what">这一栏是什么</a></li>
+      <li><a href="#card">一张卡片有什么</a></li>
+      <li><a href="#dl">下载怎么走</a></li>
+      <li><a href="#rcapp">rc-app.txt 是什么</a></li>
+      <li><a href="#limit">已知限制</a></li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+
+    <h2 id="what">这一栏是什么</h2>
+    <p>不是应用商店，也不抽成。它的定位是：<b>把和"清理、卸载、系统维护"有关的小工具收在一个地方</b>，包括本程序作者写的，也包括别人写的。</p>
+    <p>清单托管在一张云端表里（NocoDB），改一行就上线一个新应用，不用发新版客户端。客户端启动后拉一次，按更新时间排序展示。</p>
+    <div class="callout">
+      <div class="ic">i</div>
+      <div>
+        <b class="t">为什么不做成硬编码</b>
+        <p>硬编码意味着"上新应用就要发一版程序"。用云端表，加一个应用只要填一行，老版本客户端也能看到。</p>
+      </div>
+    </div>
+
+    <h2 id="card">一张卡片有什么</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>信息</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>图标 / 名称</td><td>列表左侧，来自云端字段</td></tr>
+          <tr><td>作者 / 版本</td><td>版本用于和本机 <code>rc-app.txt</code> 比对，判断"有更新"</td></tr>
+          <tr><td>发布时间</td><td>决定排序</td></tr>
+          <tr><td>评分</td><td>云端聚合，不是客户端本地打分</td></tr>
+          <tr><td>已安装状态</td><td>扫到 <code>rc-app.txt</code> 才显示，见下一节</td></tr>
+          <tr><td>简介 / 更新说明</td><td>正文区域，支持 Markdown 与网络图片</td></tr>
+          <tr><td>操作说明</td><td>安装步骤、注意事项</td></tr>
+          <tr><td>预览图</td><td>多张，横向滚动</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>右侧是详情区，左侧是列表。没选中应用时右侧显示"未选择应用"——这是正常状态，不是加载失败。</p>
+
+    <h2 id="dl">下载怎么走</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>链接类型</th><th>行为</th></tr></thead>
+        <tbody>
+          <tr><td>普通直链</td><td>单线程下载，显示百分比与已下载体积</td></tr>
+          <tr><td>GitHub Release</td><td>自动多链路并发测速，选最快节点再下</td></tr>
+          <tr><td>网盘链接</td><td>不在客户端内下载，点开跳浏览器</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>GitHub 那条链路复用主页下载区的加速逻辑：先测速再决定用哪个镜像，不是死写一个域名。测速失败会退回官方地址。</p>
+
+    <h2 id="rcapp">rc-app.txt 是什么</h2>
+    <p>每个上架软件发布时，根目录放一个 <code>rc-app.txt</code>，内容就是<b>一行 JSON</b>。本程序包里那个长这样：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>ResidualCleaner 根目录 · rc-app.txt</div>
+      <pre><code>{"名称":"残留清理者","version":"1.4.8.261220.1","作者":"a13zhy","id":"residualcleaner","简介":"Windows 流氓软件残留清理：卸载 360/2345/腾讯系后清理文件、服务、计划任务、右键菜单残留"}</code></pre>
+    </div>
+    <p>客户端做两件事：<b>全盘扫这个文件名</b>，读出来跟云端清单比对。对上了，那一项就标"已安装"并显示本机版本；比云端旧就提示有更新。</p>
+    <div class="callout ok">
+      <div class="ic">✓</div>
+      <div>
+        <b class="t">为什么用标记文件，不查注册表</b>
+        <p>因为很多小工具是绿色版，压根不写注册表。查注册表会漏掉一大半；扫一个固定文件名的成本更低，也更能反映"这个目录里真的有一份"。</p>
+      </div>
+    </div>
+    <p>另一个副作用是<b>下架也能认</b>：云端把某个应用删了，你机器上那份 <code>rc-app.txt</code> 还在，客户端仍然知道"你装过它"。这对清理残留很有用——软件本体没了，标记还在，正好说明这个目录曾经是它。</p>
+
+    <h3>字段约定</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>键</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>名称</code></td><td>显示名，与云端比对的依据之一</td></tr>
+          <tr><td><code>version</code></td><td>本机版本，用来判断"有无更新"</td></tr>
+          <tr><td><code>作者</code></td><td>展示用</td></tr>
+          <tr><td><code>id</code></td><td>稳定标识，改名也能对上</td></tr>
+          <tr><td><code>简介</code></td><td>列表里的一句话</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>自己写的时候，键名要和上表一致；多写字段不影响，少写 <code>id</code> 就只能靠名称匹配，容易误判。</p>
+
+    <h2 id="limit">已知限制</h2>
+    <ul>
+      <li><b>全盘扫描要时间。</b>机械硬盘上第一次扫会比较久，之后走缓存。</li>
+      <li><b>同名不同软件会混。</b>两个不相干的东西都叫 <code>id: tool</code> 就会串。这是标记文件方案的天生缺陷。</li>
+      <li><b>清单依赖网络。</b>断网时列表为空或显示上次缓存，下载按钮不可用。</li>
+    </ul>
+
+    <div class="promo">
+      <div class="k">最后一步</div>
+      <h4>出问题了先看第 8 篇</h4>
+      <p>清不掉、扫不到、被杀软拦、主页一直转圈——按现象查，比在群里问快。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="doc-troubleshoot.html">第 8 篇：排查</a>
+        <a class="btn" href="https://github.com/a13zhy/ResidualCleaner/issues" target="_blank" rel="noopener">提交 Issue</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="docs.html">文档目录</a>
+    <a href="doc-rules.html">上一篇</a>
+    <a href="doc-troubleshoot.html">下一篇</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>

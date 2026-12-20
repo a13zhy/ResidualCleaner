@@ -100,6 +100,21 @@ QQ                        tn      3     -
 
 **扫描只列本机真实存在的项**，没装的不会硬凑数字；名字里带 360 的无关目录（比如某个叫 `360TestMove` 的自建文件夹）不会被当成全家桶。
 
+## 文档专区（八篇正篇）
+
+站点 https://a13zhy.github.io/ResidualCleaner/docs.html 收录八篇文档，覆盖从选包到排查的完整流程，含可复制代码块与实机界面图：
+
+| 篇目 | 回答什么 |
+| --- | --- |
+| [选包与首屏](https://a13zhy.github.io/ResidualCleaner/doc-basics.html) | 便携 / 在线 setup / 离线完整包的区别，UAC 为什么必须给，四个数字怎么读 |
+| [扫描与工序](https://a13zhy.github.io/ResidualCleaner/doc-scan.html) | 八类条目、七道固定工序、用户数据边界、体积统计口径 |
+| [隔离区](https://a13zhy.github.io/ResidualCleaner/doc-quarantine.html) | 搬家式删除、manifest 字段、7 天保留、还原失败的四种原因 |
+| [防写回与开机巡检](https://a13zhy.github.io/ResidualCleaner/doc-guard.html) | 24 小时监护、托盘三种状态、计划任务与注册表兜底 |
+| [命令行 rc](https://a13zhy.github.io/ResidualCleaner/doc-cli.html) | 五个子命令、退出码、任务计划定期巡检 |
+| [规则库 apps.json](https://a13zhy.github.io/ResidualCleaner/doc-rules.html) | 字段含义、12 小时缓存、自己加一条的正确写法 |
+| [功能应用](https://a13zhy.github.io/ResidualCleaner/doc-apps.html) | 云端清单、直链与 GitHub 多链路测速、`rc-app.txt` 识别已安装 |
+| [排查](https://a13zhy.github.io/ResidualCleaner/doc-troubleshoot.html) | 占用、拒绝访问、扫 0 项、杀软误报、主页一直"准备中" |
+
 ## 手工清理手册（不装软件也能用）
 
 三篇按品牌的清理手册都放在站点上，结构一致：位置总表 → 卸完后的症状 → 逐条命令 → 为什么顺序不能颠倒 → 哪些不能删 → 常见问题。命令一律「先查再删」，可以直接抄进管理员 PowerShell。

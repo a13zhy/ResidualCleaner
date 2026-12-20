@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扫描到底扫了什么，清理按什么顺序 · 残留清理者文档</title>
+<meta name="description" content="残留清理者的七类条目（进程、服务、计划任务、目录、文件、注册表、右键菜单、快捷方式）、固定的删除工序、用户数据目录默认跳过规则、目录体积的统计口径，以及残留为什么会产生。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-scan.html">
+<link rel="stylesheet" href="doc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "扫描到底扫了什么，清理按什么顺序",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/doc-scan.html",
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html" aria-current="page">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">原理 · 第 2 篇</p>
+    <h1>扫描到底扫了什么，清理按什么顺序</h1>
+    <p class="lead">不懂这一页，你只能凭感觉点按钮；懂了这一页，你能预判它会删什么、为什么有些要等重启。</p>
+    <div class="hero-meta">
+      <span class="chip"><b>8</b> 类条目</span>
+      <span class="chip"><b>7</b> 道工序</span>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="toc">
+    <h4>本页目录</h4>
+    <ul>
+      <li><a href="#kinds">八类条目</a></li>
+      <li><a href="#order">固定的删除工序</a></li>
+      <li><a href="#userdata">什么算用户数据</a></li>
+      <li><a href="#size">体积怎么算</a></li>
+      <li><a href="#why">残留是怎么产生的</a></li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+
+    <h2 id="kinds">八类条目</h2>
+    <p>扫描结果不是"一堆文件"，而是按类型分好的条目。类型决定了它怎么被删、删不掉时会怎样。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>类型</th><th>是什么</th><th>删不掉时的下场</th></tr></thead>
+        <tbody>
+          <tr><td><code>process</code> 进程</td><td>目标软件还在跑的可执行文件</td><td>先结束；结束不了就跳过后续文件删除</td></tr>
+          <tr><td><code>service</code> 服务</td><td><code>sc</code> 里注册的服务</td><td>先 stop 再 delete，失败则标记待重启</td></tr>
+          <tr><td><code>task</code> 计划任务</td><td><code>schtasks</code> 里的定时项</td><td>删除失败通常意味着需要更高权限</td></tr>
+          <tr><td><code>dir</code> 目录</td><td>安装目录、缓存目录、数据目录</td><td>递归删；被占用则走强制移除链，仍失败登记重启删</td></tr>
+          <tr><td><code>file</code> 文件</td><td>零散文件、日志、驱动残留</td><td>同上</td></tr>
+          <tr><td><code>registry</code> 注册表</td><td>软件键、卸载项、服务键、启动项</td><td><b>先导出备份</b>再删；导入被拒可能需管理员</td></tr>
+          <tr><td><code>menu</code> 右键菜单</td><td>资源管理器右键里多出来的项</td><td>删键值；无效项在"右键残留"里单独扫</td></tr>
+          <tr><td><code>shortcut</code> 快捷方式</td><td>开始菜单、桌面、任务栏的失效链接</td><td>删 <code>.lnk</code>，失败一般是权限</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <div class="ic">i</div>
+      <div>
+        <b class="t">为什么先删进程</b>
+        <p>顺序不是随便排的：进程不结束，文件就锁着；服务不停，目录就删不动；计划任务不删，它可能在你清理过程中把服务又拉起来。所以工序是硬编码的一个数组，不是"想到哪删哪"。</p>
+      </div>
+    </div>
+
+    <h2 id="order">固定的删除工序</h2>
+    <p>引擎里就这一张表，所有条目按这个顺序排队，同类型内部按扫描到的顺序：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>CleanerEngine.cs · 节选</div>
+      <pre><code>var order = new Dictionary&lt;string, int&gt;
+{
+    ["process"] = 0, ["service"] = 1, ["task"] = 2, ["dir"] = 3,
+    ["file"] = 4, ["registry"] = 5, ["shortcut"] = 6,
+};
+
+var labels = new Dictionary&lt;int, string&gt;
+{
+    [0] = "结束进程", [1] = "停止并删除服务", [2] = "清理计划任务",
+    [3] = "删除安装目录", [4] = "删除残留文件", [5] = "清理注册表", [6] = "清理快捷方式",
+};</code></pre>
+    </div>
+    <p>进度条上显示的那句"删除安装目录：360Safe (12/47)"就是这里的 <code>stage</code> 拼上条目名。所以你看日志时可以直接对上工序。</p>
+    <p>每一条的结果只有三种：成功、失败（带原因）、待重启。失败不会中断整体流程——一条失败，后面的继续，最后统一汇总。</p>
+
+    <figure class="shot">
+      <img src="shots/uninstall-360.png" alt="腾讯系软件页：产品列表与分好类的残留条目" loading="lazy">
+      <figcaption>品牌页。上面是检测到的产品，下面是按类型分组的条目。条目后面的"含用户数据"标记意味着默认不删。</figcaption>
+    </figure>
+
+    <h2 id="userdata">什么算用户数据</h2>
+    <p>命令行版把这条规则写成了一个字符串数组，路径里命中任意一项就算用户数据：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Program.cs · 用户数据标记</div>
+      <pre><code>"\\Documents\\", "\\Desktop\\", "\\Downloads\\", "\\Pictures\\",
+"WeChat Files", "WeChat Files\\", "xwechat_files", "\\Tencent\\QQ\\Users",</code></pre>
+    </div>
+    <p>命中之后默认跳过。要连聊天记录、桌面文档一起删，必须显式加 <code>--allow-user-data</code>：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+      <pre><code>rc clean --app=wechat --yes                    # 跳过含用户数据的目录
+rc clean --app=wechat --yes --allow-user-data  # 连 xwechat_files 一起删（不可恢复）</code></pre>
+    </div>
+    <div class="callout danger">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">这个开关没有第二次确认</b>
+        <p><code>--allow-user-data</code> 加上之后就直接删。聊天记录进了隔离区理论上还能捞，但超过 7 天就真没了。脚本里别把这个参数写死。</p>
+      </div>
+    </div>
+
+    <h2 id="size">体积怎么算</h2>
+    <p>目录体积是递归求和，但有一个文件数上限：单个目录最多数 <code>20000</code> 个文件。到上限就停，避免在几十万文件的缓存目录上卡死。</p>
+    <p>所以"可释放 1.9 GB"的准确含义是：<b>在限额内统计到的字节数之和</b>。超大目录的真实体积可能更大，但这不影响清理本身。</p>
+
+    <h2 id="why">残留是怎么产生的</h2>
+    <p>四个原因，几乎是所有流氓软件的共性：</p>
+    <ol>
+      <li><b>卸载器只删主程序。</b>目录里的更新缓存、日志、插件、皮肤，它不管。</li>
+      <li><b>服务与驱动不注销。</b>文件删了，服务注册还在，下次系统启动时报错，或者被残留的服务重新拉起。</li>
+      <li><b>计划任务留着。</b>"每日推荐""自动升级"这类任务在卸载后照样跑，找不到主程序就静默失败，但任务本身一直在。</li>
+      <li><b>用户数据故意留在原地。</b>有些是为了"下次安装能恢复设置"，有些纯属没写清理逻辑。这类目录往往是最占地方的。</li>
+    </ol>
+    <blockquote>
+      <p>一个软件卸载后留下 1 GB，一年装十个这样的软件，就是 10 GB。这不是"强迫症"，是真实的磁盘占用。</p>
+    </blockquote>
+
+    <div class="promo">
+      <div class="k">下一步</div>
+      <h4>删之前先确认能退回来</h4>
+      <p>第 3 篇讲隔离区：文件搬到哪、注册表怎么备份、7 天内怎么还原、还原失败有哪几种原因。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="doc-quarantine.html">第 3 篇：隔离区与还原</a>
+        <a class="btn" href="docs.html">回文档目录</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="docs.html">文档目录</a>
+    <a href="doc-basics.html">上一篇</a>
+    <a href="doc-quarantine.html">下一篇</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清不掉、扫不到、被拦了 · 残留清理者文档</title>
+<meta name="description" content="残留清理者的常见问题排查：目录被占用、拒绝访问的 takeown 与 icacls 处理、扫描结果为 0、杀软报警、主页一直显示准备中、日志与对比报告的位置、以及提交问题时要带什么。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-troubleshoot.html">
+<link rel="stylesheet" href="doc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "清不掉、扫不到、被拦了",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/doc-troubleshoot.html",
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html" aria-current="page">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">排查 · 第 8 篇</p>
+    <h1>清不掉、扫不到、被拦了</h1>
+    <p class="lead">按现象查。每一条都给出原因、验证方法、以及"如果还不行"的下一步。</p>
+    <div class="hero-meta">
+      <span class="chip"><b>8</b> 类常见现象</span>
+      <span class="chip">含命令</span>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="toc">
+    <h4>本页目录</h4>
+    <ul>
+      <li><a href="#locked">目录被占用</a></li>
+      <li><a href="#denied">拒绝访问</a></li>
+      <li><a href="#zero">扫描 0 项</a></li>
+      <li><a href="#av">被杀软拦</a></li>
+      <li><a href="#loading">主页一直在准备中</a></li>
+      <li><a href="#review">评价区发不出去</a></li>
+      <li><a href="#where">日志和报告在哪</a></li>
+      <li><a href="#report">怎么提一个问题</a></li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+
+    <h2 id="locked">一、目录被占用，删不掉</h2>
+    <p>日志里那一条会写"失败 / 被占用"，并且计数进"待重启删除"。原因通常是还有进程拿着文件句柄。</p>
+    <p>先找是谁占着：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 找占用进程</div>
+      <pre><code>Get-Process | Where-Object { $_.Path -like 'C:\Program Files (x86)\360\*' } |
+  Select-Object Id, ProcessName, Path
+
+# 按模块找（更准，能抓到 DLL 被加载的情况）
+Get-Process | Where-Object { $_.Modules.FileName -like '*\360\*' } |
+  Select-Object Id, ProcessName</code></pre>
+    </div>
+    <p>找到之后先正常结束，不行再强杀。强杀前想一下：这是不是安全软件的自保护进程，杀了会不会蓝屏。360 的主动防御进程属于这一类。</p>
+    <div class="callout warn">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">"待重启删除"是正常的</b>
+        <p>程序用 <code>MoveFileExW</code> 把它登记成开机时删除。这不是失败，是延后执行。重启一次就好，不要反复重试。</p>
+      </div>
+    </div>
+
+    <h2 id="denied">二、拒绝访问</h2>
+    <p>表现是日志里"拒绝访问"，或者条目的权限被改过（安全软件常干这事：把目录所有者改成 SYSTEM，去掉继承）。程序会自己走一遍强制链：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>顺序</th><th>命令</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>icacls &lt;路径&gt; /reset /t /c /q</code></td><td>重置 ACL 到默认</td></tr>
+          <tr><td>2</td><td><code>icacls &lt;路径&gt; /inheritance:e /t</code></td><td>恢复从父目录继承</td></tr>
+          <tr><td>3</td><td><code>icacls &lt;路径&gt; /setowner *S-1-5-32-544 /t</code></td><td>所有者设为管理员组</td></tr>
+          <tr><td>4</td><td><code>takeown /f &lt;路径&gt; /r /a /d y</code></td><td>接管所有权</td></tr>
+          <tr><td>5</td><td><code>icacls &lt;路径&gt; /grant *S-1-5-32-544:(OI)(CI)F /t</code></td><td>授予完全控制</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>手动来一遍（管理员 PowerShell）：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 管理员</div>
+      <pre><code>$p = 'C:\Program Files (x86)\360\360Safe'
+takeown /f $p /r /d y
+icacls $p /grant "*S-1-5-32-544:(OI)(CI)F" /t /c /q
+Remove-Item $p -Recurse -Force</code></pre>
+    </div>
+    <p>还不够的话，走"更多功能 → 目录解除占用 / 超级提权"，那条路径会额外尝试停掉相关服务与驱动。</p>
+
+    <h2 id="zero">三、扫描 0 项</h2>
+    <p>四种可能，按概率排：</p>
+    <ol>
+      <li><b>软件真的清干净了。</b>先看软件列表里还有没有它。</li>
+      <li><b>规则库没更新。</b>设置页看版本号，手动点一次检查更新。</li>
+      <li><b>装在非标准路径。</b>规则写的是默认安装目录，你装到 D 盘就扫不到。这时用"更多功能 → 其他残留项扫描"做全盘 exe 扫描。</li>
+      <li><b>没以管理员运行。</b>普通权限读不到 <code>HKLM</code> 的部分键，也扫不进 <code>Program Files</code> 的某些目录。</li>
+    </ol>
+
+    <h2 id="av">四、被杀软拦</h2>
+    <p>它干的事——结束进程、删服务、改注册表所有权、改计划任务——和恶意软件的行为特征高度重合。启发式引擎误报很常见，不是针对这个工具。</p>
+    <p>处理顺序：</p>
+    <ol>
+      <li>确认你下的是官方 Release，核对 SHA256（Release 正文里有 SHA256SUMS）。</li>
+      <li>把程序目录加进白名单，或对单次操作放行。</li>
+      <li>如果被删的是隔离区里的备份，那还原就没了——这也是建议先跑一遍预览的原因。</li>
+    </ol>
+    <div class="callout danger">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">不要为了它关掉实时防护</b>
+        <p>先把程序加白名单，再操作。整机裸奔去清理残留，风险比残留本身大得多。</p>
+      </div>
+    </div>
+
+    <h2 id="loading">五、主页一直在"准备中"</h2>
+    <p>这个遮罩是 1.4.7 加的，用来避免弱网下的白屏和内容跳动。它等的是云端公告与推荐内容。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+        <tbody>
+          <tr><td>转十几秒后正常</td><td>网络慢，正常</td><td>等</td></tr>
+          <tr><td>一直不结束</td><td>云端不可达且没有本地缓存</td><td>检查网络；用过一次之后有 <code>home.json</code> 缓存，下次会先渲染再刷新</td></tr>
+          <tr><td>短暂出现后消失</td><td>有缓存，已在后台刷新</td><td>正常</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>遮罩不影响功能：左侧功能栏照样能点，扫描、清理、隔离区都不依赖云端。</p>
+
+    <h2 id="review">六、评价区发不出去</h2>
+    <ul>
+      <li><b>图片上传失败</b>：单张体积过大或被格式限制，换 JPG 再试。</li>
+      <li><b>日志附件不显示</b>：附件是先上传再关联的，网络中断会留下空条目，重新发一次即可。</li>
+      <li><b>看不到自己的评价</b>：打开"只看我的"筛选。</li>
+      <li><b>要登录</b>：1.4.8 起首次进入会提示注册 / 登录，评价、回复、邮件都需要账号。</li>
+    </ul>
+
+    <h2 id="where">七、日志和报告在哪</h2>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+      <pre><code>explorer "$env:LOCALAPPDATA\ResidualCleaner"
+
+# 最近的日志 50 行
+Get-Content "$env:LOCALAPPDATA\ResidualCleaner\cleaner.log" -Tail 50
+
+# 最新一份对比报告
+Get-ChildItem "$env:LOCALAPPDATA\ResidualCleaner\reports" -Directory |
+  Sort-Object Name -Descending | Select-Object -First 1 |
+  ForEach-Object { Start-Process (Join-Path $_.FullName '对比报告.html') }</code></pre>
+    </div>
+    <p>对比报告是单文件 HTML，包含清理前后的注册表、服务、计划任务、目录四类快照，可以直接发给别人看。</p>
+
+    <h2 id="report">八、怎么提一个问题</h2>
+    <p>带上这四样，能省掉三轮来回：</p>
+    <ol>
+      <li>版本号（设置页第一行，形如 <code>1.4.8.261220.1</code>）</li>
+      <li>Windows 版本（<code>winver</code> 截个图）</li>
+      <li><code>cleaner.log</code> 里失败那几行</li>
+      <li>你期望发生什么、实际发生了什么</li>
+    </ol>
+    <blockquote>
+      <p>"清不掉"这种描述没法定位。"日志第 137 行说拒绝访问，路径是 xxx，我以管理员运行过"——这种一句就够。</p>
+    </blockquote>
+
+    <div class="promo">
+      <div class="k">如果这篇没解决</div>
+      <h4>把日志发到 Issue，别发截图</h4>
+      <p>文本日志能被搜索和引用，截图不能。附上版本号和失败行，通常当天就能得到回复。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/a13zhy/ResidualCleaner/issues" target="_blank" rel="noopener">打开 Issues</a>
+        <a class="btn" href="docs.html">回文档目录</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="docs.html">文档目录</a>
+    <a href="doc-apps.html">上一篇</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>

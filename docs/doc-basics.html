@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>装哪一个、第一次打开看什么 · 残留清理者文档</title>
+<meta name="description" content="残留清理者的两种安装包怎么选（便携 zip、在线 setup、内嵌运行时 full-setup），为什么会弹 UAC，首屏四个数字分别代表什么，三步跑完一次清理。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-basics.html">
+<link rel="stylesheet" href="doc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "装哪一个、第一次打开看什么",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/doc-basics.html",
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html" aria-current="page">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">入门 · 第 1 篇</p>
+    <h1>装哪一个、第一次打开看什么</h1>
+    <p class="lead">这一页解决三件事：选对包、看懂首屏、跑完第一次清理。</p>
+    <div class="hero-meta">
+      <span class="chip">需要 <b>.NET 8</b> 桌面运行时</span>
+      <span class="chip">需要 <b>管理员</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="toc">
+    <h4>本页目录</h4>
+    <ul>
+      <li><a href="#pkg">三种包怎么选</a></li>
+      <li><a href="#uac">为什么会弹 UAC</a></li>
+      <li><a href="#first">首屏四个数字</a></li>
+      <li><a href="#three">三步跑完一次</a></li>
+      <li><a href="#log">日志和报告在哪</a></li>
+      <li><a href="#bound">安全边界</a></li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+
+    <h2 id="pkg">三种包怎么选</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>文件</th><th>体积量级</th><th>适合谁</th><th>行为</th></tr></thead>
+        <tbody>
+          <tr><td><code>ResidualCleaner-*-win-x64.zip</code></td><td>约 12 MB</td><td>不想装，用完就删</td><td>解压直接双击 exe，不写注册表、不加开机启动</td></tr>
+          <tr><td><code>*-setup.exe</code></td><td>约 12 MB</td><td>日常用，想要开始菜单项</td><td>检测到没装 .NET 8 桌面运行时会去官方地址下载并静默安装</td></tr>
+          <tr><td><code>*-full-setup.exe</code></td><td>约 39 MB</td><td>内网机器、不能联网</td><td>运行时已经打包在安装器里，不联网也能装完</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>体积不一样只差一件事：<b>.NET 8 桌面运行时</b>在不在包里。程序本身是同一份。</p>
+    <div class="callout">
+      <div class="ic">i</div>
+      <div>
+        <b class="t">怎么知道自己缺不缺运行时</b>
+        <p>双击之后弹窗说缺 <code>Microsoft.WindowsDesktop.App 8.x</code>，就是缺。要在线装就选 setup，要离线就选 full-setup；或者先自己装一次运行时，之后所有包都能用。</p>
+      </div>
+    </div>
+
+    <h2 id="uac">为什么会弹 UAC</h2>
+    <p>因为它要做的事，普通权限根本做不到：删 <code>Program Files</code> 下的目录、停系统服务、删 <code>HKLM</code> 里的注册表键、改计划任务。所以程序清单里直接声明了最高权限，启动即申请管理员。</p>
+    <p>这意味着两件事：</p>
+    <ul>
+      <li>点"否"就进不去主界面，不是程序坏了，是它拒绝在没有权限的情况下假装能干活。</li>
+      <li>任务栏图标带盾牌是正常的，不是异常提示。</li>
+    </ul>
+
+    <figure class="shot">
+      <img src="shots/home.png" alt="残留清理者主界面，左侧功能栏与检测概览" loading="lazy">
+      <figcaption>打开后的主界面。左侧是功能栏（主页、各品牌、右键残留、更多功能、功能应用、评价专区、设置），右侧先显示"主页准备中"，联网拉到公告与推荐后才填满。</figcaption>
+    </figure>
+
+    <h2 id="first">首屏四个数字</h2>
+    <p>第一次扫描完成后，概览区给四个数：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>数字</th><th>含义</th><th>看到它变大该怎么想</th></tr></thead>
+        <tbody>
+          <tr><td>可卸载软件</td><td>注册表卸载项里认出来的目标产品数量</td><td>正常。装过 360 全家桶的机器通常 2–5 个</td></tr>
+          <tr><td>残留条目</td><td>规则库命中的目录 / 服务 / 任务 / 注册表项总数</td><td>这才是要清的东西，几十条很常见</td></tr>
+          <tr><td>隔离区</td><td>7 天内清理过、还能还原的条目数</td><td>清完立刻变大是正常的</td></tr>
+          <tr><td>可释放</td><td>目录体积求和，加了 <code>--size</code> 同等的统计</td><td>1–3 GB 属常见区间</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>四个数字里最容易被误解的是"可释放"。它是<b>目录体积</b>，不是"删了就能多出这么多空间"——共享组件、被占用的文件、以及你选不删的用户数据都不在里面。</p>
+
+    <h2 id="three">三步跑完一次</h2>
+
+    <div class="step">
+      <span class="n">1</span>
+      <h3>扫描</h3>
+      <p>点主页的扫描，或者进具体品牌页。扫描只读，不改任何东西。品牌页会把该品牌下检测到的产品列出来，每个产品后面跟着条目数。</p>
+    </div>
+
+    <div class="step">
+      <span class="n">2</span>
+      <h3>勾选</h3>
+      <p>勾要清的产品。注意这里<b>不调用官方卸载器</b>：它自己按七类条目清，因为官方卸载器正是留下残留的那个环节。软件还在运行的话会先结束进程。</p>
+    </div>
+
+    <div class="step">
+      <span class="n">3</span>
+      <h3>清理并看报告</h3>
+      <p>执行后每类条目都有日志行，最后生成一份 HTML 对比报告（清理前后的注册表、服务、任务、目录对比）。清完会问一句要不要重启完成剩下的删除。</p>
+    </div>
+
+    <div class="callout warn">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">"安排重启"不是必须点</b>
+        <p>它只是把几个删不掉的顽固文件登记成"重启后删除"。不点也行，下次开机不会自动重启；这些文件会留在原地，等你哪天自己重启时再被清掉。</p>
+      </div>
+    </div>
+
+    <h2 id="log">日志和报告在哪</h2>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>路径</div>
+      <pre><code>%LOCALAPPDATA%\ResidualCleaner\cleaner.log
+%LOCALAPPDATA%\ResidualCleaner\reports\&lt;yyyyMMdd_HHmmss&gt;\对比报告.html
+%LOCALAPPDATA%\ResidualCleaner\quarantine\manifest.json</code></pre>
+    </div>
+    <p>把 <code>%LOCALAPPDATA%</code> 粘到资源管理器地址栏就能进。<code>reports</code> 下按时间戳分目录，报告是单文件 HTML，双击就能看。</p>
+
+    <h2 id="bound">安全边界</h2>
+    <p>程序设置页里有一段原文，值得先读一遍：</p>
+    <blockquote>
+      <p>只处理规则库命中的条目，不碰系统文件，不碰其他软件的用户数据。所有删除先进隔离区，7 天内可还原。</p>
+      <cite>—— 设置页 · 安全边界</cite>
+    </blockquote>
+    <p>这条边界决定了它的能力上限：规则库里没有的软件，它认不出来。想让它认，要么等规则库更新，要么自己往 <code>apps.json</code> 里加一条——写法在第 6 篇。</p>
+
+    <div class="promo">
+      <div class="k">下一步</div>
+      <h4>先搞懂它删的是什么，再决定删不删</h4>
+      <p>第 2 篇讲七类条目和固定工序，看完你就知道为什么有些东西清了还得重启。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="doc-scan.html">第 2 篇：扫描与清理原理</a>
+        <a class="btn ghost" href="docs.html">回文档目录</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="docs.html">文档目录</a>
+    <a href="doc-scan.html">下一篇</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>

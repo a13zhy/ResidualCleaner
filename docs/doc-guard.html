@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 小时防写回与开机巡检 · 残留清理者文档</title>
+<meta name="description" content="残留清理者的防写回监护机制：24 小时监控目录、注册表键、计划任务、服务是否被重建，托盘三种状态的含义，开机巡检的计划任务与注册表兜底，以及怎么关掉它。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-guard.html">
+<link rel="stylesheet" href="doc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "24 小时防写回与开机巡检",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/doc-guard.html",
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html" aria-current="page">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">守护 · 第 4 篇</p>
+    <h1>24 小时防写回与开机巡检</h1>
+    <p class="lead">"删了又回来"不是错觉。这篇讲它怎么盯、盯到什么程度、以及你随时可以关掉。</p>
+    <div class="hero-meta">
+      <span class="chip">监护 <b>24</b> 小时</span>
+      <span class="chip">四类对象</span>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="toc">
+    <h4>本页目录</h4>
+    <ul>
+      <li><a href="#why">为什么清完还会回来</a></li>
+      <li><a href="#watch">监护名单记什么</a></li>
+      <li><a href="#detect">怎么判断"回来了"</a></li>
+      <li><a href="#tray">托盘三种状态</a></li>
+      <li><a href="#boot">开机巡检</a></li>
+      <li><a href="#off">怎么关掉</a></li>
+      <li><a href="#manual">手动查名单</a></li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+
+    <h2 id="why">为什么清完还会回来</h2>
+    <p>三种典型情况：</p>
+    <ul>
+      <li><b>还有别的程序在守护它。</b>家主程序删了，但更新服务、驱动、或者同厂另一个产品的守护进程还在，发现目录没了就重建。</li>
+      <li><b>计划任务没清干净。</b>有个每日任务会重新下载组件，你删一次它建一次。</li>
+      <li><b>你自己装了同厂另一个软件。</b>共享目录被重新创建，看起来像"复活"。</li>
+    </ul>
+    <p>所以清理完只是第一步。真正的验证是：<b>接下来一段时间里，它有没有被建回来。</b></p>
+
+    <h2 id="watch">监护名单记什么</h2>
+    <p>每次清理，成功的条目里只有四类会被登记进监护名单：<code>dir</code>、<code>registry</code>、<code>task</code>、<code>service</code>。文件和快捷方式不登记——它们不会"自己长回来"。</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>RevivalGuard.cs · 节选</div>
+      <pre><code>public const int WatchHours = 24;
+// 只保留 24 小时内的记录
+return list.Where(w =&gt; (DateTime.Now - w.Created).TotalHours &lt;= WatchHours).ToList();</code></pre>
+    </div>
+    <p>名单存在 <code>%LOCALAPPDATA%\ResidualCleaner\revival.json</code>。24 小时是滑动窗口：过期的记录下次读取时自动丢弃，不需要你手动清。</p>
+
+    <h2 id="detect">怎么判断"回来了"</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>对象</th><th>判断方式</th><th>误判风险</th></tr></thead>
+        <tbody>
+          <tr><td>目录</td><td><code>Directory.Exists</code></td><td>你自己在这个路径建了同名文件夹会误判</td></tr>
+          <tr><td>注册表</td><td>键存在性检查</td><td>低</td></tr>
+          <tr><td>计划任务</td><td><code>schtasks /query</code></td><td>低</td></tr>
+          <tr><td>服务</td><td><code>sc query</code></td><td>低</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>发现目标重新出现时，右下角小窗会从"监护中"切到提示状态，并弹一个窗口等你确认。<b>它不会自动删。</b>你点确认才处理，点忽略就继续观察。</p>
+
+    <div class="callout">
+      <div class="ic">i</div>
+      <div>
+        <b class="t">为什么必须你确认</b>
+        <p>因为"目录被重建"和"你自己新建了一个同名目录"从程序角度看是一样的。自动删的风险远大于收益。</p>
+      </div>
+    </div>
+
+    <h2 id="tray">托盘三种状态</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>图标</th><th>什么时候</th><th>看它一眼能知道什么</th></tr></thead>
+        <tbody>
+          <tr><td>正常静态图标</td><td>空闲</td><td>没在扫，也没在监护</td></tr>
+          <tr><td>动态图标（GIF）</td><td>扫描中 / 监护中</td><td>程序在干活，鼠标移上去看提示文字区分是哪一种</td></tr>
+          <tr><td>图标带红点</td><td>有未读的站内消息</td><td>点开看，通常是评价回复或公告</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>有未读消息时同时会发一条 Windows 通知。通知关掉了红点还在——红点才是持久状态。</p>
+
+    <h2 id="boot">开机巡检</h2>
+    <p>监护只在程序运行时有效，所以还需要在开机时补一次检查。做法是注册一个登录时运行的计划任务：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>BootGuard.cs · 节选</div>
+      <pre><code>private const string TaskName = "ResidualCleanerPatrol";
+// /sc onlogon 登录时触发，延迟 20 秒，最高权限
+var withDelay = new List&lt;string&gt; { "/create", "/tn", TaskName, "/tr", cmd,
+    "/sc", "onlogon", "/delay", "0000:20", "/rl", "HIGHEST", "/f" };</code></pre>
+    </div>
+    <p>为什么延迟 20 秒：登录瞬间磁盘和 CPU 都在抢，这时候扫全盘体验很差，而且很多服务的状态还不稳定。</p>
+    <p>如果计划任务创建被拒（组策略限制、被安全软件拦），会退回注册表启动项：<code>HKCU\...\CurrentVersion\Run</code>，值是同名的 <code>ResidualCleanerPatrol</code>，参数 <code>--boot-scan</code>。两条路只要有一条通就够。</p>
+    <div class="callout ok">
+      <div class="ic">✓</div>
+      <div>
+        <b class="t">两条路都失败会怎样</b>
+        <p>什么都不会发生——程序照常用，只是开机不会自动巡检。设置页里那个开关会显示未开启，不会假装成功。</p>
+      </div>
+    </div>
+
+    <h2 id="off">怎么关掉</h2>
+    <p>三个层次，按需要选：</p>
+    <ol>
+      <li><b>只关开机巡检</b>：设置页把开关关掉，会删除计划任务和启动项。</li>
+      <li><b>清空当前监护名单</b>：防写回面板里清空，或删掉 <code>revival.json</code>。</li>
+      <li><b>彻底不启动</b>：直接退出程序（托盘右键退出），不设开机自启。</li>
+    </ol>
+    <p>退出程序不会删除已经清理的东西，也不会撤销隔离区。它只是停止观察。</p>
+
+    <h2 id="manual">手动查名单</h2>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+      <pre><code>Get-Content "$env:LOCALAPPDATA\ResidualCleaner\revival.json" -Raw
+
+# 只看还在 24 小时内的条目
+Get-Content "$env:LOCALAPPDATA\ResidualCleaner\revival.json" -Raw |
+  ConvertFrom-Json | Where-Object {
+    ([datetime]::Now - [datetime]$_.Created).TotalHours -le 24
+  } | Select-Object Kind, Path, Created</code></pre>
+    </div>
+    <p>字段名以实际文件为准，<code>Kind</code> / <code>Path</code> / <code>Created</code> 是最常见的三个。看清路径再动手，别对着 JSON 直接批量删。</p>
+
+    <div class="promo">
+      <div class="k">下一步</div>
+      <h4>想批量跑、不想点界面</h4>
+      <p>第 5 篇是命令行：五个子命令、退出码、以及塞进任务计划定期巡检的写法。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="doc-cli.html">第 5 篇：命令行 rc</a>
+        <a class="btn" href="docs.html">回文档目录</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="docs.html">文档目录</a>
+    <a href="doc-quarantine.html">上一篇</a>
+    <a href="doc-cli.html">下一篇</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档专区 · 残留清理者 ResidualCleaner</title>
+<meta name="description" content="残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、功能应用清单、以及各类疑难问题的排查。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/docs.html">
+<link rel="stylesheet" href="doc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "残留清理者 · 文档专区",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/docs.html",
+  "isPartOf": { "@type": "WebSite", "name": "残留清理者", "url": "https://a13zhy.github.io/ResidualCleaner/" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html" aria-current="page">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">文档专区</p>
+    <h1>把这个工具用到底，而不是点完就忘</h1>
+    <p class="lead">八篇正篇讲清楚软件本身怎么用、为什么这么设计；三篇手册讲不装软件时怎么手删。有代码块的地方都能一键复制。</p>
+    <div class="hero-meta">
+      <span class="chip">当前版本 <b>1.4.8</b></span>
+      <span class="chip">规则库 <b>v8</b> · 29 条</span>
+      <span class="chip">永久免费 · 引擎开源</span>
+    </div>
+  </div>
+</section>
+
+<main class="layout" style="grid-template-columns:1fr">
+
+  <div class="prose" style="max-width:none">
+
+    <div class="shot-row single">
+      <figure class="shot">
+        <img src="shots/home.png" alt="残留清理者主界面：左侧功能栏、检测概览与批量清理" loading="lazy">
+        <figcaption>主界面。左边是功能栏，右边先给四个数字：可卸载软件数、残留条目数、隔离区条数、可释放体积。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/uninstall-360.png" alt="腾讯系软件卸载页：检测到的产品与残留条目分类" loading="lazy">
+        <figcaption>品牌页。软件列表在上，勾选后按工序逐类清条目，每步都有日志。</figcaption>
+      </figure>
+    </div>
+
+    <div class="searchbox">
+      <input id="docSearch" type="search" placeholder="搜索：隔离区 / 还原 / 开机自启 / 占用 / 退出码 …" aria-label="搜索文档">
+      <div class="hint">输入关键词即时筛选下面的卡片。</div>
+    </div>
+
+    <div class="cards" id="docCards">
+
+      <a class="card" href="doc-basics.html" data-search="入门 安装 便携版 setup 安装包 UAC 管理员 首次扫描 四个数字">
+        <div class="no">01 · 入门</div>
+        <h3>装哪一个、第一次打开看什么</h3>
+        <p>便携版和安装包的区别，为什么会弹 UAC，首屏四个数字分别代表什么，以及三步就能跑完一次清理。</p>
+        <div class="foot"><em>6 节</em><em>含界面图</em></div>
+      </a>
+
+      <a class="card" href="doc-scan.html" data-search="扫描 清理 原理 七类 条目 进程 服务 计划任务 目录 文件 注册表 快捷方式 用户数据">
+        <div class="no">02 · 原理</div>
+        <h3>扫描到底扫了什么，清理按什么顺序</h3>
+        <p>七类条目的定义、固定的删除工序、什么算"用户数据"因此默认不删、以及体积是怎么算出来的。</p>
+        <div class="foot"><em>5 节</em><em>含代码</em></div>
+      </a>
+
+      <a class="card" href="doc-quarantine.html" data-search="隔离区 还原 恢复 7 天 KeepDays manifest 注册表备份 目录结构">
+        <div class="no">03 · 安全网</div>
+        <h3>隔离区：删错了怎么退回来</h3>
+        <p>文件没直接删而是先搬进隔离区，注册表先导出再删。7 天保留期、还原失败的四种情形、命令行查看。</p>
+        <div class="foot"><em>6 节</em><em>含目录树</em></div>
+      </a>
+
+      <a class="card" href="doc-guard.html" data-search="防写回 监护 24 小时 托盘 开机自启 巡检 弹窗 图标 红点 通知">
+        <div class="no">04 · 守护</div>
+        <h3>24 小时防写回与开机巡检</h3>
+        <p>清完之后谁在偷偷把目录建回来？监护名单怎么记、托盘三种状态、开机巡检的计划任务与注册表兜底。</p>
+        <div class="foot"><em>7 节</em><em>含代码</em></div>
+      </a>
+
+      <a class="card" href="doc-cli.html" data-search="命令行 rc CLI 批量 silent groups 退出码 任务计划 脚本">
+        <div class="no">05 · 进阶</div>
+        <h3>命令行 rc：批量处理与写进脚本</h3>
+        <p>五个子命令与全部参数、退出码 0/1/2 怎么判、图形界面的 --silent 批量、以及塞进任务计划定期跑。</p>
+        <div class="foot"><em>7 节</em><em>含脚本</em></div>
+      </a>
+
+      <a class="card" href="doc-rules.html" data-search="规则库 apps.json 自定义 字段 key dirs services tasks regs keywords 更新 TTL 12 小时">
+        <div class="no">06 · 数据</div>
+        <h3>规则库 apps.json：自己加一条</h3>
+        <p>29 条规则长什么样、每个字段的含义、远端怎么更新、为什么有 12 小时缓存，以及自己加软件的正确姿势。</p>
+        <div class="foot"><em>6 节</em><em>含 JSON</em></div>
+      </a>
+
+      <a class="card" href="doc-apps.html" data-search="功能应用 rc-app.txt 云端 NocoDB 清单 下载 直链 GitHub 加速 已安装 识别">
+        <div class="no">07 · 扩展</div>
+        <h3>功能应用与 rc-app.txt 标记</h3>
+        <p>应用页从哪拉清单、下载直链与进度、为什么"已安装"能认出来——靠的是每个软件根目录那一个 rc-app.txt。</p>
+        <div class="foot"><em>5 节</em><em>含 JSON</em></div>
+      </a>
+
+      <a class="card" href="doc-troubleshoot.html" data-search="排查 占用 拒绝访问 权限 takeown icacls 卸载后 重建 扫不到 误报 杀软 日志 报告 主页 准备中">
+        <div class="no">08 · 排查</div>
+        <h3>清不掉、扫不到、被拦了</h3>
+        <p>目录被占用、拒绝访问、杀软误报、扫描 0 项、主页一直"准备中"——按现象找原因，附日志与报告的位置。</p>
+        <div class="foot"><em>8 节</em><em>含命令</em></div>
+      </a>
+
+    </div>
+
+    <div class="empty" id="docEmpty">没有匹配的文档，换个词试试。</div>
+
+    <h2>不装软件也能用：手工清理手册</h2>
+    <p>这三篇是纯手工流程，给不想装任何工具的人。每一步都有对应的注册表路径和命令，照着做也能把残留清干净，只是慢。</p>
+
+    <div class="cards">
+      <a class="card" href="guide-360.html" data-search="360 手册 手工 清理">
+        <div class="no">手册 A</div>
+        <h3>360 系残留手工清理</h3>
+        <p>安全卫士、浏览器、压缩、驱动大师：卸载顺序、目录清单、服务与计划任务、右键菜单。</p>
+        <div class="foot"><em>HowTo</em><em>含 FAQ</em></div>
+      </a>
+      <a class="card" href="guide-2345.html" data-search="2345 手册 手工 清理 好压 看图王">
+        <div class="no">手册 B</div>
+        <h3>2345 系残留手工清理</h3>
+        <p>2345 全家桶与好压、看图王的关系，劫持项在哪，浏览器主页怎么改回来。</p>
+        <div class="foot"><em>HowTo</em><em>含 FAQ</em></div>
+      </a>
+      <a class="card" href="guide-tencent-kingsoft.html" data-search="腾讯 金山 手册 手工 清理 QQ 微信 WPS">
+        <div class="no">手册 C</div>
+        <h3>腾讯系与金山系手工清理</h3>
+        <p>QQ、微信、腾讯视频、WPS 的残留边界——哪些目录是聊天记录，绝对不能删。</p>
+        <div class="foot"><em>HowTo</em><em>含 FAQ</em></div>
+      </a>
+    </div>
+
+    <h2>一句话原则</h2>
+    <blockquote>
+      <p>卸载器的任务是"让软件从程序列表里消失"，不是"让磁盘恢复干净"。这两件事之间的差额，就是这个工具存在的原因。</p>
+      <cite>—— 也是所有清理类工具都该先说清楚的一句话</cite>
+    </blockquote>
+
+    <div class="promo">
+      <div class="k">如果你正好要清一台机器</div>
+      <h4>先读第 1 篇和第 3 篇，再动手</h4>
+      <p>第 1 篇告诉你首屏四个数字怎么读，第 3 篇告诉你删错了从哪退回来。两篇加起来不到十分钟，能省掉一次重装。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="doc-basics.html">从第 1 篇开始</a>
+        <a class="btn" href="index.html#download">直接下载</a>
+      </div>
+    </div>
+
+    <p style="font-size:13px;color:var(--ink-3);margin-top:30px">
+      文档与程序行为不一致时，以程序为准，并欢迎在 <a href="https://github.com/a13zhy/ResidualCleaner/issues" target="_blank" rel="noopener">Issues</a> 指出具体位置。文档会跟着版本更新。
+    </p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="index.html">首页</a>
+    <a href="llms.txt">llms.txt</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>

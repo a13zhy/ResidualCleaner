@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隔离区：删错了怎么退回来 · 残留清理者文档</title>
+<meta name="description" content="残留清理者隔离区的完整说明：文件先搬进隔离区再删、注册表先导出再删、7 天保留期、manifest.json 字段、还原失败的四种原因、命令行查看与还原。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-quarantine.html">
+<link rel="stylesheet" href="doc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "隔离区：删错了怎么退回来",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/doc-quarantine.html",
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html" aria-current="page">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">安全网 · 第 3 篇</p>
+    <h1>隔离区：删错了怎么退回来</h1>
+    <p class="lead">这个工具不直接删。文件先搬家，注册表先导出，7 天之内都能退回去。</p>
+    <div class="hero-meta">
+      <span class="chip">保留 <b>7</b> 天</span>
+      <span class="chip">单条 <b>可还原</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="toc">
+    <h4>本页目录</h4>
+    <ul>
+      <li><a href="#how">删除前先搬家</a></li>
+      <li><a href="#tree">隔离区目录结构</a></li>
+      <li><a href="#manifest">manifest.json 字段</a></li>
+      <li><a href="#restore">还原与四种失败</a></li>
+      <li><a href="#expire">7 天后怎么清</a></li>
+      <li><a href="#cli">命令行看隔离区</a></li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+
+    <h2 id="how">删除前先搬家</h2>
+    <p>清理时对文件的处理不是 <code>File.Delete</code>，而是移到隔离区。核心就这么几行：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>QuarantineService.cs · 节选</div>
+      <pre><code>Id = DateTime.Now.ToString("yyyyMMddHHmmss") + "_" + Guid.NewGuid().ToString("N")[..6];
+var bucket = Path.Combine(Root, DateTime.Now.ToString("yyyyMMdd"));</code></pre>
+    </div>
+    <p>ID 是"时间戳 + 6 位随机十六进制"，比如 <code>20261220193640_9fa3c1</code>。按日期分桶放，所以翻的时候很好找。</p>
+    <p>注册表不搬文件，走的是另一条路：先把整个键<b>导出成 .reg</b>，再删键。这类条目 ID 前缀是 <code>reg_</code>。</p>
+
+    <h2 id="tree">隔离区目录结构</h2>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>%LOCALAPPDATA%\ResidualCleaner\quarantine</div>
+      <pre><code>quarantine\
+├── manifest.json                 每次清理追加一条记录
+├── 20261220\                     按日期分桶
+│   ├── 20261220193640_9fa3c1\    一个条目一个目录
+│   │   └── ... 搬过来的文件 / 目录
+│   └── 20261220194102_4b77de\
+└── reg_backup\
+    ├── reg_51ac9d02.reg          HKLM\SOFTWARE\WOW6432Node\360Safe
+    └── reg_7e10bb45.reg</code></pre>
+    </div>
+    <p>整个隔离区就是一个普通文件夹，你可以直接用资源管理器打开。但<b>别手动改名或挪动</b>，路径记在 manifest 里，一挪就对不上。</p>
+
+    <figure class="shot">
+      <img src="shots/quarantine.png" alt="隔离区页面：条目、原路径、大小、剩余天数" loading="lazy">
+      <figcaption>隔离区页面。每条给出原路径、体积、隔离时间、剩余天数，右侧是"还原"和"删除"。</figcaption>
+    </figure>
+
+    <h2 id="manifest">manifest.json 字段</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>字段</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>条目 ID，还原命令要用的就是它</td></tr>
+          <tr><td><code>kind</code></td><td><code>file</code> / <code>dir</code> / <code>registry</code> …</td></tr>
+          <tr><td><code>origin</code></td><td>原始位置，还原时搬回这里</td></tr>
+          <tr><td><code>stored</code></td><td>现在存在隔离区的哪个路径</td></tr>
+          <tr><td><code>size</code></td><td>字节数，注册表条目为 0</td></tr>
+          <tr><td><code>time</code></td><td>隔离时间，剩余天数按它算</td></tr>
+          <tr><td><code>label</code></td><td>界面上显示的名字，通常是软件名 + 条目名</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>界面上的"剩 5 天"就是这个算法：<code>KeepDays - (今天 - time).TotalDays</code>，小于 0 显示"已过期"。</p>
+
+    <h2 id="restore">还原与四种失败</h2>
+    <p>点"还原"，分两种情况：</p>
+    <ul>
+      <li><b>文件/目录</b>：从隔离区搬回 <code>origin</code>。原位置空着就直接成功。</li>
+      <li><b>注册表</b>：用 <code>reg import</code> 把备份导回去。</li>
+    </ul>
+    <p>失败的话，程序会告诉你具体是哪一种，不会含糊说"还原失败"：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>提示原文</th><th>原因</th><th>怎么办</th></tr></thead>
+        <tbody>
+          <tr><td>原位置已有同名文件，请先移走再还原</td><td>软件重装过，占位了</td><td>把新文件改名或挪走，再点还原</td></tr>
+          <tr><td>隔离文件已丢失</td><td>隔离区被手动清过、或被别的清理工具扫了</td><td>无解，只能重装软件</td></tr>
+          <tr><td>备份文件已丢失</td><td>只发生在注册表条目，<code>reg_backup</code> 里的 .reg 没了</td><td>无解</td></tr>
+          <tr><td>导入被系统拒绝（可能需要管理员权限）</td><td><code>reg import</code> 返回非 0</td><td>用管理员重开程序再试</td></tr>
+          <tr><td>还原失败，目标磁盘不可写</td><td>原盘只读、BitLocker 锁定、移动硬盘拔了</td><td>恢复写权限后重试</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="expire">7 天后怎么清</h2>
+    <p>没有定时清理线程。过期条目的清除发生在<b>下一次清理动作</b>时——顺手扫一遍 manifest，把超过 7 天的清掉。这样做的好处是不会在你没操作的时候偷偷删东西。</p>
+    <p>如果你想立刻腾空间，在隔离区页面手动删，或者用命令行 <code>rc q --purge</code>。</p>
+    <div class="callout warn">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">7 天不是"保险期"，是"宽限期"</b>
+        <p>过了 7 天，条目会被真正删除。想长期留证据，把 <code>reg_backup</code> 里的 .reg 单独复制出来存着。</p>
+      </div>
+    </div>
+
+    <h2 id="cli">命令行看隔离区</h2>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell</div>
+      <pre><code>rc q                                # 列出全部条目
+rc q --restore=20261220193640_9fa3c1  # 还原指定条目
+rc q --purge                        # 清掉过期条目</code></pre>
+    </div>
+    <p>列表输出带原路径和剩余天数，跟界面一致。脚本里还原失败会返回非 0 退出码，方便判断。</p>
+
+    <div class="promo">
+      <div class="k">下一步</div>
+      <h4>清完之后，谁在偷偷把它建回来</h4>
+      <p>第 4 篇讲 24 小时防写回监护和开机巡检——那些"删了又回来"的目录，靠这两层兜住。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="doc-guard.html">第 4 篇：防写回与开机巡检</a>
+        <a class="btn" href="docs.html">回文档目录</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="docs.html">文档目录</a>
+    <a href="doc-scan.html">上一篇</a>
+    <a href="doc-guard.html">下一篇</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>规则库 apps.json：自己加一条 · 残留清理者文档</title>
+<meta name="description" content="残留清理者规则库 apps.json 的完整字段说明与写法示例：key / name / brand / dirs / processes / services / tasks / regs / keywords，远端更新与 12 小时缓存机制，以及怎么提交自己的规则。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-rules.html">
+<link rel="stylesheet" href="doc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "规则库 apps.json：自己加一条",
+  "inLanguage": "zh-CN",
+  "url": "https://a13zhy.github.io/ResidualCleaner/doc-rules.html",
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html" aria-current="page">文档</a>
+      <a href="guide-360.html">清理手册</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">数据 · 第 6 篇</p>
+    <h1>规则库 apps.json：自己加一条</h1>
+    <p class="lead">程序认不认得某个软件，全看这份 JSON。它是数据不是代码，改起来不需要编译。</p>
+    <div class="hero-meta">
+      <span class="chip">v8 · 远端 <b>29</b> 条</span>
+      <span class="chip">合计适配 <b>53</b> 款</span>
+      <span class="chip">缓存 <b>12</b> 小时</span>
+      <span class="chip">纯 JSON</span>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="toc">
+    <h4>本页目录</h4>
+    <ul>
+      <li><a href="#shape">文件长什么样</a></li>
+      <li><a href="#fields">九个字段</a></li>
+      <li><a href="#sample">一条真实规则</a></li>
+      <li><a href="#update">怎么更新</a></li>
+      <li><a href="#add">自己加一条</a></li>
+      <li><a href="#warn">写错的后果</a></li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+
+    <h2 id="shape">文件长什么样</h2>
+    <p>顶层只有三个键：版本号、更新日期、规则数组。</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>rules/apps.json · 顶层</div>
+      <pre><code>{
+  "version": 8,
+  "updated": "2026-12-13",
+  "apps": [
+    { "key": "360safe", "name": "360安全卫士", ... },
+    { "key": "2345explorer", "name": "2345浏览器", ... }
+  ]
+}</code></pre>
+    </div>
+    <p>三个键都是必填。<code>apps</code> 为空数组时程序会认为"内容无效"，继续用本地缓存或内置清单。</p>
+    <div class="callout">
+      <div class="ic">i</div>
+      <div>
+        <b class="t">远端规则和内置清单是叠加的</b>
+        <p><code>apps.json</code> 里现在有 29 条，程序自身还内置了一批最主流的软件特征，两边合并后合计覆盖 53 款。所以远端更新失败也不至于什么都扫不出来。</p>
+      </div>
+    </div>
+
+    <h2 id="fields">九个字段</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>字段</th><th>必填</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>key</code></td><td>是</td><td>唯一标识，也是 <code>rc clean --app=</code> 的值</td></tr>
+          <tr><td><code>name</code></td><td>—</td><td>界面显示名，缺省用 key</td></tr>
+          <tr><td><code>desc</code></td><td>—</td><td>一句话说明，显示在条目下面</td></tr>
+          <tr><td><code>brand</code></td><td>—</td><td><code>360</code> / <code>2345</code> / <code>tn</code> / <code>ks</code>，决定归到哪个品牌页</td></tr>
+          <tr><td><code>category</code></td><td>—</td><td><code>tool</code> / <code>media</code> / <code>keyboard</code> / <code>wallpaper</code> 等，只用于分组显示</td></tr>
+          <tr><td><code>dirs</code></td><td>—</td><td>目录列表，支持环境变量（<code>%ProgramFiles%</code>、<code>%APPDATA%</code>）</td></tr>
+          <tr><td><code>processes</code></td><td>—</td><td>进程名，清理前先结束</td></tr>
+          <tr><td><code>services</code></td><td>—</td><td>服务名（不是显示名）</td></tr>
+          <tr><td><code>tasks</code></td><td>—</td><td>计划任务名，中文名照抄 <code>schtasks</code> 里的</td></tr>
+          <tr><td><code>regs</code></td><td>—</td><td>注册表路径，<code>HKLM\...</code> 形式，不带值名</td></tr>
+          <tr><td><code>keywords</code></td><td>—</td><td>补充匹配词，用于识别卸载项里那些名字不规范的软件</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>除 <code>key</code> 外都可以省略。省略的字段就是"这类没有残留"，不是"没写所以全删"。</p>
+
+    <h2 id="sample">一条真实规则</h2>
+    <p>驱动精灵那条，字段比较全，可以当模板：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>apps.json · 驱动精灵</div>
+      <pre><code>{
+  "key": "drivergenius",
+  "name": "驱动精灵",
+  "desc": "驱动检测、下载安装与硬件检测组件",
+  "brand": "ks",
+  "category": "tool",
+  "dirs": [
+    "%ProgramFiles(x86)%\\DriverGenius",
+    "%ProgramFiles%\\DriverGenius",
+    "%ProgramData%\\DriverGenius",
+    "%APPDATA%\\DriverGenius"
+  ],
+  "processes": ["DriverGenius.exe", "DrvGenius.exe", "DgService.exe"],
+  "services": ["DriverGenius"],
+  "regs": ["HKLM\\SOFTWARE\\WOW6432Node\\DriverGenius"]
+}</code></pre>
+    </div>
+    <p>注意 <code>dirs</code> 里的反斜杠要写两个。JSON 里单个 <code>\</code> 是转义符，写错整个文件就解析失败。</p>
+
+    <h2 id="update">怎么更新</h2>
+    <p>远端地址固定，程序只认这一个：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>RuleLibrary.cs</div>
+      <pre><code>public const string RemoteUrl = "https://raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/apps.json";
+private const int TtlHours = 12;</code></pre>
+    </div>
+    <p>下载成功就写进本地缓存，下次启动直接读缓存：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>%LOCALAPPDATA%\ResidualCleaner\rules\apps.json</div>
+      <pre><code># 12 小时内不重复请求
+stale = !File.Exists(CacheFile) || (Now - LastWriteTime) &gt; 12h</code></pre>
+    </div>
+    <p>三种触发方式：</p>
+    <ul>
+      <li>设置页点"检查更新"</li>
+      <li>命令行 <code>rc rules --update</code></li>
+      <li>程序启动时自动一次（同样受 12 小时限制）</li>
+    </ul>
+    <div class="callout">
+      <div class="ic">i</div>
+      <div>
+        <b class="t">远端挂了会怎样</b>
+        <p>继续用本地缓存，界面提示"远端不可达（HTTP xxx），继续使用本地规则"。不会因为没网就扫不出东西。</p>
+      </div>
+    </div>
+
+    <h2 id="add">自己加一条</h2>
+    <p>三种做法，按使用范围选：</p>
+    <ol>
+      <li><b>只给自己用</b>：直接改 <code>%LOCALAPPDATA%\ResidualCleaner\rules\apps.json</code>，把 <code>version</code> 加一，然后<b>把文件改成只读</b>——否则 12 小时后自动更新会把你改的覆盖掉。</li>
+      <li><b>给所有人用</b>：fork 仓库，改 <code>rules/apps.json</code>，提 PR。合并后所有人的下一次更新都能拿到。</li>
+      <li><b>临时验证</b>：改完之后跑 <code>rc scan --brand=...</code> 看能不能扫出来，确认没问题再提交。</li>
+    </ol>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 本地加一条并锁定</div>
+      <pre><code>$f = "$env:LOCALAPPDATA\ResidualCleaner\rules\apps.json"
+$p = Get-Content $f -Raw | ConvertFrom-Json
+$p.version = $p.version + 1
+$p.apps += [pscustomobject]@{
+  key   = 'demoapp'
+  name  = '示例软件'
+  brand = '360'
+  dirs  = @('%ProgramFiles%\DemoApp','%APPDATA%\DemoApp')
+  processes = @('DemoApp.exe')
+}
+$p | ConvertTo-Json -Depth 8 | Set-Content $f -Encoding UTF8
+(Get-Item $f).IsReadOnly = $true</code></pre>
+    </div>
+
+    <h2 id="warn">写错的后果</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>写错的地方</th><th>表现</th></tr></thead>
+        <tbody>
+          <tr><td>少一个逗号 / 多一个逗号</td><td>整个文件解析失败，回退到内置清单，界面版本号不变</td></tr>
+          <tr><td>反斜杠只写一个</td><td>同上，转义错误</td></tr>
+          <tr><td><code>key</code> 重复</td><td>后一条覆盖前一条，行为不确定</td></tr>
+          <tr><td><code>dirs</code> 写成相对路径</td><td>扫描时被忽略</td></tr>
+          <tr><td>把 <code>C:\Users</code> 整目录写进 <code>dirs</code></td><td><b>危险</b>。虽然会进隔离区，但那是几万文件</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout danger">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">别把宽路径写进规则</b>
+        <p>规则是"删除指令"。写 <code>%USERPROFILE%</code> 或整个 <code>Program Files</code> 这种路径，等于交给它一个删不回来的任务。一条规则只对应一个软件的私有目录。</p>
+      </div>
+    </div>
+
+    <div class="promo">
+      <div class="k">下一步</div>
+      <h4>规则之外，还有一层"应用"</h4>
+      <p>第 7 篇讲功能应用：清单从哪来、下载怎么走、以及每个软件根目录那个 <code>rc-app.txt</code> 是干什么的。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="doc-apps.html">第 7 篇：功能应用与 rc-app.txt</a>
+        <a class="btn" href="docs.html">回文档目录</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · 1.4.8</span>
+    <span class="sep">|</span>
+    <a href="docs.html">文档目录</a>
+    <a href="doc-cli.html">上一篇</a>
+    <a href="doc-apps.html">下一篇</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js"></script>
+</body>
+</html>
