@@ -1,8 +1,10 @@
 # 残留清理者 · ResidualCleaner
 
-**卸完之后，才是真正的开始。**
+**Windows 流氓软件残留清理工具 —— 卸完之后，才是真正的开始。**
 
-360、2345、腾讯、金山这些全家桶，卸载程序走完只是"看起来卸了"：安装目录、缓存、注册表、服务、计划任务、失效右键菜单，一样不少地留在系统里。残留清理者就是专门收拾这一摊的 Windows 工具 —— 53 款国产全家桶，一键卸干净，删之前先备份，删完给你一份账单。
+装过国产全家桶的电脑，卸载程序走完只是个开头：安装目录还占着几个 G，注册表主键留着，服务和计划任务没注销，右键菜单里还有一堆点不动的死项。残留清理者按一条固定工序把这些逐项找出来、用人话列清楚、备份之后再清掉，删完给你一份账单。
+
+支持 360 / 2345 / 腾讯 / 金山 四系共 53 款（完整清单见[支持范围](#支持范围53-款四个系)），也处理这些软件的**失效右键菜单**和孤儿残留。
 
 [![最新版本](https://img.shields.io/github/v/release/a13zhy/ResidualCleaner?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/a13zhy/ResidualCleaner/releases/latest)
 [![下载量](https://img.shields.io/github/downloads/a13zhy/ResidualCleaner/total?label=%E4%B8%8B%E8%BD%BD)](https://github.com/a13zhy/ResidualCleaner/releases)
@@ -18,6 +20,21 @@
 
 ![主页](docs/free-home-20261218.png)
 
+## 它到底清什么：四个问题
+
+判断一个清理工具靠不靠谱，看它能不能把四件事说清楚：**东西藏在哪里、你会看到什么、不清会怎样、它打算怎么处理**。这四列就是程序的真实行为。
+
+| 藏在哪里 | 你会看到什么 | 不清会怎样 | 工具怎么处理 |
+| --- | --- | --- | --- |
+| `Program Files` / `ProgramData` / `AppData` 下的安装目录、缓存、日志 | 卸载完了磁盘还是少了几个 G | 越积越多；重装同款软件时新旧文件打架 | 先 `takeown` + `icacls` 接管所有权，再删；删之前整份复制进隔离区 |
+| `HKLM` / `HKCU` 注册表主键、`Run` / `RunOnce` 启动项 | 设置页残留、开机自启没关掉 | 开机变慢，被"自我修复"拉回来 | 删之前先导出 `.reg` 备份，再清键值；启动项逐个列名 |
+| 后台服务与驱动（如 `ZhuDongFangYu`、`360FsFlt`） | 任务管理器里常驻一堆进程 | 占 CPU、守着文件不让删 | `sc stop` → `sc delete`；被内核锁住的不硬删 |
+| 计划任务、定时升级器 | 隔几天自己弹窗、自己升级 | 弹窗清不干净，删了又回来 | `schtasks /delete` 删除并复扫确认 |
+| 失效右键菜单、Shell 扩展 | 右键里点不动的死项，菜单越拉越长 | 右键越来越臃肿，误点报错 | 只清指向已不存在文件的条目，核心系统动词只提示不删 |
+| 快捷方式、文件关联 | 桌面空图标、双击打不开 | 天天看一堆废物图标 | 清理并记账，进了隔离区还能还原 |
+
+被内核锁死、当场删不掉的文件，登记成 `MoveFileEx(DELETE_ON_REBOOT)`，下次开机由系统删除，不会硬删到蓝屏。
+
 ## 为什么值得装
 
 | 常见做法 | 残留清理者的做法 |
@@ -27,6 +44,18 @@
 | 过两天图标又回来了 | **24 小时写回盯防**，发现被写回就重新列出来 |
 | 一次点一个，机房要装几十台 | **批量与无人值守**，`--silent --groups=360,tn` 跑完出汇总 |
 | 规则写死在程序里，一年不更新 | **规则库在线更新**，特征从仓库拉，12 小时一次 |
+
+## 下载：三个包怎么选
+
+都在 [Releases](https://github.com/a13zhy/ResidualCleaner/releases/latest) 里，配套 `SHA256SUMS.txt` 可自行核对。
+
+| 包 | 大小 | 适合谁 | 说明 |
+| --- | --- | --- | --- |
+| `ResidualCleaner-*-setup.exe` | ≈12 MB | 绝大多数人 | 在线安装版：缺 .NET 8 时自动从微软官方地址下载并静默安装 |
+| `ResidualCleaner-*-full-setup.exe` | ≈39 MB | 没网、内网、给离线机器装机 | 完整安装版：.NET 8 运行时已打包在内，一次装完 |
+| `ResidualCleaner-*-win64.zip` | ≈12 MB | 不想装、要放 U 盘随身带 | 便携版：解压即用，不写安装记录，需本机已有 .NET 8 |
+
+国内直连更快：蓝奏云固定文件夹 [wwbsq.lanzouq.com/b01i61fcvg](https://wwbsq.lanzouq.com/b01i61fcvg)，提取码 `1234`。以后新版本都传进这个文件夹，链接不再变。
 
 ## 开源：引擎和规则，看得见
 
@@ -69,19 +98,18 @@ QQ                        tn      3     -
 
 另外还会扫**失效右键菜单**：右键菜单指向的 exe 或 DLL 已经不在了，这种条目会单独列出来，一键清掉。
 
+**扫描只列本机真实存在的项**，没装的不会硬凑数字；名字里带 360 的无关目录（比如某个叫 `360TestMove` 的自建文件夹）不会被当成全家桶。
+
 ## 三分钟上手
 
-1. 到 [Releases](https://github.com/a13zhy/ResidualCleaner/releases/latest) 挑一个包，或直接在[介绍页下载区](https://a13zhy.github.io/ResidualCleaner/#download)选版本、选镜像：
-   - `*-setup.exe` 在线安装包（≈12 MB）：常规情况，缺 .NET 8 时自动下载并静默安装。
-   - `*-full-setup.exe` 离线完整包（≈39 MB）：没网、内网机器，运行时已内置。
-   - `*-win64.zip` 便携版（≈12 MB）：解压即用，不写安装记录，需本机已有 .NET 8。
+1. 从上面选一个包，或到[介绍页下载区](https://a13zhy.github.io/ResidualCleaner/#download)按版本、镜像挑。
 2. 双击运行，同意管理员权限 —— 要清 `Program Files` 和 `HKLM`，没管理员权限做不了。
 3. 等扫描完，进对应品牌的页面勾选要卸的软件，点「卸载选中」。
 4. 卸载完成后会自动扫描残留，勾选 → 清理。清掉的东西进隔离区，反悔了去隔离区还原。
 
-蓝奏云固定文件夹（国内直连更快）：[wwbsq.lanzouq.com/b01i61fcvg](https://wwbsq.lanzouq.com/b01i61fcvg)，提取码 `1234`，新版本都传进这个文件夹，链接不再变。
+## 运行要求
 
-**扫描只列本机真实存在的项**，没装的不会硬凑数字；名字里带 360 的无关目录（比如某个叫 `360TestMove` 的自建文件夹）不会被当成全家桶。
+Windows 10 / 11 x64，需要管理员权限（已内置 UAC 清单，双击即提示提权）。程序是 C# / .NET 8（Avalonia UI）写的，只需要 .NET 8 基础运行时，**不需要 Desktop Runtime**；装 `setup.exe` 会自动补，`full-setup.exe` 已经把运行时打包在内，便携 ZIP 需要本机已有 .NET 8。
 
 ## 批量与机房模式
 
@@ -135,7 +163,10 @@ ResidualCleaner.exe --silent --groups=360,2345,tn
 不上传文件内容。程序只做三件联网的事：检查更新、拉规则库、评价专区（你主动发帖时才上传文字和你选择附加的图片/日志）。没有激活码校验，也没有设备指纹上传。
 
 **需要装 .NET 吗？**
-装 `setup.exe` 时会自动检测：缺 .NET 8 桌面运行时就从微软官方地址下载并静默安装；完全离线或内网环境请直接选 `full-setup.exe`，运行时已内置。便携 ZIP 需要本机已有 .NET 8。
+装 `setup.exe` 时会自动检测：缺 .NET 8 基础运行时就从微软官方地址下载并静默安装；完全离线或内网环境请直接选 `full-setup.exe`，运行时已内置。便携 ZIP 需要本机已有 .NET 8。
+
+**和右键菜单管理这类工具有什么区别？**
+分工不同，可以一起用。那类工具管的是右键菜单、自启动、浏览器插件这些"越界入口"；残留清理者管的是**卸载**：把已经装上的全家桶连主程序带内核残留一起拆掉，卸载完的残留也归它扫。
 
 ## 版本与免费说明
 
@@ -176,3 +207,9 @@ ResidualCleaner.exe --silent --groups=360,2345,tn
 见 [LICENSE](LICENSE)。本工具为第三方独立程序，与奇虎 360、2345、腾讯、金山均无任何关联，也未获得其授权或背书；所有清理动作请自行确认后执行。
 
 仓库采用部分源码公开：`src/` 的引擎与规则可读、可学、可自建自用，不可商用或改名再发；界面、账号与评价模块不提供源码。
+
+---
+
+### English
+
+**ResidualCleaner** is a Windows tool for the leftovers that Chinese bundleware leaves behind after you uninstall it. It removes install folders, registry keys, services, scheduled tasks, startup entries and dead shell-menu items for 53 apps from Qihoo 360, 2345, Tencent and Kingsoft — backing up everything into a 7-day quarantine first, then producing a before/after report. Free, open engine, C# / .NET 8, Windows 10/11 x64. Download from [Releases](https://github.com/a13zhy/ResidualCleaner/releases/latest).
