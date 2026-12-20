@@ -78,7 +78,7 @@
     <div class="hero-meta">
       <span class="chip">规则库 <b>v8</b></span>
       <span class="chip">覆盖 <b>29 条</b> 规则</span>
-      <span class="chip">适配 <b>四系 53 款</b></span>
+      <span class="chip">适配 <b>四系</b></span>
     </div>
   </div>
 </section>
@@ -140,7 +140,7 @@
         </tr>
       </tbody>
     </table>
-    <p>360 系最容易漏的是 <code>%ProgramData%\360safe</code> 里的病毒库和隔离区（<code>360Rec</code>），体积通常比主程序大。主程序卸掉后这个目录不会自己消失，几百 MB 到几 GB 都见过。</p>
+    <p>360 系最容易漏的是 <code>%ProgramData%\360safe</code> 下面那些子目录：病毒库、隔离区、日志都在里面，体积往往比主程序大。主程序卸掉后这一层不会自己消失，几百 MB 到几 GB 都见过。</p>
 
     <h2 id="s2345">2345 系</h2>
     <table>
@@ -165,7 +165,7 @@
         </tr>
         <tr>
           <td>2345 影视大全</td>
-          <td><code>%ProgramFiles(x86)%\2345Soft\2345Video</code><br /><code>%LOCALAPPDATA%\2345Video</code> / <code>%APPDATA%\2345Video</code></td>
+          <td><code>%ProgramFiles(x86)%\2345Soft\2345Video</code><br /><code>%ProgramFiles%\2345Soft\2345Video</code><br /><code>%LOCALAPPDATA%\2345Video</code> / <code>%APPDATA%\2345Video</code></td>
           <td><code>2345Video.exe</code> / <code>2345YS.exe</code></td>
         </tr>
         <tr>
@@ -226,31 +226,31 @@
         <tr>
           <td>腾讯视频</td>
           <td><code>%APPDATA%\Tencent\QQLive</code><br /><code>%LOCALAPPDATA%\Tencent\QQLive</code></td>
-          <td>进程 <code>QQLive.exe</code></td>
+          <td>进程 <code>QQLive.exe</code> / <code>qqlive.exe</code></td>
         </tr>
         <tr>
           <td>电脑管家</td>
           <td><code>%ProgramData%\Tencent\QQPCMgr</code><br /><code>%APPDATA%\Tencent\QQPCMgr</code></td>
-          <td>服务 <code>QQPCRTP</code> / <code>QQPCMgr</code><br />进程 <code>QQPCTray.exe</code></td>
+          <td>服务 <code>QQPCRTP</code> / <code>QQPCMgr</code><br />进程 <code>QQPCTray.exe</code> / <code>QQPCMgr.exe</code></td>
         </tr>
         <tr>
           <td>微信输入法</td>
-          <td><code>%ProgramFiles%\Tencent\WeType</code><br /><code>%LOCALAPPDATA%\Tencent\WeType</code> / <code>%APPDATA%\Tencent\WeType</code></td>
+          <td><code>%ProgramFiles%\Tencent\WeType</code><br /><code>%ProgramFiles(x86)%\Tencent\WeType</code><br /><code>%LOCALAPPDATA%\Tencent\WeType</code> / <code>%APPDATA%\Tencent\WeType</code></td>
           <td>进程 <code>WeType.exe</code><br /><code>WeTypeService.exe</code></td>
         </tr>
         <tr>
           <td>腾讯微云</td>
-          <td><code>%ProgramFiles%\Tencent\Weiyun</code><br /><code>%LOCALAPPDATA%\Tencent\Weiyun</code> / <code>%APPDATA%\Tencent\Weiyun</code></td>
+          <td><code>%ProgramFiles%\Tencent\Weiyun</code><br /><code>%ProgramFiles(x86)%\Tencent\Weiyun</code><br /><code>%LOCALAPPDATA%\Tencent\Weiyun</code> / <code>%APPDATA%\Tencent\Weiyun</code></td>
           <td>进程 <code>Weiyun.exe</code><br /><code>WeiyunSync.exe</code></td>
         </tr>
         <tr>
           <td>QQ 影音</td>
-          <td><code>%ProgramFiles(x86)%\Tencent\QQPlayer</code><br /><code>%APPDATA%\Tencent\QQPlayer</code></td>
+          <td><code>%ProgramFiles(x86)%\Tencent\QQPlayer</code><br /><code>%ProgramFiles%\Tencent\QQPlayer</code><br /><code>%APPDATA%\Tencent\QQPlayer</code> / <code>%LOCALAPPDATA%\Tencent\QQPlayer</code></td>
           <td>进程 <code>QQPlayer.exe</code></td>
         </tr>
         <tr>
           <td>QQ 拼音</td>
-          <td><code>%ProgramFiles(x86)%\Tencent\QQPinyin</code><br /><code>%APPDATA%\Tencent\QQPinyin</code></td>
+          <td><code>%ProgramFiles(x86)%\Tencent\QQPinyin</code><br /><code>%ProgramFiles%\Tencent\QQPinyin</code><br /><code>%APPDATA%\Tencent\QQPinyin</code></td>
           <td>进程 <code>QQPinyin.exe</code><br /><code>QQPYConfig.exe</code></td>
         </tr>
       </tbody>
@@ -273,7 +273,7 @@
         <tr>
           <td>WPS Office</td>
           <td><code>%APPDATA%\kingsoft\office6</code><br /><code>%LOCALAPPDATA%\Kingsoft\WPS Office</code><br /><code>%ProgramData%\Kingsoft\office6</code><br /><code>%APPDATA%\Kingsoft\office6\addons</code></td>
-          <td>服务 <code>WPSCloudSvr</code><br />任务 <code>WPS Office 云服务</code><br />任务 <code>Kingsoft WPS Update</code></td>
+          <td>服务 <code>WPSCloudSvr</code><br />任务 <code>WPS Office 云服务</code><br />任务 <code>Kingsoft WPS Update</code><br />进程 <code>wps.exe</code> <code>et.exe</code> <code>wpp.exe</code><br /><code>wpscloudsvr.exe</code> <code>ksolaunch.exe</code></td>
         </tr>
         <tr>
           <td>金山毒霸</td>
@@ -292,12 +292,12 @@
         </tr>
         <tr>
           <td>驱动精灵</td>
-          <td><code>%ProgramFiles(x86)%\DriverGenius</code><br /><code>%ProgramData%\DriverGenius</code><br /><code>%APPDATA%\DriverGenius</code></td>
-          <td>服务 <code>DriverGenius</code><br />进程 <code>DgService.exe</code></td>
+          <td><code>%ProgramFiles(x86)%\DriverGenius</code><br /><code>%ProgramFiles%\DriverGenius</code><br /><code>%ProgramData%\DriverGenius</code><br /><code>%APPDATA%\DriverGenius</code></td>
+          <td>服务 <code>DriverGenius</code><br />进程 <code>DriverGenius.exe</code> <code>DrvGenius.exe</code><br /><code>DgService.exe</code></td>
         </tr>
         <tr>
           <td>金山词霸</td>
-          <td><code>%ProgramFiles(x86)%\Kingsoft\PowerWord</code><br /><code>%APPDATA%\Kingsoft\PowerWord</code><br /><code>%ProgramData%\Kingsoft\PowerWord</code></td>
+          <td><code>%ProgramFiles(x86)%\Kingsoft\PowerWord</code><br /><code>%ProgramFiles%\Kingsoft\PowerWord</code><br /><code>%APPDATA%\Kingsoft\PowerWord</code><br /><code>%ProgramData%\Kingsoft\PowerWord</code></td>
           <td>进程 <code>PowerWord.exe</code><br /><code>XDICT.exe</code></td>
         </tr>
       </tbody>
