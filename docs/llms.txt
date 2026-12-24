@@ -1,6 +1,6 @@
 # 残留清理者 ResidualCleaner
 
-> 一个 Windows 上的流氓软件残留清理工具：不调用官方卸载器，按固定工序把 360、2345、腾讯、金山四系 53 款全家桶卸载后留下的安装目录、注册表主键、服务、计划任务、失效右键菜单逐项清干净。删除前先进隔离区保留 7 天可还原，卸载前后各出对比报告。永久免费，引擎开源（C# / .NET 8 / Avalonia）。当前版本 1.4.8.261220.1（2026-12-20）。
+> 一个 Windows 上的流氓软件残留清理工具：不调用官方卸载器，按固定工序把 360、2345、腾讯、金山四系 53 款全家桶卸载后留下的安装目录、注册表主键、服务、计划任务、失效右键菜单逐项清干净。删除前先进隔离区保留 7 天可还原，卸载前后各出对比报告。永久免费，引擎开源（C# / .NET 8 / Avalonia）。当前版本 1.4.9.261224.1（2026-12-24）。
 
 - 项目主页（功能、更新日志、各版本下载）：https://a13zhy.github.io/ResidualCleaner/
 - 清理手册（360 系）：360 卸载后 8 个残留位置与命令：https://a13zhy.github.io/ResidualCleaner/guide-360.html
@@ -53,7 +53,7 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 - 微信、QQ 等用户数据目录能识别到，但默认不勾选；
 - 发布包附 SHA-256，可自行核对。
 
-## 功能（1.4.8）
+## 功能（1.4.9）
 
 - 单项卸载 / 一条龙全家桶清除两种模式；
 - 隔离区 7 天可还原，卸载前后四张快照对比，可导出 CSV / HTML 报告；
@@ -98,7 +98,7 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 
 ## 版本
 
-- 最新：1.4.8.261220.1（2026-12-20）
+- 最新：1.4.9.261224.1（2026-12-24）
 - 更新日志：https://github.com/a13zhy/ResidualCleaner/blob/main/RELEASE_NOTES.md
 - 版本清单（JSON，客户端更新检查用）：https://raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/version.json
 - 软件规则清单（JSON，四系 53 款）：https://raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/apps.json
