@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:900px;overflow:hidden;background:#04101f;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}
+.bg{position:absolute;inset:0;
+  background:
+   radial-gradient(880px 600px at 20% 2%,rgba(255,193,58,.20),transparent 60%),
+   radial-gradient(820px 620px at 96% 92%,rgba(30,104,220,.55),transparent 66%),
+   linear-gradient(158deg,#0a2a52 0%,#071a34 52%,#040f1e 100%)}
+.grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:50px 50px;
+  -webkit-mask-image:radial-gradient(80% 74% at 40% 32%,#000 40%,transparent 100%);
+  mask-image:radial-gradient(80% 74% at 40% 32%,#000 40%,transparent 100%)}
+.copy{position:absolute;left:56px;top:48px;width:520px}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,#5fa8ff,#2f6ff0);
+  box-shadow:0 9px 22px rgba(47,111,240,.5),inset 0 1px 0 rgba(255,255,255,.5);
+  display:flex;align-items:center;justify-content:center}
+.mark svg{width:29px;height:29px}
+.bname{font-size:27px;font-weight:900;color:#fff}
+.bname small{font-size:16px;font-weight:600;color:rgba(255,255,255,.55);margin-left:7px}
+.kicker{margin-top:26px;font-size:17px;font-weight:800;letter-spacing:4px;color:#ffd166}
+h1{margin-top:10px;font-size:56px;line-height:1.12;font-weight:900;color:#fff;letter-spacing:-1.5px}
+h1 em{font-style:normal;color:#ffd166}
+.sub{margin-top:14px;font-size:19px;line-height:1.7;color:rgba(255,255,255,.74);font-weight:500}
+.price{margin-top:22px;display:flex;align-items:baseline;gap:16px}
+.price .now{font-size:82px;font-weight:900;color:#ffd166;line-height:1;letter-spacing:-3px}
+.price .old{font-size:20px;color:rgba(255,255,255,.5);font-weight:700}
+.price .old s{color:rgba(255,255,255,.45)}
+.tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px}
+.tags span{font-size:16px;font-weight:800;padding:8px 13px;border-radius:10px;
+  color:#ffe6a8;background:rgba(255,209,102,.10);border:1px solid rgba(255,209,102,.42)}
+.shot{position:absolute;border-radius:13px;background:#f7f9fc;padding:6px;
+  box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.15)}
+.shot img{display:block;width:100%;border-radius:8px}
+.pill{position:absolute;white-space:nowrap;border-radius:999px;font-weight:900;
+  padding:12px 24px;box-shadow:0 14px 32px rgba(0,0,0,.38)}
+.p1{right:26px;top:60px;background:linear-gradient(160deg,#ffe08a,#ffc93c);color:#2a1d00;font-size:22px;transform:rotate(6deg)}
+.p2{right:34px;top:610px;background:linear-gradient(160deg,#9ef2d4,#4fd2ab);color:#043026;font-size:18px;transform:rotate(-3deg)}
+.ghost{position:absolute;right:34px;bottom:26px;font-size:84px;font-weight:900;letter-spacing:2px;
+  color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.12);font-family:Arial Black,Arial,sans-serif}
+.foot{position:absolute;left:56px;bottom:38px;font-size:17px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.72)}
+</style></head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+
+<div class="copy">
+  <div class="brand">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div>
+    <div class="bname">残留清理者<small>ResidualCleaner</small></div>
+  </div>
+  <div class="kicker">2026 / 12 / 18 起 · 全面免费</div>
+  <h1>以前要买 Pro 的，<br><em>现在全都免费</em></h1>
+  <p class="sub">深度扫描、隔离还原、对比报告、防写回、机房批量，全部直接开放。没有激活码，也没有台数限制。</p>
+  <div class="price"><div class="now">¥0</div><div class="old"><s>¥39</s> / 永久使用</div></div>
+  <div class="tags"><span>免注册 打开即用</span><span>无广告 不弹窗</span><span>开源可自建</span><span>11.6 MB 体积轻</span></div>
+</div>
+
+<div class="shot" style="right:-70px;top:96px;width:640px;transform:rotate(-4.5deg)">
+  <img src="raw/s-home.png"></div>
+<div class="shot" style="left:56px;top:604px;width:600px;transform:rotate(-2deg)">
+  <img src="raw/crop-free-banner.png"></div>
+
+<div class="pill p1">永久免费</div>
+
+
+<div class="ghost">FREE FOREVER</div>
+<div class="foot">开源 · 免费 · 无捆绑</div>
+</body></html>
+
+
+

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:900px;overflow:hidden;background:#04101f;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}
+.bg{position:absolute;inset:0;
+  background:
+   radial-gradient(900px 620px at 88% 2%,rgba(58,132,255,.55),transparent 62%),
+   radial-gradient(760px 560px at 4% 100%,rgba(16,80,180,.5),transparent 66%),
+   linear-gradient(158deg,#0a2b57 0%,#071a34 52%,#040f1e 100%)}
+.grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:50px 50px;
+  -webkit-mask-image:radial-gradient(80% 74% at 42% 34%,#000 40%,transparent 100%);
+  mask-image:radial-gradient(80% 74% at 42% 34%,#000 40%,transparent 100%)}
+.copy{position:absolute;left:56px;top:48px;width:500px}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,#5fa8ff,#2f6ff0);
+  box-shadow:0 9px 22px rgba(47,111,240,.5),inset 0 1px 0 rgba(255,255,255,.5);
+  display:flex;align-items:center;justify-content:center}
+.mark svg{width:29px;height:29px}
+.bname{font-size:27px;font-weight:900;color:#fff}
+.bname small{font-size:16px;font-weight:600;color:rgba(255,255,255,.55);margin-left:7px}
+.kicker{margin-top:30px;font-size:17px;font-weight:800;letter-spacing:5px;color:#7db8ff}
+h1{margin-top:10px;font-size:58px;line-height:1.1;font-weight:900;color:#fff;letter-spacing:-1.5px}
+h1 em{font-style:normal;color:#ffd166}
+.sub{margin-top:16px;font-size:20px;line-height:1.72;color:rgba(255,255,255,.74);font-weight:500}
+ul{margin-top:22px;list-style:none;display:flex;flex-direction:column;gap:14px}
+li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.55;color:rgba(255,255,255,.86)}
+li b{flex:0 0 auto;width:25px;height:25px;border-radius:8px;background:rgba(255,209,102,.16);
+  border:1px solid rgba(255,209,102,.5);color:#ffd166;font-size:14px;
+  display:flex;align-items:center;justify-content:center;margin-top:2px}
+li strong{color:#ffd166;font-weight:900}
+.stats{margin-top:34px;display:flex;gap:34px}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats b{font-size:40px;font-weight:900;color:#fff;line-height:1;letter-spacing:-1px}
+.stats span{font-size:14px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.55)}
+.quote{margin-top:40px;padding-left:15px;border-left:3px solid rgba(255,209,102,.6);
+  font-size:17px;line-height:1.75;color:rgba(255,255,255,.6);width:430px;font-weight:500}
+.shot{position:absolute;border-radius:13px;background:#f7f9fc;padding:6px;
+  box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.15)}
+.shot img{display:block;width:100%;border-radius:8px}
+.pill{position:absolute;white-space:nowrap;border-radius:999px;font-weight:900;
+  padding:10px 20px;box-shadow:0 14px 32px rgba(0,0,0,.38)}
+.p1{right:34px;top:44px;background:linear-gradient(160deg,#ffe08a,#ffc93c);color:#2a1d00;font-size:20px;transform:rotate(6deg)}
+.p2{right:38px;bottom:52px;background:#0b1f3a;color:#cfe2ff;font-size:18px;border:2px solid rgba(140,190,255,.45);transform:rotate(-3deg)}
+.foot{position:absolute;left:56px;bottom:38px;display:flex;align-items:center;gap:14px;
+  font-size:17px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.72)}
+.foot i{color:#ffc93c;font-style:normal}
+</style></head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+
+<div class="copy">
+  <div class="brand">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div>
+    <div class="bname">残留清理者<small>ResidualCleaner</small></div>
+  </div>
+  <div class="kicker">360 / 2345 / 腾讯 / 金山</div>
+  <h1>官方卸载器跑完，<br><em>活还没干完</em></h1>
+  <p class="sub">它不调用官方卸载器，按一条固定工序往下拆：断进程树 → 注销服务与计划任务 → 接管目录权限 → 释放句柄 → 清注册表。</p>
+  <ul>
+    <li><b>1</b><span>两处 Temp、桌面、下载目录<strong>一起扫</strong></span></li>
+    <li><b>2</b><span>被占用的文件<strong>登记开机再删</strong>，免安全模式</span></li>
+    <li><b>3</b><span>删前先导出<strong> .reg 备份</strong>，7 天可还原</span></li>
+  </ul>
+  <div class="stats">
+    <div><b>53</b><span>款软件覆盖</span></div>
+    <div><b>7</b><span>天隔离可还原</span></div>
+    <div><b>¥0</b><span>永久免费</span></div>
+  </div>
+  <div class="quote">卸载器只负责拆掉自己那一层；用户目录、Temp、计划任务和注册表主键，往往原样留在机器上。</div>
+</div>
+
+<div class="shot" style="right:-56px;top:92px;width:660px;transform:rotate(-4deg)">
+  <img src="raw/s-home.png"></div>
+<div class="shot" style="right:52px;top:664px;width:520px;transform:rotate(3deg)">
+  <img src="raw/crop-360-list.png"></div>
+
+<div class="pill p1">50+ 款全家桶</div>
+<div class="pill p2">Windows 10 / 11 · 免安装可选</div>
+
+<div class="foot">开源 <i>·</i> 永久免费 <i>·</i> 无激活码 <i>·</i> 无 Pro</div>
+</body></html>
+
+

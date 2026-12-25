@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;overflow:hidden;background:#04101f;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}
+.bg{position:absolute;inset:0;
+  background:
+   radial-gradient(1000px 700px at 82% 4%,rgba(64,140,255,.6),transparent 62%),
+   radial-gradient(820px 620px at 8% 100%,rgba(18,88,196,.55),transparent 66%),
+   linear-gradient(158deg,#0b2f5e 0%,#071b36 50%,#040f1e 100%)}
+.grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(75% 68% at 48% 26%,#000 42%,transparent 100%);
+  mask-image:radial-gradient(75% 68% at 48% 26%,#000 42%,transparent 100%)}
+.copy{position:absolute;left:64px;top:52px;width:600px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:16px}
+.mark{width:62px;height:62px;border-radius:17px;background:linear-gradient(160deg,#5fa8ff,#2f6ff0);
+  box-shadow:0 10px 26px rgba(47,111,240,.55),inset 0 1px 0 rgba(255,255,255,.5);
+  display:flex;align-items:center;justify-content:center}
+.mark svg{width:34px;height:34px}
+.bname{font-size:34px;font-weight:900;color:#fff;letter-spacing:.5px}
+.bname small{font-size:20px;font-weight:600;color:rgba(255,255,255,.55);margin-left:8px;letter-spacing:0}
+.kicker{margin-top:34px;font-size:22px;font-weight:800;letter-spacing:6px;color:#7db8ff}
+h1{margin-top:12px;font-size:86px;line-height:1.05;font-weight:900;color:#fff;letter-spacing:-2px}
+h1 em{font-style:normal;color:#ffd166;
+  background:linear-gradient(transparent 74%,rgba(255,209,102,.30) 74%,rgba(255,209,102,.30) 94%,transparent 94%)}
+h1 em.u{background:linear-gradient(transparent 74%,rgba(255,209,102,.30) 74%,rgba(255,209,102,.30) 94%,transparent 94%)}
+.sub{margin-top:20px;font-size:25px;line-height:1.72;color:rgba(255,255,255,.76);font-weight:500}
+.shot{position:absolute;border-radius:15px;background:#f7f9fc;padding:7px;
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.16)}
+.shot img{display:block;width:100%;border-radius:9px}
+.pill{position:absolute;white-space:nowrap;border-radius:999px;font-weight:900;
+  padding:12px 26px;box-shadow:0 16px 36px rgba(0,0,0,.38)}
+.p1{right:54px;top:92px;background:linear-gradient(160deg,#ffe08a,#ffc93c);color:#2a1d00;font-size:26px;transform:rotate(6deg)}
+.p2{right:56px;top:606px;background:#0b1f3a;color:#9fe0c8;font-size:23px;border:2px solid rgba(103,214,178,.55);transform:rotate(-4deg)}
+.p3{right:44px;top:386px;background:linear-gradient(160deg,#ffe08a,#ffc93c);color:#2a1d00;font-size:25px;transform:rotate(5deg);line-height:1.25;text-align:center}
+.p3 b{display:block;font-size:30px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:196px;
+  background:linear-gradient(to top,#04101f 8%,rgba(4,16,31,.92) 38%,rgba(4,16,31,0) 100%)}
+.foot{position:absolute;left:64px;bottom:36px;display:flex;align-items:center;gap:18px;
+  font-size:21px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.9)}
+.foot i{color:#ffc93c;font-style:normal}
+</style></head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+
+<div class="copy">
+  <div class="brand">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div>
+    <div class="bname">残留清理者<small>ResidualCleaner</small></div>
+  </div>
+  <div class="kicker">360 / 2345 / 腾讯 / 金山</div>
+  <h1>360 卸载完，<br><em class="u">不等于</em>清干净</h1>
+  <p class="sub">目录、服务、计划任务、注册表主键……官方卸载器留下的，它按固定工序一项项拆掉。</p>
+</div>
+
+<div class="shot" style="left:52px;top:516px;width:694px;transform:rotate(-5deg)">
+  <img src="raw/s-home.png"></div>
+<div class="shot" style="left:600px;top:714px;width:410px;transform:rotate(5.5deg)">
+  <img src="raw/s-quarantine.png"></div>
+
+<div class="pill p1">53 款全家桶</div>
+<div class="pill p2">误删 7 天内可还原</div>
+<div class="pill p3"><b>永久免费</b>无激活码 · 无 Pro</div>
+
+<div class="fade"></div>
+<div class="foot">深度扫描 <i>·</i> 快照对比 <i>·</i> 防写回监控 <i>·</i> 批量静默 <i>·</i> 开机巡检</div>
+</body></html>
+
