@@ -19,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-适用范围说明（Scope note）
-
-本 MIT 许可适用于本仓库公开的源代码：src/（Core 与 Cli）、rules/、docs/、
-admin/、tools/ 以及根目录下的文档与脚本。
-
-桌面端图形界面程序（ResidualCleaner.exe 及其 Avalonia 界面源码、账号 / 评价 /
-授权相关模块）未在此仓库提供源码，不在本 MIT 许可的授权范围内。该程序的官方
-安装包可免费下载、免费使用（个人与商业环境均可），使用前请阅读发布页说明。
-
-本软件与奇虎 360、2345、腾讯、金山、鲁大师等厂商均无任何关联，未获得其授权
-或认可；文中出现的产品名称仅用于说明清理对象。
