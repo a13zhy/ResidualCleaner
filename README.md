@@ -4,7 +4,7 @@
 
 装过国产全家桶的电脑，卸载程序走完只是个开头：安装目录还占着几个 G，注册表主键留着，服务和计划任务没注销，右键菜单里还有一堆点不动的死项。残留清理者按一条固定工序把这些逐项找出来、用人话列清楚、备份之后再清掉，删完给你一份账单。
 
-支持 360 / 2345 / 腾讯 / 金山 四系共 53 款，外加鲁大师 / 驱动精灵 / 快压 等单机工具（完整清单见[支持范围](#支持范围53-款四个系)），也处理这些软件的**失效右键菜单**和孤儿残留。
+支持 360 / 2345 / 腾讯 / 金山 四系 53 款，外加鲁大师、鲁大师装机 / 驱动、快压 3 款单机工具，合计 56 款（完整清单见[支持范围](#支持范围56-款)），也处理这些软件的**失效右键菜单**和孤儿残留。
 
 [![最新版本](https://img.shields.io/github/v/release/a13zhy/ResidualCleaner?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/a13zhy/ResidualCleaner/releases/latest)
 [![下载量](https://img.shields.io/github/downloads/a13zhy/ResidualCleaner/total?label=%E4%B8%8B%E8%BD%BD)](https://github.com/a13zhy/ResidualCleaner/releases)
@@ -52,9 +52,9 @@
 
 | 包 | 大小 | 适合谁 | 说明 |
 | --- | --- | --- | --- |
-| `ResidualCleaner-*-setup.exe` | ≈12 MB | 绝大多数人 | 在线安装版：缺 .NET 8 时自动从微软官方地址下载并静默安装 |
-| `ResidualCleaner-*-full-setup.exe` | ≈39 MB | 没网、内网、给离线机器装机 | 完整安装版：.NET 8 运行时已打包在内，一次装完 |
-| `ResidualCleaner-*-win64.zip` | ≈12 MB | 不想装、要放 U 盘随身带 | 便携版：解压即用，不写安装记录，需本机已有 .NET 8 |
+| `ResidualCleaner-*-setup.exe` | 12.6 MB | 绝大多数人 | 在线安装版：缺 .NET 8 时自动从微软官方地址下载并静默安装 |
+| `ResidualCleaner-*-full-setup.exe` | 39.2 MB | 没网、内网、给离线机器装机 | 完整安装版：.NET 8 运行时已打包在内，一次装完 |
+| `ResidualCleaner-*-win64.zip` | 12.6 MB | 不想装、要放 U 盘随身带 | 便携版：解压即用，不写安装记录，需本机已有 .NET 8 |
 
 国内直连更快：蓝奏云固定文件夹 [wwbsq.lanzouq.com/b01i61fcvg](https://wwbsq.lanzouq.com/b01i61fcvg)，提取码 `1234`。以后新版本都传进这个文件夹，链接不再变。
 
@@ -88,7 +88,11 @@ QQ                        tn      3     -
 
 ![隔离区](docs/quarantine.png)
 
-## 支持范围：53 款，四个系
+功能应用：云端清单里的软件卡片，版本、作者、简介、更新说明与下载入口都在，装过的会被 `rc-app.txt` 认出来（1.5.0 实机，界面上是 1.5.0.261225.2）。
+
+![功能应用](docs/shots/apps-150.png)
+
+## 支持范围：56 款
 
 | 系 | 数量 | 覆盖 |
 | --- | --- | --- |
@@ -96,8 +100,11 @@ QQ                        tn      3     -
 | 2345 系 | 13 | 安全卫士、加速浏览器、极速浏览器、好压、看图王、输入法、软件管家、游戏大厅、影视大全、天气王、小说、壁纸、装机大师 |
 | 腾讯系 | 12 | QQ（含 NT 版）、微信（含 4.0 xwechat）、TIM、QQ 浏览器、腾讯会议、QQ 音乐、电脑管家、腾讯视频、微信输入法、微云、QQ 影音、QQ 拼音 |
 | 金山系 | 6 | WPS Office、金山毒霸、猎豹浏览器、金山打字通、驱动精灵、金山词霸 |
+| 单机工具 | 3 | 鲁大师、鲁大师装机 / 驱动、快压（不属于四系，单独识别与清理） |
 
-另外还会扫**失效右键菜单**：右键菜单指向的 exe 或 DLL 已经不在了，这种条目会单独列出来，一键清掉。
+内置清单 46 条规则覆盖上面四系 53 款产品（一款软件可能对应多款同厂组件），远端规则库 32 条负责补特征、加新条目；再加 3 款单机工具，合计 56 款。「疑似破解 / 绿色版」的安装目录（crack、patch、注册机、keygen、绿色版、免安装、汉化版）会被单独标出来，不当作正常软件处理。
+
+另外还会列**右键菜单**：先列出本机所有第三方右键项（装在 D 盘、E 盘的也算），失效项打「⚠ 已失效」并默认勾选，正常项留给你自己判断；「推荐删除」只清失效项，不会顺手删掉还在用的。
 
 **扫描只列本机真实存在的项**，没装的不会硬凑数字；名字里带 360 的无关目录（比如某个叫 `360TestMove` 的自建文件夹）不会被当成全家桶。
 
@@ -203,7 +210,7 @@ ResidualCleaner.exe --silent --groups=360,2345,tn
 
 ## 版本与免费说明
 
-- 当前版本：**1.5.0.261225.2**，规则库 v9，适配 57 款。安装器支持自动补装 .NET 8，并新增离线完整包。
+- 当前版本：**1.5.0.261225.2**，规则库 v9，适配 56 款（四系 53 + 单机 3）。安装器支持自动补装 .NET 8，并新增离线完整包。**下过 .1 的请换 .2**：.1 把评价表的列名方向搞反了（表里是中文列，客户端按英文键读写），.2 改成运行时探测列名、读写都走实际列。
 - **1.4.1 及更早版本已停止服务**：旧版启动即被门禁拦截，功能不再放行。
 - **自 1.4.7 起功能全部免费**：全盘深度扫描、卸载前后四类快照对比（CSV / HTML）、24 小时防写回、机房批量模式不再需要激活码，也没有台数限制。历史上的激活码 / 体验卡体系不再校验，已购用户不需要做任何操作。
 - 1.4.4 重写深度扫描（跳过联接点、目录剪枝，本机 8,106 个目录 / 3.2 秒）、修复文件名误判、新增孤儿残留识别与高风险/待确认分级；1.4.5 把更新通道换成多链路 + 多线程分段下载；1.4.7 修复 360 勾选后计数归零与闪退、评价专区图片与日志附件不显示、右侧发布区拥挤，并为主页加「主页准备中」加载动效。
@@ -212,10 +219,10 @@ ResidualCleaner.exe --silent --groups=360,2345,tn
   - **右键残留先列清单再推荐**：以前只列"失效项"，现在把本机所有第三方右键项全部列出来（含 D 盘 E 盘装的软件），失效项打「⚠ 已失效」并默认勾选，正常项留给你自己判断；「推荐删除」只清失效项。
   - **托盘图标真正生效**：修掉 HICON 取出即销毁导致托盘空白的问题，扫描中 / 监护中播放白光扫描动效，有未读邮件叠红点并发 Windows 通知。
   - **防写回监护不再卡界面**：发现被写回时不再用阻塞式原生弹窗，改主页顶部红条 + 托盘通知；同一批命中 5 分钟内只提示一次，点「处理」当场强删，点「知道了」先记着。
-  - **评价区根治**：云端表字段名与客户端完全对不上（客户端写中文键，表里是英文列），读不出也写不进——这是评价空白、日志附件不显示、图片上传失败的根因，现已全部对齐；评价表增加"联系方式"列，发布区加提示"提交后 48 小时内管理员回复"。
+  - **评价区根治**：云端表的列名是中文（用户、软件、评价类型、评价、开发者回复…），客户端却按英文键（`user_name`、`app_name`、`result`…）读写，读不出也写不进——这是评价空白、日志附件不显示、图片上传失败的根因。.2 改成启动时探测云端真实列名并缓存，读写全走实际列名，中文列、英文列都能对上，云端没有的列直接跳过；评价表增加"联系方式"列，发布区加提示"提交后 48 小时内管理员回复"。
   - **评价弹窗时机**：卸载不再是弹评价的触发点，等残余清单关掉、整套流程走完才邀请评价。
   - **界面**：左侧高亮条改按按钮真实位置计算（不再有 38px 硬编码错位）；遮罩期间禁止切栏目，避免半透明层叠；启动扫描改静默执行，主界面直接可用，只留右上角一个小胶囊。
-  - **品种扩充**：新增鲁大师、鲁大师装机 / 驱动、驱动精灵、快压，并加"疑似破解 / 绿色版"识别；规则库升到 v9。
+  - **品种扩充**：新增鲁大师、鲁大师装机 / 驱动、快压；驱动精灵补全规则（此前只有基础特征）。加"疑似破解 / 绿色版"识别（crack、patch、注册机、keygen、绿色版、免安装、汉化版）；规则库升到 v9（远端 32 条 + 内置 46 条）。
   - **许可证改成标准 MIT**：仓库里原来是自己写的中文"部分源码公开"，GitHub 识别不出，显示 NOASSERTION；现在换成标准 MIT 全文 + 适用范围说明，徽章能正常显示。
 
   - **残留提示不再全屏压主页**：开机查到有残留被写回时，以前先弹一层全屏「残余项目」清单盖住主页；现在只在主页顶部显示一条红条，写明命中几项，点「去处理」才展开清单，点「知道了」收起。
@@ -261,10 +268,10 @@ ResidualCleaner.exe --silent --groups=360,2345,tn
 
 见 [LICENSE](LICENSE)。本工具为第三方独立程序，与奇虎 360、2345、腾讯、金山均无任何关联，也未获得其授权或背书；所有清理动作请自行确认后执行。
 
-仓库采用部分源码公开：`src/` 的引擎与规则可读、可学、可自建自用，不可商用或改名再发；界面、账号与评价模块不提供源码。
+`src/` 的引擎与规则以 MIT 发布：可以读、改、商用、再分发，只要保留版权与许可声明；图形界面、账号与评价模块不在仓库内，不受 MIT 覆盖。具体范围和第三方声明见 [NOTICE.md](NOTICE.md)。
 
 ---
 
 ### English
 
-**ResidualCleaner** is a Windows tool for the leftovers that Chinese bundleware leaves behind after you uninstall it. It removes install folders, registry keys, services, scheduled tasks, startup entries and dead shell-menu items for 53 apps from Qihoo 360, 2345, Tencent and Kingsoft — backing up everything into a 7-day quarantine first, then producing a before/after report. Free, open engine, C# / .NET 8, Windows 10/11 x64. Download from [Releases](https://github.com/a13zhy/ResidualCleaner/releases/latest).
+**ResidualCleaner** is a Windows tool for the leftovers that Chinese bundleware leaves behind after you uninstall it. It removes install folders, registry keys, services, scheduled tasks, startup entries and dead shell-menu items for 53 apps from Qihoo 360, 2345, Tencent and Kingsoft, plus 3 standalone tools (Master Lu, its driver helper, KuaiZip) — 56 apps in total — backing up everything into a 7-day quarantine first, then producing a before/after report. Free, open engine (MIT), C# / .NET 8, Windows 10/11 x64. Download from [Releases](https://github.com/a13zhy/ResidualCleaner/releases/latest).
