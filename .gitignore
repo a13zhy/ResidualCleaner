@@ -7,3 +7,10 @@ obj/
 .DS_Store
 # 本机运营后台（内置密钥，不入库）
 admin/
+
+# 宣传用截图/临时构建产物，不入库
+promo/app261219/
+t.json
+v.json
+vout.json
+
