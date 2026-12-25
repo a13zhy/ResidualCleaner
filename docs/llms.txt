@@ -1,6 +1,6 @@
 # 残留清理者 ResidualCleaner
 
-> 一个 Windows 上的流氓软件残留清理工具：不调用官方卸载器，按固定工序把 360、2345、腾讯、金山四系 53 款全家桶（另有鲁大师、鲁大师装机 / 驱动、快压 3 款单机工具，合计 56 款）卸载后留下的安装目录、注册表主键、服务、计划任务、失效右键菜单逐项清干净。删除前先进隔离区保留 7 天可还原，卸载前后各出对比报告。永久免费，引擎 MIT 开源（C# / .NET 8 / Avalonia）。当前版本 1.5.0.261225.2（2026-12-25）。
+> 一个 Windows 上的流氓软件残留清理工具：不调用官方卸载器，按固定工序把 360、2345、腾讯、金山四系 53 款全家桶（另有鲁大师、鲁大师装机 / 驱动、快压 3 款单机工具，合计 56 款）卸载后留下的安装目录、注册表主键、服务、计划任务、失效右键菜单逐项清干净。删除前先进隔离区保留 7 天可还原，卸载前后各出对比报告。永久免费，引擎 MIT 开源（C# / .NET 8 / Avalonia）。当前版本 1.5.0.261225.3（2026-12-25）。
 
 - 项目主页（功能、更新日志、各版本下载）：https://a13zhy.github.io/ResidualCleaner/
 - 清理手册（360 系）：360 卸载后 8 个残留位置与命令：https://a13zhy.github.io/ResidualCleaner/guide-360.html
@@ -98,7 +98,7 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 
 ## 版本
 
-- 最新：1.5.0.261225.2（2026-12-25）
+- 最新：1.5.0.261225.3（2026-12-25）
 - 更新日志：https://github.com/a13zhy/ResidualCleaner/blob/main/RELEASE_NOTES.md
 - 版本清单（JSON，客户端更新检查用）：https://raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/version.json
 - 软件规则清单（JSON，v9 / 32 条，覆盖四系 53 款 + 单机 3 款）：https://raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/apps.json

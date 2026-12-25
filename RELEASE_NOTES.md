@@ -1,4 +1,4 @@
-## v1.5.1.261225.1（只读数据换到 GitHub 快照）
+## v1.5.0.261225.3（只读数据换到 GitHub 快照）
 
 NocoDB 免费额度快用完了，本版把只读流量整体搬走：评价与论坛、主页公告与轮播、功能应用，改成读 GitHub 上的静态快照（仓库 [a13zhy/ResidualCleaner-data](https://github.com/a13zhy/ResidualCleaner-data)），写入仍走原通道。功能本身没有改动。
 
@@ -18,11 +18,12 @@ NocoDB 免费额度快用完了，本版把只读流量整体搬走：评价与�
 
 | 文件 | 大小 | SHA256 |
 | --- | --- | --- |
-| ResidualCleaner-v1.5.1.261225.1-win64.zip | 12,604,388 B | 6571A00363366168CC7AFCD60F0B5E74C3B13F65D5300A6ADD82092E4FEB0501 |
-| ResidualCleaner-v1.5.1.261225.1-setup.exe | 12,628,480 B | 18A4849A381DBDD6A1DE72FBAE2E02425C212CDD87A4DA0DF31A967A233AB977 |
-| ResidualCleaner-v1.5.1.261225.1-full-setup.exe | 41,079,296 B | D2E2E14A6E700CBAA3D4DFF5EAD0CD09C019FCF2C935F404EC4934534C658AB4 |
+| ResidualCleaner-v1.5.0.261225.3-win64.zip | 12,604,397 B | 7786A18638A3ADE78119D2CF5DB2A2539852FBF9F29DB234C8355B8BD1418638 |
+| ResidualCleaner-v1.5.0.261225.3-setup.exe | 12,628,480 B | E22A917622357A0D6D00C4CBA37B9DD7E35B3B63B2816C60CA672761859EAA29 |
+| ResidualCleaner-v1.5.0.261225.3-full-setup.exe | 41,079,296 B | E4DD92DC72DF434A98CACE44E83B73BBD0345244699403F5F021D5B89EF9884E |
 
-校验文件：`SHA256SUMS.151.txt`
+校验文件：`SHA256SUMS.153.txt`
+版本线说明：1.5.1.261225.1 与 1.5.0.261225.2 的构建已撤下（GitHub Release 与蓝奏云均删除），对外只留 1.5.0.261225.3。
 
 ## v1.5.0.261225.2（评价区真正能读）
 
