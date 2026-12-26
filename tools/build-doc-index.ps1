@@ -22,7 +22,7 @@ $meta = [ordered]@{
   'doc-guard.html'            = @{ c = '守护'; f = '24 小时防写回监护' }
   'doc-cli.html'              = @{ c = '进阶'; f = '命令行与批量部署' }
   'doc-rules.html'            = @{ c = '数据'; f = '规则库 apps.json' }
-  'doc-apps.html'             = @{ c = '扩展'; f = '功能应用与 rc-app.txt' }
+  'doc-search.html'           = @{ c = '功能'; f = '快捷搜索与更多功能' }
   'doc-troubleshoot.html'     = @{ c = '排查'; f = '清不掉、扫不到、被拦了' }
   'doc-paths.html'            = @{ c = '速查'; f = '残留路径速查表' }
   'guide-360.html'            = @{ c = '手册'; f = '360 系手工清理' }

@@ -18,7 +18,7 @@ $pages = [ordered]@{
   'doc-guard.html'            = @{ type = 'article'; img = 'app-icon-512.png'; w = 512; h = 512; alt = '残留清理者图标'; crumb = '24 小时防写回监护' }
   'doc-cli.html'              = @{ type = 'article'; img = 'app-icon-512.png'; w = 512; h = 512; alt = '残留清理者图标'; crumb = '命令行与批量部署' }
   'doc-rules.html'            = @{ type = 'article'; img = 'app-icon-512.png'; w = 512; h = 512; alt = '残留清理者图标'; crumb = '规则库 apps.json 写法' }
-  'doc-apps.html'             = @{ type = 'article'; img = 'app-icon-512.png'; w = 512; h = 512; alt = '残留清理者图标'; crumb = '功能应用清单' }
+  'doc-search.html'           = @{ type = 'article'; img = 'shots/search-151.png'; w = 1124; h = 759; alt = '快捷搜索：输入鲁大师匹配到 360 系'; crumb = '快捷搜索与更多功能' }
   'doc-troubleshoot.html'     = @{ type = 'article'; img = 'app-icon-512.png'; w = 512; h = 512; alt = '残留清理者图标'; crumb = '疑难排查' }
   'guide-360.html'            = @{ type = 'article'; img = 'free-home-20261218.png'; w = 1120; h = 791; alt = '残留清理者主界面'; crumb = '360 卸载残留清理' }
   'guide-2345.html'           = @{ type = 'article'; img = 'free-home-20261218.png'; w = 1120; h = 791; alt = '残留清理者主界面'; crumb = '2345 系与主页劫持' }
@@ -134,7 +134,7 @@ $docMeta = [ordered]@{
   'doc-guard.html'        = @{ h = '24 小时防写回监护'; s = '功能' }
   'doc-cli.html'          = @{ h = '命令行与批量部署'; s = '进阶' }
   'doc-rules.html'        = @{ h = '规则库 apps.json 写法'; s = '进阶' }
-  'doc-apps.html'         = @{ h = '功能应用清单'; s = '功能' }
+  'doc-search.html'       = @{ h = '快捷搜索与更多功能'; s = '功能' }
   'doc-troubleshoot.html' = @{ h = '疑难排查'; s = '排错' }
 }
 foreach ($f in $docMeta.Keys) {
