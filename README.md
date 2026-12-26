@@ -1,21 +1,14 @@
-# 残留清理者 · ResidualCleaner
-
-**Windows 流氓软件残留清理工具 —— 卸完之后，才是真正的开始。**
-
-装过国产全家桶的电脑，卸载程序走完只是个开头：安装目录还占着几个 G，注册表主键留着，服务和计划任务没注销，右键菜单里还有一堆点不动的死项。残留清理者按一条固定工序把这些逐项找出来、用人话列清楚、备份之后再清掉，删完给你一份账单。
-
-支持 360 / 2345 / 腾讯 / 金山 四系 53 款，外加鲁大师、鲁大师装机 / 驱动、快压 3 款单机工具，合计 56 款（完整清单见[支持范围](#支持范围56-款)），也处理这些软件的**失效右键菜单**和孤儿残留。
-
+  #  <img src="docs/app-icon-glow-sm.gif" width="30" alt="残留清理者图标（白光扫描动效）" /> 残留清理者 · ResidualCleaner
 [![最新版本](https://img.shields.io/github/v/release/a13zhy/ResidualCleaner?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC)](https://github.com/a13zhy/ResidualCleaner/releases/latest)
 [![下载量](https://img.shields.io/github/downloads/a13zhy/ResidualCleaner/total?label=%E4%B8%8B%E8%BD%BD)](https://github.com/a13zhy/ResidualCleaner/releases)
 [![平台](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6)](#%E8%BF%90%E8%A1%8C%E8%A6%81%E6%B1%82)
 [![.NET](https://img.shields.io/badge/.NET-8-512BD4)](#%E8%BF%90%E8%A1%8C%E8%A6%81%E6%B1%82)
 [![License](https://img.shields.io/github/license/a13zhy/ResidualCleaner?label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](LICENSE)
 [![在线介绍页](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BB%8B%E7%BB%8D%E9%A1%B5-GitHub%20Pages-2ea44f)](https://a13zhy.github.io/ResidualCleaner/)
+装过国产全家桶的电脑，卸载程序走完只是个开头：安装目录还占着几个 G，注册表主键留着，服务和计划任务没注销，右键菜单里还有一堆点不动的死项。残留清理者按一条固定工序把这些逐项找出来、用人话列清楚、备份之后再清掉，删完给你一份账单。
 
-> 网页版介绍与下载（可选版本、包型与加速节点）：[a13zhy.github.io/ResidualCleaner](https://a13zhy.github.io/ResidualCleaner/) —— 不用装软件也能转发给朋友。
+支持 360 / 2345 / 腾讯 / 金山 四系 53 款，外加鲁大师、鲁大师装机 / 驱动、快压 3 款单机工具，合计 56 款（完整清单见[支持范围](#支持范围56-款)），也处理这些软件的**失效右键菜单**和孤儿残留。
 
-<img src="docs/app-icon-glow-sm.gif" width="120" alt="残留清理者图标（白光扫描动效）" />
 
 **永久免费**：全盘深度扫描、对比报告、24 小时防写回、机房批量全部开放，不需要激活码、体验卡或台数授权。打赏完全自愿，不打赏也不影响任何功能。
 
