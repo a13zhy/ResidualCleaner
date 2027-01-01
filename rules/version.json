@@ -1,4 +1,4 @@
 {
   "min_version": "1.4.2.261213",
-  "notice": "1.4.1 及更早版本已停止服务，请升级。最新版 v1.5.0.261226.1 继续永久免费：深度扫描、批量清理、HTML 报告、24 小时防写回监护等功能全部开放，不需要激活码，保留自愿打赏与技术支持入口。本版去掉左侧「功能应用」栏目，在「更多功能」顶部新增快捷搜索（Ctrl+K，16 条本地条目，断网可用）；站内信、账号与封禁数据整体迁到 GitHub 静态快照，读不到时本机排队重发；另修掉若干删除与界面问题，不加新功能。下载：https://github.com/a13zhy/ResidualCleaner/releases/latest"
+  "notice": "最新版 v1.6.0.270101.1 继续永久免费。本版新增独立命令行 rc.exe（自包含单文件，目标机不装 .NET、不联网也能跑）：13 条命令、JSON 计划任务（双重确认，没确认只预览不写）、U 盘便携（RC_DATA 把日志报告全放指定目录）、局域网批量（agent / discover / probe / push 一次下发多台）。图形界面把快捷搜索换成独立窗口，Ctrl+K 唤出，按后缀与修改时间筛本机文件。下载：https://github.com/a13zhy/ResidualCleaner/releases/latest"
 }
