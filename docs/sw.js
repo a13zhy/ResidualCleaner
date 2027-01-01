@@ -1,7 +1,7 @@
 // 残留清理者站点 · Service Worker
 // 策略：页面请求 网络优先（断网回缓存，再断回 offline.html）；
 //       静态资源 缓存优先并后台更新。缓存名带日期，发版时改 CACHE 即可让旧缓存失效。
-const CACHE = 'rc-site-20270101e';
+const CACHE = 'rc-site-20270101f';
 const OFFLINE = 'offline.html';
 
 const PRECACHE = [
