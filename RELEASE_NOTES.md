@@ -1,3 +1,38 @@
+## v1.6.0.270101.1（rc 命令行、U 盘便携、局域网批量）
+
+这一版给「卸载残留清理」之外补了一套能离开图形界面的手脚：独立命令行 `rc.exe`（自包含单文件，目标机不装 .NET、不联网也能跑）、可存的 JSON「计划任务」、整个目录塞 U 盘就走的便携版，以及在同一局域网里一次点名几十台机器的 `agent` / `discover` / `push`。GUI 同时把「更多功能」里的快捷搜索换成了独立窗口。清理规则本身没有改动。
+
+### 改动
+
+- **独立 CLI `rc.exe`**：13 条命令——`version` `list` `scan` `clean` `uninstall` `plan` `agent` `push` `probe` `discover` `sched` `q` `rules`。`scan` `clean` `list` `push` `probe` 支持 `--json`，方便被别的脚本接着处理；`scan` / `clean` 支持 `--brand=360` 只打某个品牌。
+- **JSON 计划任务（plan）**：一个 `.json` 就是一份作业单，步骤类型有 `info` `scan` `clean` `uninstall` `kill` `service` `task` `cmd` `wait`。两道闸——步骤里写 `"confirm": true`，加上命令行 `--confirm` 才真动手；缺一道就只跑只读步骤，写操作一律只回 `would`（本来是打算做什么），预览和实跑同一条路径。`rc plan new` 直接吐模板。
+- **结果留档**：每次计划执行可选写 CSV 汇总，路径支持 `{host}` `{date}` `{time}` 占位与 `%RC_REPORT%`，表头只在文件不存在时写一次，几十台机器的报告可以直接拼起来看。
+- **U 盘便携**：`RC_DATA` 环境变量一设，日志、报告、配置全落在指定目录，不需要管理员、不写注册表也能用。便携包里带 `开始.cmd`（中文菜单，自己就把 `RC_DATA` 指到 `%~dp0data`）、两份现成计划（体检只看不动 / 清 360 全家桶）、一份自定义模板。换台新电脑插上就能用，不用下载、不用安装。
+- **局域网批量**：`rc agent --port=8737 --token=...` 在被控机起一个极小的 HTTP 服务（自己写的收发，不吃 http.sys、不用配 URL ACL）；`rc discover` 走 UDP 8736 广播找同网段的机器；`rc probe` 巡检一台或多台的软件清单、是否管理员、是否允许写入；`rc push` 把同一份计划并发下发到一批机器，汇总各步骤结果。令牌不对直接 401，`allowWrite=false` 的 agent 收到写操作也只回 `would`。
+- **计划任务（sched）**：`rc sched --at=03:30 --daily --name=RC-xxx --plan=...` 用任务计划 XML 注册，登录态交互式、最高权限可用，不会再卡在 `schtasks` 的密码提示上；`--delete` 可撤销。
+- **快捷搜索改独立窗口**：从「更多功能」里的一点浮层，换成能单独开、单独关的窗口，`Ctrl`+`K` 唤出。左侧按后缀分类，右侧显示大小与修改时间，双击打开文件、右键打开所在目录，索引与搜索都在本地，不外发任何文件名。
+
+### 已知限制
+
+- `rc` 的 `clean` 只做规则命中范围内的删除，不做备份、不进回收站；真删之前先跑一遍不带 `--confirm` 的预览。
+- `agent` 是明文 HTTP，只适合内网或可信任网段；跨公网请自己套隧道或反代，并给 token 换成长随机串。
+- `discover` 走 UDP 广播，跨网段、跨 VLAN、开了客户端隔离的 Wi-Fi 都发现不到；这类情况直接 `push --target=ip:port` 点名。
+- 便携版 `rc.exe` 是自包含单文件，35 MB 左右，首次启动要解压到临时目录，比装好的版本慢一两秒。
+- 计划任务以当前登录用户身份运行，机器锁屏/注销时不会执行；要无人值守得改成 SYSTEM 账户再配好权限。
+
+### 产物
+
+| 文件 | 大小 | SHA256 |
+| --- | --- | --- |
+| ResidualCleaner-v1.6.0.270101.1-win64.zip | 12,616,894 B | 0CDE881C2D02180415EAF5ACB397EDD42A3C6E3007D4263A2FD1D3B507EDD543 |
+| ResidualCleaner-v1.6.0.270101.1-setup.exe | 12,640,768 B | 5119A23F4ABA5BB56D25BAC59889F6A1D342491D68618957268D5A214FCFC65C |
+| ResidualCleaner-v1.6.0.270101.1-full-setup.exe | 41,092,096 B | 39113679FFABA0861555B1339349D90D22657EC67F0A078BDE8E2EBEB6578DF4 |
+| ResidualCleaner-portable-1.6.0.270101.1.zip | 30,031,493 B | 7E36E6192FB7E40F142678F8CBB6F69A059B8F512476A3FE7E98DE96AC7EEF53 |
+
+校验文件：`SHA256SUMS.1601.txt`
+下载建议：只想在别的电脑上跑命令和计划任务，拿 portable 那个 zip，解压插 U 盘即可；常规装机仍用 setup（在线）或 full-setup（内嵌 .NET 8 运行时，离线装机用）。
+版本线说明：1.5.0.261226.1 仍可下载，本版是加功能的一版，GUI 侧另含上一轮独立快捷搜索窗口的改动。
+
 ## v1.5.0.261226.1（减一栏、加一搜，站内信与账号改走 GitHub）
 
 只修不加的一版。左侧去掉「功能应用」，换回一栏的空间；「更多功能」顶部新增快捷搜索；站内信、账号、封禁三张表从 NocoDB 迁到 GitHub 静态快照，NocoDB 只剩写入通道与兜底。

@@ -39,7 +39,7 @@
 | 一次点一个，机房要装几十台 | **批量与无人值守**，`--silent --groups=360,tn` 跑完出汇总 |
 | 规则写死在程序里，一年不更新 | **规则库在线更新**，特征从仓库拉，12 小时一次 |
 
-## 下载：三个包怎么选
+## 下载：四个包怎么选
 
 都在 [Releases](https://github.com/a13zhy/ResidualCleaner/releases/latest) 里，配套 `SHA256SUMS.txt` 可自行核对。
 
@@ -47,7 +47,8 @@
 | --- | --- | --- | --- |
 | `ResidualCleaner-*-setup.exe` | 12.6 MB | 绝大多数人 | 在线安装版：缺 .NET 8 时自动从微软官方地址下载并静默安装 |
 | `ResidualCleaner-*-full-setup.exe` | 39.2 MB | 没网、内网、给离线机器装机 | 完整安装版：.NET 8 运行时已打包在内，一次装完 |
-| `ResidualCleaner-*-win64.zip` | 12.6 MB | 不想装、要放 U 盘随身带 | 便携版：解压即用，不写安装记录，需本机已有 .NET 8 |
+| `ResidualCleaner-*-win64.zip` | 12.6 MB | 不想装、要放 U 盘随身带 | 图形界面便携版：解压即用，不写安装记录，需本机已有 .NET 8 |
+| `ResidualCleaner-portable-*.zip` | 30 MB | 装机店、机房、替别人的电脑清 | 命令行便携包：`rc.exe` 自包含，目标机不要 .NET、不要联网；带菜单、现成计划和局域网接收端 |
 
 国内直连更快：蓝奏云固定文件夹 [wwbsq.lanzouq.com/b01i61fcvg](https://wwbsq.lanzouq.com/b01i61fcvg)，提取码 `1234`。以后新版本都传进这个文件夹，链接不再变。
 
@@ -142,17 +143,34 @@ QQ                        tn      3     -
 
 Windows 10 / 11 x64，需要管理员权限（已内置 UAC 清单，双击即提示提权）。程序是 C# / .NET 8（Avalonia UI）写的，只需要 .NET 8 基础运行时，**不需要 Desktop Runtime**；装 `setup.exe` 会自动补，`full-setup.exe` 已经把运行时打包在内，便携 ZIP 需要本机已有 .NET 8。
 
-## 批量与机房模式
+## 批量、便携与局域网
 
-主页的「批量清理」按 360 系 / 2345 系 / 腾讯·金山 / 全部品牌分组，一次勾完一批。
+主页的「批量清理」按 360 系 / 2345 系 / 腾讯·金山 / 全部品牌分组，一次勾完一批，适合一个人守着一台机器干活。
 
-装机店、机房、企业批量部署可以直接走命令行：
+要一次处理一批机器，用 `rc.exe`：命令行版，自包含单文件约 34 MB，目标机不用装 .NET、不用联网、不用安装，拷到 U 盘插上就能跑。
+
+| 想干的事 | 命令 |
+| --- | --- |
+| 看装了哪些 | `rc.exe list --brand=360` |
+| 扫残留 | `rc.exe scan --size --json` |
+| 清残留 | `rc.exe clean --app=360safe --yes` |
+| 调它自己的卸载器 | `rc.exe uninstall --name=360压缩 --silent --yes` |
+
+把一串动作写成 JSON 一次跑完：
 
 ```powershell
-ResidualCleaner.exe --silent --groups=360,2345,tn
+rc.exe plan new --out=plan.json       # 生成模板，按需改
+rc.exe plan run plan.json             # 预览，只列不动
+rc.exe plan run plan.json --confirm   # 真执行
 ```
 
-跑完在日志目录 `%LOCALAPPDATA%\ResidualCleaner` 下能拿到结果与对比报告。想先在一台机器上调好卸载项和顺序，再插到下一台继续，整个目录拷进 U 盘就行。
+计划支持 `info / scan / clean / uninstall / kill / service / task / cmd / wait` 九种步骤，每步还能单独设超时。会改系统的步骤要做两道确认：计划里写 `"confirm": true`，执行时再带 `--confirm`，缺一道就只预览。
+
+局域网批量不用在对方机器上装东西：对方插同一个 U 盘跑 `rc.exe agent --allow-write`，屏幕会打印令牌；这边 `rc.exe discover` 广播找机器，`rc.exe probe --targets=... --token=...` 看对方系统、是否管理员、装了哪些软件，`rc.exe push --targets=192.168.1.5,192.168.1.6 --plan=plan.json --token=...` 把计划推过去并发执行并汇总成 CSV。agent 不加 `--allow-write` 就是只读，推过去的计划一律按预览处理，不会有人被远程删了东西。通信走局域网裸 TCP（8737），令牌校验，不经过任何服务器。
+
+便携包 `ResidualCleaner-portable-<版本>.zip` 解压到 U 盘就行：`开始.cmd` 是中文菜单，`plans\` 自带「体检只看不动」和「清 360 全家桶」两套现成计划；数据（日志、隔离区、报告）跟着 U 盘走，落在 `data\`，不留在对方电脑上。
+
+定时跑：`rc.exe sched --plan=plan.json --at=03:30 --daily --name=RC-体检`。任务用 XML 注册，走当前用户的交互令牌，不会卡在「请输入密码」那一屏；指向 U 盘的 exe 时拔盘即失效，长期用请把文件夹拷到本机固定盘再建任务。
 
 ## 规则库在线更新
 
@@ -203,7 +221,12 @@ ResidualCleaner.exe --silent --groups=360,2345,tn
 
 ## 版本与免费说明
 
-- 当前版本：**1.5.0.261226.1**，规则库 v9，适配 56 款（四系 53 + 单机 3）。安装器支持自动补装 .NET 8，离线完整包照旧。
+- 当前版本：**1.6.0.270101.1**，规则库 v9，适配 56 款（四系 53 + 单机 3）。界面与 1.5.0.261226.1 一致，这一版动的是命令行。
+  - **命令行从"查一下"变成"能批量干活"**：新增 `list / uninstall / plan / agent / push / probe / discover / sched`，`scan`、`clean` 支持 `--json`，方便被脚本和其他程序调用。
+  - **计划（plan）**：把卸载、清残留、结束进程、停服务、删计划任务、执行命令、等待写成一份 JSON，`plan run` 一次跑完；改系统的步骤要计划里写 `"confirm": true` 且执行时带 `--confirm`，少一道只预览。跑完自动出 CSV 汇总。
+  - **便携单文件**：`rc.exe` 自包含 win-x64，约 34 MB，目标机不需要 .NET，拷 U 盘即用；设 `RC_DATA` 后日志、隔离区、报告都跟着 U 盘走。
+  - **局域网批量**：`agent` 在本机起接收端（裸 TCP 8737 + UDP 8736 自动发现，令牌校验），`discover` 广播找机器，`probe` 巡检，`push` 并发下发计划并汇总；只读模式下一律按预览执行。
+  - **定时任务**：`sched` 用任务计划 XML 注册，走当前用户交互令牌，不会卡密码提示；`--daily` 每天跑，`--delete` 撤掉。
 - **1.5.0.261226.1 是一次收敛式更新**：只做减法与修补，不新增清理品种。
   - **去掉「功能应用」栏目**：左侧从 11 栏回到 10 栏，相关代码（应用清单读取、下载、`rc-app.txt` 识别）一并移除；配套文档改成《快捷搜索与更多功能》。
   - **新增快捷搜索**：挂在「更多功能」第一张卡，全局 `Ctrl`+`K` 唤出；16 条本地条目覆盖十栏导航、四个工具与站内信箱、检查更新，输入即筛，回车跳首条，`Esc` 关闭；纯本地表，断网可用，不替你删任何东西。

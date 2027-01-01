@@ -6,7 +6,7 @@ public static class AppPaths
 {
     public static string AppName { get; } = "残留清理者";
     public static string AppNameEn { get; } = "ResidualCleaner";
-    public static string AppVersion { get; } = "1.3.12.261212";
+    public static string AppVersion { get; } = "1.6.0.270101.1";
     public static string Tagline { get; } = "Windows 深度卸载与残留清理";
 
     public static string ProgramFiles { get; } = Environment.GetEnvironmentVariable("ProgramFiles") ?? @"C:\Program Files";
@@ -18,11 +18,19 @@ public static class AppPaths
     public static string WindowsDir { get; } = Environment.GetEnvironmentVariable("SystemRoot") ?? @"C:\Windows";
     public static string Desktop { get; } = string.IsNullOrEmpty(UserProfile) ? "" : Path.Combine(UserProfile, "Desktop");
 
-    public static string LogDir { get; } = Path.Combine(LocalAppData, "ResidualCleaner");
+    public static string LogDir { get; } = ResolveDataDir();
     public static string LogFile { get; } = Path.Combine(LogDir, "cleaner.log");
     public static string RegBackupDir { get; } = Path.Combine(LogDir, "reg_backup");
     public static string SafeModeDir { get; } = Path.Combine(LogDir, "safe_mode");
     public static string UpdateDir { get; } = Path.Combine(LogDir, "update");
+
+    /// <summary>绿色便携：设置环境变量 RC_DATA 后，日志、隔离区、报告全部落在指定目录（比如 U 盘）。</summary>
+    private static string ResolveDataDir()
+    {
+        var custom = Environment.GetEnvironmentVariable("RC_DATA");
+        if (!string.IsNullOrWhiteSpace(custom)) return Environment.ExpandEnvironmentVariables(custom);
+        return Path.Combine(LocalAppData, "ResidualCleaner");
+    }
 
     public static string Expand(string path) => Environment.ExpandEnvironmentVariables(path);
 
@@ -78,5 +86,6 @@ public static class AppPaths
         }
     }
 }
+
 
 

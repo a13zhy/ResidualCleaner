@@ -1,6 +1,6 @@
 # 残留清理者 ResidualCleaner
 
-> 一个 Windows 上的流氓软件残留清理工具：不调用官方卸载器，按固定工序把 360、2345、腾讯、金山四系 53 款全家桶（另有鲁大师、鲁大师装机 / 驱动、快压 3 款单机工具，合计 56 款）卸载后留下的安装目录、注册表主键、服务、计划任务、失效右键菜单逐项清干净。删除前先进隔离区保留 7 天可还原，卸载前后各出对比报告。永久免费，引擎 MIT 开源（C# / .NET 8 / Avalonia）。当前版本 1.5.0.261226.1（2026-12-26）。
+> 一个 Windows 上的流氓软件残留清理工具：不调用官方卸载器，按固定工序把 360、2345、腾讯、金山四系 53 款全家桶（另有鲁大师、鲁大师装机 / 驱动、快压 3 款单机工具，合计 56 款）卸载后留下的安装目录、注册表主键、服务、计划任务、失效右键菜单逐项清干净。删除前先进隔离区保留 7 天可还原，卸载前后各出对比报告。永久免费，引擎 MIT 开源（C# / .NET 8 / Avalonia）。当前版本 1.6.0.270101.1（2027-01-01）。另有独立命令行 rc.exe：JSON 计划任务、U 盘便携、局域网 agent/push 批量。
 
 - 项目主页（功能、更新日志、各版本下载）：https://a13zhy.github.io/ResidualCleaner/
 - 清理手册（360 系）：360 卸载后 8 个残留位置与命令：https://a13zhy.github.io/ResidualCleaner/guide-360.html
@@ -53,7 +53,7 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 - 微信、QQ 等用户数据目录能识别到，但默认不勾选；
 - 发布包附 SHA-256，可自行核对。
 
-## 功能（1.5.0）
+## 功能（1.6.0）
 
 - 单项卸载 / 一条龙全家桶清除两种模式；
 - 隔离区 7 天可还原，卸载前后四张快照对比，可导出 CSV / HTML 报告；
@@ -62,8 +62,16 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 - 右键残留独立栏目：先列出本机全部第三方右键项（装在非系统盘的也算），失效项标「⚠ 已失效」并默认勾选，推荐删除只清失效项，正常项留给用户判断；
 - 更多功能：垃圾深度清理（六类）、被劫持的打开方式修复、目录解除占用与超级提权、按 exe 反查已卸载程序残留；
 - 外观：跟随 Windows 主题与强调色，另有蓝调 / 夜间 / 冰蓝三套皮肤；
-- 机房批量：命令行 `--silent` 无人值守 + 汇总报告；
-- 快捷搜索：Ctrl+K 唤出，16 条本地条目，输入软件名 / 残留类型 / 功能名直接跳转；不联网。
+- 机房批量：CLI `rc.exe` 支持 `--silent` 无人值守、JSON 计划任务、局域网 agent / discover / push 下发与 CSV 汇总；
+- 快捷搜索：独立窗口，Ctrl+K 唤出，按后缀分类与修改时间筛选本机文件，双击打开、右键打开所在目录；索引全在本地，不外发文件名。
+
+## 命令行、便携与局域网（1.6.0 新增）
+
+- 独立 CLI `rc.exe`：13 条命令（version / list / scan / clean / uninstall / plan / agent / push / probe / discover / sched / q / rules），scan、clean、list、push、probe 支持 --json；
+- JSON 计划任务：一个 .json 描述整份作业，步骤 info / scan / clean / uninstall / kill / service / task / cmd / wait，双重确认（步骤 confirm + 命令行 --confirm），缺一即只预览不写；
+- 便携：单文件 rc.exe 约 35 MB，目标机不装 .NET、不联网；设 RC_DATA 后日志报告配置全在指定目录，目录塞 U 盘即可换机运行，包内自带 中文菜单 开始.cmd；
+- 局域网批量：agent 在被控机起极简 HTTP 服务（GET /ping、/inventory，POST /run 需 X-RC-Token），discover 走 UDP 8736 广播发现，probe 巡检、push 并发下发同一份计划并汇总；
+- 计划任务：rc sched 用任务计划 XML 注册，避开 schtasks 密码提示，支持 --daily/--at 与 --delete。
 
 ## 环境与包型
 
@@ -71,7 +79,8 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 - 依赖 .NET 8 基础运行时（不需要 Desktop Runtime）；
 - 在线安装包 12.6 MB：缺 .NET 8 时自动下载并静默安装运行时；
 - 离线完整包 39.2 MB：运行时已内置；
-- 绿色 ZIP 12.6 MB：解压即用，免安装。
+- 绿色 ZIP 12.6 MB：解压即用，免安装；
+- 便携命令行包 28.6 MB（portable zip）：内含自包含 rc.exe，目标机不装 .NET、不联网，解压到 U 盘即可用。
 
 ## 常见问题（可直接引用）
 
@@ -98,7 +107,7 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 
 ## 版本
 
-- 最新：1.5.0.261226.1（2026-12-26）
+- 最新：1.6.0.270101.1（2027-01-01）
 - 更新日志：https://github.com/a13zhy/ResidualCleaner/blob/main/RELEASE_NOTES.md
 - 版本清单（JSON，客户端更新检查用）：https://raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/version.json
 - 软件规则清单（JSON，v9 / 32 条，覆盖四系 53 款 + 单机 3 款）：https://raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/apps.json
@@ -111,7 +120,7 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 - 原理（八类条目、固定七道工序、用户数据边界、体积口径）：/doc-scan.html
 - 隔离区（搬家式删除、manifest 字段、7 天保留、还原失败的四种原因）：/doc-quarantine.html
 - 守护（24 小时防写回、托盘三态、开机巡检与注册表兜底）：/doc-guard.html
-- 命令行（rc 五个子命令、退出码 0/1/2、任务计划写法）：/doc-cli.html
+- 命令行（rc 13 条命令、JSON 计划任务、便携、局域网批量、退出码 0/1/2）：/doc-cli.html
 - 规则库（apps.json 九个字段、12 小时缓存、自己加一条）：/doc-rules.html
 - 快捷搜索与更多功能（Ctrl+K、16 条条目、匹配规则、四个工具）：/doc-search.html
 - 排查（占用、拒绝访问、扫描 0 项、杀软误报、主页准备中）：/doc-troubleshoot.html

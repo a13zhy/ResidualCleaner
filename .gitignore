@@ -14,3 +14,5 @@ t.json
 v.json
 vout.json
 
+# 本地打包产物（发布走 Release 与蓝奏云，不入库）
+dist/

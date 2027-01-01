@@ -106,11 +106,12 @@
 <section class="hero">
   <div class="hero-in">
     <p class="eyebrow">进阶 · 第 5 篇</p>
-    <h1>命令行 rc：批量处理与写进脚本</h1>
-    <p class="lead">五个子命令，全部参数都在这一页。适合机房、适合写 .bat、适合不想点鼠标的时候。</p>
+    <h1>命令行 rc：批量、便携、局域网</h1>
+    <p class="lead">九个命令，全部参数都在这一页。适合写 .bat、适合装 U 盘跑别人的电脑、适合一次推给一屋子机器。</p>
     <div class="hero-meta">
       <span class="chip">退出码 <b>0 / 1 / 2</b></span>
       <span class="chip">默认<b>只预览</b></span>
+      <span class="chip">单文件 <b>约 34 MB</b></span>
     </div>
   </div>
 </section>
@@ -120,11 +121,14 @@
     <h4>本页目录</h4>
     <ul>
       <li><a href="#get">rc.exe 从哪来</a></li>
-      <li><a href="#cmd">五个子命令</a></li>
-      <li><a href="#entries">entries：看卸载项</a></li>
+      <li><a href="#cmd">命令总览</a></li>
+      <li><a href="#entries">list：看卸载项</a></li>
       <li><a href="#scan">scan：先看清楚</a></li>
       <li><a href="#clean">clean：默认只预览</a></li>
       <li><a href="#userdata">--allow-user-data</a></li>
+      <li><a href="#plan">plan：一份 JSON 跑完一串动作</a></li>
+      <li><a href="#portable">U 盘便携：目标机不装任何东西</a></li>
+      <li><a href="#lan">局域网批量：一个接收端，多台同时干</a></li>
       <li><a href="#exit">退出码怎么用</a></li>
       <li><a href="#gui">界面的批量模式</a></li>
       <li><a href="#task">放进任务计划</a></li>
@@ -155,14 +159,22 @@ dotnet publish src\ResidualCleaner.Cli\ResidualCleaner.Cli.csproj `
     </div>
     <p>它和图形界面共用同一套引擎（<code>ResidualCleaner.Core</code>），所以清理行为、隔离区、报告格式完全一致。</p>
 
-    <h2 id="cmd">五个子命令</h2>
+    <h2 id="cmd">命令总览</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>命令</th><th>作用</th><th>参数</th></tr></thead>
+        <thead><tr><th>命令</th><th>作用</th><th>常用参数</th></tr></thead>
         <tbody>
-          <tr><td><code>rc scan</code></td><td>扫描目标软件及其残留</td><td><code>--brand=360|2345|tn|ks</code>、<code>--size</code></td></tr>
-          <tr><td><code>rc entries</code></td><td>列出注册表里的相关卸载项</td><td>无</td></tr>
+          <tr><td><code>rc version</code></td><td>版本、程序路径、数据目录、是否管理员</td><td>无</td></tr>
+          <tr><td><code>rc list</code></td><td>列出注册表里的相关卸载项（<code>entries</code> 是它的旧名）</td><td><code>--brand=360|2345|tn|ks</code>、<code>--json</code></td></tr>
+          <tr><td><code>rc scan</code></td><td>扫描目标软件及其残留</td><td><code>--brand=</code>、<code>--size</code>、<code>--json</code></td></tr>
           <tr><td><code>rc clean</code></td><td>清理某个软件的残留</td><td><code>--app=&lt;key&gt;</code>、<code>--yes</code>、<code>--allow-user-data</code></td></tr>
+          <tr><td><code>rc uninstall</code></td><td>调用软件自带的卸载器</td><td><code>--name=</code>、<code>--silent</code>、<code>--yes</code></td></tr>
+          <tr><td><code>rc plan run</code></td><td>执行一份计划 JSON</td><td><code>--confirm</code>、<code>--json</code></td></tr>
+          <tr><td><code>rc agent</code></td><td>本机开局域网接收端</td><td><code>--port=8737</code>、<code>--token=</code>、<code>--allow-write</code></td></tr>
+          <tr><td><code>rc discover</code></td><td>广播找同网段的接收端</td><td><code>--seconds=3</code></td></tr>
+          <tr><td><code>rc probe</code></td><td>巡检对方：系统、管理员、软件数</td><td><code>--targets=</code>、<code>--token=</code></td></tr>
+          <tr><td><code>rc push</code></td><td>把计划推给一台或多台并汇总</td><td><code>--targets=</code>、<code>--plan=</code>、<code>--token=</code>、<code>--parallel=4</code></td></tr>
+          <tr><td><code>rc sched</code></td><td>建 / 删 Windows 计划任务</td><td><code>--plan=</code>、<code>--at=HH:mm</code>、<code>--daily</code>、<code>--delete</code></td></tr>
           <tr><td><code>rc q</code></td><td>隔离区：列出 / 还原 / 清过期</td><td><code>--restore=&lt;id&gt;</code>、<code>--purge</code></td></tr>
           <tr><td><code>rc rules</code></td><td>规则库：看版本 / 立即更新</td><td><code>--update</code></td></tr>
         </tbody>
@@ -180,7 +192,8 @@ dotnet publish src\ResidualCleaner.Cli\ResidualCleaner.Cli.csproj `
   rc rules [--update]                         规则库：查看版本 / 立即更新</code></pre>
     </div>
 
-    <h2 id="entries">entries：先看注册表里有什么</h2>
+    <h2 id="entries">list：先看注册表里有什么</h2>
+    <p>旧名字叫 <code>entries</code>，现在两个都能用；加 <code>--json</code> 直接把结果喂给别的程序。</p>
     <p>这个命令只读三处卸载信息，不碰磁盘：</p>
     <div class="codeblock">
       <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>注册表 · 三个位置</div>
@@ -261,6 +274,122 @@ rc clean --app=360safe --yes    # 执行，文件先进隔离区</code></pre>
       </div>
     </div>
 
+    <h2 id="plan">plan：一份 JSON 跑完一串动作</h2>
+    <p>现实里的"清干净"从来不是一条命令：先让它自己的卸载器卸掉主程序，再结束守护进程、停服务、删计划任务，最后扫残留收尾。这些写成一串，就是计划。</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>plans\02-清360全家桶.json · 节选</div>
+      <pre><code>{
+  "name": "清 360 全家桶",
+  "continueOnError": true,
+  "report": "%RC_REPORT%\\360-{host}-{date}.csv",
+  "steps": [
+    { "type": "info" },
+    { "type": "scan", "brand": "360", "size": true },
+    { "type": "uninstall", "name": "360安全卫士", "silent": true, "confirm": true },
+    { "type": "kill", "name": "360tray.exe", "confirm": true },
+    { "type": "service", "name": "360rp", "action": "stop", "confirm": true },
+    { "type": "task", "name": "360*", "action": "delete", "confirm": true },
+    { "type": "clean", "app": "360safe", "confirm": true }
+  ]
+}</code></pre>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>type</th><th>干什么</th><th>关键字段</th></tr></thead>
+        <tbody>
+          <tr><td><code>info</code></td><td>打印主机、用户、系统、数据目录</td><td>无</td></tr>
+          <tr><td><code>scan</code></td><td>扫目标软件残留</td><td><code>brand</code> / <code>app</code> / <code>size</code></td></tr>
+          <tr><td><code>clean</code></td><td>清残留（进隔离区）</td><td><code>app</code>、<code>allowUserData</code></td></tr>
+          <tr><td><code>uninstall</code></td><td>调软件自带卸载器</td><td><code>name</code>、<code>silent</code>、<code>timeout</code></td></tr>
+          <tr><td><code>kill</code></td><td>结束进程</td><td><code>name</code></td></tr>
+          <tr><td><code>service</code></td><td>停 / 删服务</td><td><code>name</code>、<code>action=stop|delete</code></td></tr>
+          <tr><td><code>task</code></td><td>删计划任务（支持 <code>*</code>）</td><td><code>name</code></td></tr>
+          <tr><td><code>cmd</code></td><td>执行一条命令，不当 shell 解释</td><td><code>run</code>、<code>timeout</code></td></tr>
+          <tr><td><code>wait</code></td><td>等几秒，给卸载器收尾的时间</td><td><code>seconds</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>两道闸：会改系统的步骤，计划里必须写 <code>"confirm": true</code>，执行时还要带 <code>--confirm</code>。少一道，那一步只打印"预览：将执行 xx"，不会动任何东西。</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 先生成模板再改</div>
+      <pre><code>rc.exe plan new --out=plan.json
+rc.exe plan run plan.json               # 预览
+rc.exe plan run plan.json --confirm     # 真执行
+
+# 机器多的时候直接吃 JSON 结果
+rc.exe plan run plan.json --confirm --json | ConvertFrom-Json</code></pre>
+    </div>
+    <p><code>report</code> 支持 <code>{host}</code>、<code>{date}</code>、<code>{time}</code> 占位和 <code>%RC_REPORT%</code>（数据目录下的 reports）。同一份 CSV 会按主机累加，表头只写一次。</p>
+    <div class="callout warn">
+      <div class="ic">!</div>
+      <div>
+        <b class="t">uninstall 的 silent 只对"讲规矩"的卸载器有效</b>
+        <p>360 这类会先弹挽留页：有 <code>QuietUninstallString</code> 时用静默参数，没有就走完整界面。弹出"继续卸载 / 仅关闭防护"时，脚本不能替你点，得人工选一次，或者把 <code>silent</code> 去掉、直接让人守着点。</p>
+      </div>
+    </div>
+
+    <h2 id="portable">U 盘便携：目标机不装任何东西</h2>
+    <p>Release 里的 <code>ResidualCleaner-portable-&lt;版本&gt;.zip</code> 解压到 U 盘根目录就能用：<code>rc.exe</code> 是自包含单文件（约 34 MB，.NET 运行时打在里面），目标机没装 .NET、没联网、没有管理员默认权限也能先跑起来看清单。</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>U 盘目录</div>
+      <pre><code>U:\残留清理者\
+  rc.exe                    自包含单文件
+  开始.cmd                  中文菜单：看清单 / 扫残留 / 跑计划 / 开局域网接收端
+  plans\
+    01-体检只看不动.json      只读，适合陌生机器
+    02-清360全家桶.json
+    03-自定义模板.json
+  data\                     首次运行时生成：日志、隔离区、报告都在这里</code></pre>
+    </div>
+    <p><code>开始.cmd</code> 会把 <code>RC_DATA</code> 指到自己旁边的 <code>data\</code>，所以清下来的东西、导出的报告都跟着 U 盘走，不留痕在对方电脑。直接命令行跑时也可以手动指定：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>cmd</div>
+      <pre><code>set RC_DATA=%~dp0data
+rc.exe scan --brand=360 --size
+rc.exe plan run plans\01-体检只看不动.json</code></pre>
+    </div>
+    <p>想自己构建这个单文件：</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 需要 .NET 8 SDK</div>
+      <pre><code>dotnet publish src\ResidualCleaner.Cli\ResidualCleaner.Cli.csproj `
+  -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true `
+  -o .\dist\rc-portable</code></pre>
+    </div>
+
+    <h2 id="lan">局域网批量：一个接收端，多台同时干</h2>
+    <p>不装客户端、不架服务器，两台机器在同一个网段就行：目标机插同一个 U 盘（或者本地有 <code>rc.exe</code>）跑接收端，你的机器把计划推过去。</p>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>目标机 · 管理员</div>
+      <pre><code>rc.exe agent --allow-write
+# 局域网接收端已启动：http://192.168.1.20:8737
+# 令牌：a1b2c3d4   写入：允许（会真删）</code></pre>
+    </div>
+    <div class="codeblock">
+      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>你的机器 · 三步</div>
+      <pre><code># 1. 广播找同网段的接收端（UDP 8736）
+rc.exe discover --seconds=4
+
+# 2. 巡检：系统、是否管理员、装了哪些软件
+rc.exe probe --targets=192.168.1.20,192.168.1.21 --token=a1b2c3d4
+
+# 3. 下发计划，并发执行，自动汇总 CSV
+rc.exe push --targets=192.168.1.20,192.168.1.21 `
+  --plan=plans\02-清360全家桶.json --token=a1b2c3d4 --parallel=4</code></pre>
+    </div>
+    <p>接收端有两种状态，区别只有一句：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>启动方式</th><th>推过去的计划</th><th>适合</th></tr></thead>
+        <tbody>
+          <tr><td><code>rc agent</code></td><td>一律按预览执行，只回清单</td><td>先摸清一屋子机器的情况</td></tr>
+          <tr><td><code>rc agent --allow-write</code></td><td>计划里 <code>confirm: true</code> 的步骤真的执行</td><td>确定要清了，人工站在旁边</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>防火墙要放行 <b>8737/TCP</b>（推送）和 <b>8736/UDP</b>（自动发现）。推送是每台一条 TCP 连接、一个 JSON 请求，不经过任何第三方服务器；令牌不对直接 401，不回任何数据。汇总默认写到 <code>%RC_DATA%\reports\push-*.csv</code>，也可以加 <code>--json</code> 拿回完整步骤结果。</p>
+
     <h2 id="exit">退出码怎么用</h2>
     <div class="table-wrap">
       <table>
@@ -295,17 +424,23 @@ for %%b in (360 2345 tn ks) do (
     <p><code>--groups</code> 逗号分隔，取值同上四种。</p>
 
     <h2 id="task">放进任务计划</h2>
-    <p>定期只扫不删，结果自己看：</p>
+    <p>自带一条命令，不用自己拼 PowerShell：</p>
     <div class="codeblock">
       <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 管理员</div>
-      <pre><code>$action  = New-ScheduledTaskAction -Execute 'C:\Tools\rc\rc.exe' -Argument 'scan --size'
-$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 3am
-Register-ScheduledTask -TaskName 'ResidualScanWeekly' `
-  -Action $action -Trigger $trigger -RunLevel Highest</code></pre>
+      <pre><code># 每天 03:30 跑一次体检计划
+rc.exe sched --plan=plans\01-体检只看不动.json --at=03:30 --daily --name=RC-体检
+
+# 只想跑一次（今天还没到 03:30 就今天，过了就明天）
+rc.exe sched --plan=plans\02-清360全家桶.json --at=23:10 --confirm --name=RC-清360
+
+# 撤掉
+rc.exe sched --delete --name=RC-体检</code></pre>
     </div>
+    <p>任务是用任务计划 XML 注册的，登录令牌走当前用户（<code>InteractiveToken</code>），所以不会卡在"请输入密码"那一屏；权限是<code>HighestAvailable</code>，跑起来照样能改 <code>HKLM</code>。</p>
     <blockquote>
-      <p>要把输出存文件，得包一层 <code>cmd /c</code>：<code>-Argument '/c "C:\Tools\rc\rc.exe" scan --size &gt; D:\logs\rc.txt 2&gt;&amp;1'</code>。计划任务不会替你捕 stdout。</p>
+      <p>指向 U 盘上的 <code>rc.exe</code> 时，拔盘后任务会失败；长期用请把整个文件夹拷到本机固定盘再建任务。<code>rc.exe sched</code> 检测到程序在可移动盘上会直接提醒。</p>
     </blockquote>
+    <p>要输出存文件，还是得包一层 <code>cmd /c</code>：<code>rc.exe plan run plan.json --confirm &gt; D:\logs\rc.txt 2&gt;&amp;1</code>。计划任务不会替你捕 stdout。</p>
 
     <div class="promo">
       <div class="k">给运维</div>
@@ -322,7 +457,7 @@ Register-ScheduledTask -TaskName 'ResidualScanWeekly' `
 
 <footer class="site-foot">
   <div class="in">
-    <span>残留清理者 ResidualCleaner · 1.5.0</span>
+    <span>残留清理者 ResidualCleaner · 1.6.0</span>
     <span class="sep">|</span>
     <a href="docs.html">文档目录</a>
     <a href="doc-guard.html">上一篇</a>
