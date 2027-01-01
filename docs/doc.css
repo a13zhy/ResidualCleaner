@@ -512,13 +512,13 @@ html[data-theme="dark"] .theme-btn .i-dark{display:block}
 html[data-theme="light"] .theme-btn .i-light{display:block}
 html:not([data-theme]) .theme-btn .i-auto{display:block}
 html[data-theme] .theme-btn .i-auto{display:none}
-.nav-cta{
+.topnav a.nav-cta{
   height:32px;padding:0 14px;display:inline-flex;align-items:center;border-radius:8px;
   background:var(--blue);color:#fff !important;font-weight:600;font-size:12.8px;
   white-space:nowrap;flex:0 0 auto;line-height:1;
   box-shadow:0 2px 8px rgba(31,95,208,.22);transition:.18s;
 }
-.nav-cta:hover{background:var(--blue-2);text-decoration:none;transform:translateY(-1px)}
+.topnav a.nav-cta:hover{background:var(--blue-2);color:#fff !important;text-decoration:none;transform:translateY(-1px)}
 .nav-cta::after{display:none !important}
 @media (max-width:860px){
   .topnav{gap:13px;font-size:12.8px}
