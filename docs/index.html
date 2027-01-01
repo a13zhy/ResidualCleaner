@@ -1,226 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>残留清理者 · Windows 流氓软件残留清理（四系 53 款）</title>
-<meta name="description" content="残留清理者：Windows 流氓软件残留清理工具。卸载 360 / 2345 / 腾讯 / 金山四系 53 款全家桶，清理安装目录、注册表、服务、计划任务与失效右键菜单；删除前先进隔离区保留 7 天可还原，卸载前后快照对比，深度扫描与批量模式全部永久免费。" />
-<meta name="keywords" content="残留清理者,流氓软件清理,流氓软件残留,Windows清理工具,卸载残留,360卸载,2345卸载,腾讯软件卸载,金山卸载,隔离区还原" />
-<meta name="theme-color" content="#0f1115" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="残留清理者" />
-<meta property="og:title" content="残留清理者 · Windows 流氓软件残留清理（四系 53 款）" />
-<meta property="og:description" content="Windows 流氓软件残留清理：四系 53 款全家桶卸载与残留清除，隔离区 7 天可还原、卸载前后四张快照对比、24 小时防写回、机房批量静默执行，全部永久免费。" />
-<meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png" />
-<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/" />
-<meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="app-icon-64.png" />
-<link rel="apple-touch-icon" href="app-icon-512.png" />
-<style>
-
-  :root{
-    --ink:#15171b;
-    --ink-2:#3d434d;
-    --ink-3:#6b7280;
-    --line:#e3e6ea;
-    --line-2:#eef0f3;
-    --bg:#ffffff;
-    --bg-2:#f6f7f9;
-    --blue:#1f5fd0;
-    --blue-2:#1748a0;
-    --orange:#e4551f;
-    --green:#1a7f4b;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);color:var(--ink);
-    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;text-decoration:none}
-  img{display:block;max-width:100%}
-  .wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
-  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:saturate(150%) blur(8px)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:58px}
-  .brand{display:flex;align-items:center;gap:10px}
-  .brand-mark{width:26px;height:26px;background:var(--blue);display:grid;place-items:center}
-  .brand-mark svg{width:15px;height:15px}
-  .brand-name{font-weight:700;letter-spacing:.5px;font-size:16px}
-  .brand-ver{font-size:11px;color:var(--ink-3);border:1px solid var(--line);padding:1px 6px;margin-left:2px}
-  .nav-links{display:flex;align-items:center;gap:26px}
-  .nav-links a{font-size:13.5px;color:var(--ink-2);padding:4px 0;border-bottom:2px solid transparent}
-  .nav-links a:hover{color:var(--blue);border-color:var(--blue)}
-  .nav-cta{display:flex;align-items:center;gap:10px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 16px;font-size:13.5px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.16s}
-  .btn:hover{border-color:#c9ced6;background:#fafbfc}
-  .btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
-  .btn-primary:hover{background:var(--blue-2);border-color:var(--blue-2)}
-  .btn-lg{height:44px;padding:0 22px;font-size:14.5px}
-
-  .hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcfd 0%,#ffffff 62%)}
-  .hero-in{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding:64px 0 58px}
-  .tagline{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--blue);border:1px solid #d6e2f7;background:#f2f7ff;padding:3px 10px;margin-bottom:20px}
-  .dot{width:6px;height:6px;background:var(--blue);border-radius:50%}
-  h1{font-size:44px;line-height:1.2;font-weight:900;letter-spacing:-.5px}
-  h1 em{font-style:normal;color:var(--blue)}
-  .hero-sub{margin-top:18px;color:var(--ink-2);font-size:15.5px;max-width:31em}
-  .hero-sub b{color:var(--ink);font-weight:700}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .hero-note{margin-top:14px;font-size:12.5px;color:var(--ink-3)}
-  .hero-shot{border:1px solid var(--line);box-shadow:0 18px 44px -22px rgba(15,23,42,.35);background:#fff}
-  .hero-shot img{width:100%}
-  .hero-shot-cap{border-top:1px solid var(--line-2);padding:8px 12px;font-size:11.5px;color:var(--ink-3);display:flex;justify-content:space-between}
-
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .stat{padding:22px 0 22px 22px;border-right:1px solid var(--line)}
-  .stat:last-child{border-right:0}
-  .stat-n{font-size:26px;font-weight:900;letter-spacing:-.5px}
-  .stat-n small{font-size:13px;font-weight:500;color:var(--ink-3);margin-left:3px}
-  .stat-l{font-size:12.5px;color:var(--ink-3);margin-top:2px}
-
-  section{padding:66px 0}
-  section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
-  .sec-kicker{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:700}
-  h2{font-size:27px;line-height:1.35;font-weight:900;letter-spacing:-.3px;margin-top:6px}
-  .sec-desc{color:var(--ink-2);font-size:14px;max-width:34em}
-
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .cell{background:#fff;padding:24px 22px}
-  .cell h3{font-size:15.5px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-  .cell p{font-size:13.5px;color:var(--ink-2)}
-  .ic{width:22px;height:22px;flex:none;color:var(--blue)}
-  .ic svg{width:22px;height:22px}
-
-  .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin-top:22px}
-  .chain-item{padding:18px 20px;border-right:1px solid var(--line);background:#fff}
-  .chain-item:last-child{border-right:0}
-  .chain-k{font-size:11.5px;color:var(--ink-3);letter-spacing:1px}
-  .chain-v{font-size:14px;font-weight:700;margin-top:4px}
-
-  .brands{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .bcol{background:#fff;padding:22px 20px 26px}
-  .bcol-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
-  .bcol-name{font-size:16px;font-weight:900}
-  .bcol-count{font-size:12px;color:var(--ink-3)}
-  .blist{list-style:none}
-  .blist li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink-2);padding:5px 0;border-bottom:1px dashed var(--line-2)}
-  .blist li:last-child{border-bottom:0}
-  .new{font-size:10px;color:#fff;background:var(--orange);padding:0 5px;line-height:15px;flex:none}
-
-  .price{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:6px}
-  .plan{border:1px solid var(--line);background:#fff;padding:26px 24px;position:relative}
-  .plan.hot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
-  .plan-badge{position:absolute;top:-1px;right:-1px;background:var(--blue);color:#fff;font-size:11px;padding:2px 9px}
-  .plan-name{font-size:13px;color:var(--ink-3);letter-spacing:1px}
-  .plan-price{display:flex;align-items:flex-end;gap:4px;margin:10px 0 2px}
-  .plan-price b{font-size:38px;font-weight:900;letter-spacing:-1px}
-  .plan-price span{font-size:13px;color:var(--ink-3);padding-bottom:7px}
-  .plan-seat{font-size:12.5px;color:var(--ink-2);border-top:1px solid var(--line-2);padding-top:10px;margin-top:10px}
-
-  .table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:13.5px}
-  .table th,.table td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line-2)}
-  .table thead th{background:#fafbfc;font-size:12.5px;color:var(--ink-3);font-weight:500;letter-spacing:.5px}
-  .table td:first-child{font-weight:500}
-  .table .col-pro{color:var(--blue);font-weight:500}
-  .table tr:last-child td{border-bottom:0}
-  .yes{color:var(--green);font-weight:700}
-  .no{color:#9aa1ab}
-
-  .support{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:start;margin-top:8px}
-  .qr{border:1px solid var(--line);padding:12px;background:#fff}
-  .qr img{width:100%}
-  .qr-cap{font-size:11.5px;color:var(--ink-3);margin-top:8px;text-align:center}
-  .support-copy h3{font-size:17px;font-weight:900;margin-bottom:10px}
-  .support-copy p{font-size:13.5px;color:var(--ink-2);margin-bottom:10px}
-  .warn{font-size:13px;color:var(--orange);border-left:2px solid var(--orange);padding-left:10px;margin:12px 0}
-  .kv{display:flex;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
-  .kv b{min-width:74px;color:var(--ink-3);font-weight:500}
-
-  .faq{border-top:1px solid var(--line)}
-  .faq-item{border-bottom:1px solid var(--line);padding:18px 0}
-  .faq-q{display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:14.5px;cursor:pointer}
-  .faq-a{font-size:13.5px;color:var(--ink-2);max-height:0;overflow:hidden;transition:max-height .25s ease}
-  .faq-item.open .faq-a{max-height:240px;margin-top:8px}
-  .faq-sign{color:var(--ink-3);font-weight:400}
-
-  /* 动图图标 */
-  .brand-gif{width:26px;height:26px;display:block}
-  .hero-badge{width:76px;height:76px;margin-bottom:16px;filter:drop-shadow(0 10px 22px rgba(31,95,208,.22))}
-
-  /* 下载区 */
-  .dl{border:1px solid var(--line);background:#fff}
-  .dl-row{display:grid;grid-template-columns:74px 1fr;gap:16px;padding:15px 18px;border-bottom:1px solid var(--line-2);align-items:center}
-  .dl-row>label{font-size:12px;color:var(--ink-3);letter-spacing:1px}
-  .dl-pick{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-  .dl-select{height:38px;border:1px solid var(--line);background:#fff;font-size:14px;padding:0 10px;min-width:250px;font-family:inherit;color:var(--ink)}
-  .dl-select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
-  .dl-meta{font-size:12px;color:var(--ink-3)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;transition:.15s;font-family:inherit;color:var(--ink)}
-  .chip:hover{border-color:#c9ced6}
-  .chip small{color:var(--ink-3);font-size:11.5px}
-  .chip[aria-pressed="true"]{border-color:var(--blue);background:#f2f7ff;color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
-  .chip[aria-pressed="true"] small{color:#5c7fb8}
-  .chip:disabled{opacity:.35;cursor:not-allowed}
-  .mirrors{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:8px}
-  .mirror{border:1px solid var(--line);background:#fff;padding:9px 11px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center;transition:.15s;font-family:inherit;color:var(--ink);text-align:left}
-  .mirror:hover{border-color:#c9ced6}
-  .mirror[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:#f7faff}
-  .mirror .lat{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
-  .mirror .lat.good{color:var(--green)}
-  .mirror .lat.bad{color:var(--orange)}
-  .mirror .rec{font-size:10px;background:var(--blue);color:#fff;padding:0 5px;line-height:15px}
-  .dl-actions{display:flex;flex-wrap:wrap;gap:10px;padding:16px 18px 6px;align-items:center}
-  .dl-hint{font-size:12px;color:var(--ink-3);padding:6px 18px 16px;line-height:1.65}
-  .dl-url{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:11.5px;color:var(--ink-3);word-break:break-all;border-top:1px dashed var(--line-2);margin-top:10px;padding-top:10px}
-
-  footer{border-top:1px solid var(--line);background:#fff;padding:34px 0 46px}
-  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
-  .foot b{color:var(--ink-2);font-weight:500}
-  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
-
-  .reveal{opacity:1}
-
-  @media (max-width:960px){
-    .hero-in{grid-template-columns:1fr;gap:34px;padding:44px 0}
-    h1{font-size:34px}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .stat:nth-child(2){border-right:0}
-    .grid3,.grid2,.brands{grid-template-columns:repeat(2,1fr)}
-    .chain{grid-template-columns:repeat(2,1fr)}
-    .chain-item:nth-child(2){border-right:0}
-    .price{grid-template-columns:1fr}
-    .support{grid-template-columns:1fr;gap:20px}
-    .nav-links{display:none}
-    .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
-  }
-  @media (max-width:560px){
-    .grid3,.grid2,.brands{grid-template-columns:1fr}
-    h1{font-size:29px}
-    h2{font-size:22px}
-    .brand-ver{display:none}
-    .nav-cta .btn:not(.btn-primary){display:none}
-    .nav-in{gap:10px}
-    .dl-row{grid-template-columns:1fr;gap:8px;padding:14px}
-    .dl-select{min-width:0;width:100%}
-    .mirrors{grid-template-columns:1fr}
-    .dl-actions{padding:14px 14px 4px}
-    .dl-actions .btn{width:100%}
-    .dl-hint{padding:4px 14px 14px}
-    .hero-badge{width:64px;height:64px}
-    .stats{grid-template-columns:1fr 1fr}
-    .stat{padding:18px 12px}
-  }
-
-</style>
-<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/" />
-<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM 摘要（llms.txt）" />
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>残留清理者 · 卸载四系流氓软件并清干净残留，命令行与 U 盘便携</title>
+<meta name="description" content="残留清理者是一套 Windows 卸载残留清理工具：识别 360、2345、腾讯、金山四系共 53 款软件留下的目录、注册表、服务与计划任务，删除前先进隔离区、7 天内可还原。1.6.0 起附 13 条命令的独立 rc.exe、可存的 JSON 计划任务、U 盘便携版和局域网多机批量推送。永久免费，引擎开源。">
+<meta name="keywords" content="卸载残留清理,360残留,2345残留,流氓软件卸载,Windows 卸载残留,rc 命令行,局域网批量卸载,U盘便携清理">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/">
+<link rel="icon" href="app-icon-64.png">
+<link rel="apple-touch-icon" href="app-icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5fd0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<style>html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}</style>
+<script>(function(){try{var t=localStorage.getItem('rc_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="doc.css?v=5">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="残留清理者">
+<meta property="og:type" content="website">
+<meta property="og:title" content="残留清理者 · 卸载四系流氓软件并清干净残留">
+<meta property="og:description" content="识别 360、2345、腾讯、金山留下的目录、注册表与服务，删除前先进隔离区、7 天内可还原；另有 13 条命令的 rc.exe、JSON 计划任务、U 盘便携与局域网批量推送。永久免费。">
+<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/">
+<meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/app-icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="残留清理者 · 卸载四系流氓软件并清干净残留">
+<meta name="twitter:description" content="53 款国产软件的残留清单、隔离区 7 天还原、24 小时防写回，外加 13 条命令的 rc.exe 与局域网批量。永久免费。">
+<meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/app-icon-512.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -231,307 +38,398 @@
       "url": "https://a13zhy.github.io/ResidualCleaner/",
       "name": "残留清理者 ResidualCleaner",
       "inLanguage": "zh-CN",
-      "publisher": { "@id": "https://a13zhy.github.io/ResidualCleaner/#author" }
+      "description": "Windows 卸载残留清理工具的官方站点：功能说明、四系 53 款覆盖清单、下载、完整文档与更新日志。",
+      "publisher": { "@id": "https://a13zhy.github.io/ResidualCleaner/#person" }
     },
     {
       "@type": "Person",
-      "@id": "https://a13zhy.github.io/ResidualCleaner/#author",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/#person",
       "name": "zzsaa",
-      "alternateName": "a13zhy",
       "url": "https://github.com/a13zhy",
-      "sameAs": ["https://github.com/a13zhy", "https://meta.appinn.net/u/zzsaa"]
+      "sameAs": ["https://github.com/a13zhy/ResidualCleaner"]
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://a13zhy.github.io/ResidualCleaner/#software",
+      "@id": "https://a13zhy.github.io/ResidualCleaner/#app",
       "name": "残留清理者 ResidualCleaner",
-      "alternateName": ["残留清理者", "ResidualCleaner"],
-      "applicationCategory": "SecurityApplication",
-      "applicationSubCategory": "卸载残留清理 / 流氓软件清理",
-      "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+      "alternateName": "ResidualCleaner",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "卸载残留清理",
+      "operatingSystem": "Windows 10, Windows 11",
       "softwareVersion": "1.6.0.270101.1",
       "datePublished": "2026-12-12",
-      "dateModified": "2026-12-26",
-      "fileSize": "12603804",
+      "dateModified": "2027-01-01",
+      "fileSize": "12616894",
+      "downloadUrl": "https://github.com/a13zhy/ResidualCleaner/releases/latest",
+      "installUrl": "https://github.com/a13zhy/ResidualCleaner/releases/latest",
+      "softwareHelp": "https://a13zhy.github.io/ResidualCleaner/docs.html",
+      "releaseNotes": "https://a13zhy.github.io/ResidualCleaner/changelog.html",
+      "screenshot": "https://a13zhy.github.io/ResidualCleaner/shot-qs.png",
       "inLanguage": "zh-CN",
       "isAccessibleForFree": true,
-      "license": "https://github.com/a13zhy/ResidualCleaner",
-      "description": "Windows 流氓软件残留清理工具：不调用官方卸载器，按固定工序清理 360 / 2345 / 腾讯 / 金山四系 53 款全家桶卸载后留下的安装目录、注册表、服务、计划任务与失效右键菜单；删除前先进隔离区保留 7 天可还原，卸载前后出对比报告，带 24 小时防写回监护。永久免费。",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY", "availability": "https://schema.org/InStock" },
       "featureList": [
-        "四系 53 款全家桶逐款规则卸载与残留清理",
-        "隔离区保留 7 天，可按原路径还原",
-        "卸载前后四张快照对比，导出 CSV / HTML 报告",
-        "24 小时防写回监护，右下角监护小窗 + 弹窗确认",
-        "托盘常驻动图图标，未读消息红点与 Windows 通知",
-        "垃圾深度清理、打开方式修复、目录解除占用与超级提权、孤儿残留扫描",
-        "外观跟随 Windows 主题，另有蓝调 / 夜间 / 冰蓝三套皮肤",
-        "命令行 --silent 批量静默部署与汇总报告"
+        "四系 53 款国产软件残留识别与清理",
+        "删除前进隔离区，7 天内一键还原",
+        "卸载前后四张快照对比，导出 CSV / HTML",
+        "24 小时防写回监护",
+        "独立命令行 rc.exe，13 条命令，支持 --json",
+        "JSON 计划任务：预览与实跑同一路径，双闸确认",
+        "U 盘便携版：目标机不装 .NET、不写注册表",
+        "局域网批量：agent / discover / probe / push",
+        "规则库在线更新"
       ],
-      "author": { "@id": "https://a13zhy.github.io/ResidualCleaner/#author" },
-      "publisher": { "@id": "https://a13zhy.github.io/ResidualCleaner/#author" },
-      "downloadUrl": "https://github.com/a13zhy/ResidualCleaner/releases/download/v1.6.0.270101.1/ResidualCleaner-v1.6.0.270101.1-setup.exe",
-      "installUrl": "https://github.com/a13zhy/ResidualCleaner/releases",
-      "softwareHelp": "https://a13zhy.github.io/ResidualCleaner/",
-      "releaseNotes": "https://github.com/a13zhy/ResidualCleaner/blob/main/RELEASE_NOTES.md",
-      "screenshot": [
-        "https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png",
-        "https://a13zhy.github.io/ResidualCleaner/shots/uninstall-360.png",
-        "https://a13zhy.github.io/ResidualCleaner/shots/quarantine.png"
-      ],
-      "image": "https://a13zhy.github.io/ResidualCleaner/app-icon-512.png",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "CNY",
-        "availability": "https://schema.org/InStock",
-        "url": "https://github.com/a13zhy/ResidualCleaner/releases"
-      },
-      "sameAs": [
-        "https://github.com/a13zhy/ResidualCleaner",
-        "https://meta.appinn.net/t/topic/96713",
-        "https://wwbsq.lanzouq.com/b01i61fcvg"
-      ]
+      "author": { "@id": "https://a13zhy.github.io/ResidualCleaner/#person" },
+      "publisher": { "@id": "https://a13zhy.github.io/ResidualCleaner/#person" }
     },
     {
       "@type": "FAQPage",
       "@id": "https://a13zhy.github.io/ResidualCleaner/#faq",
-      "inLanguage": "zh-CN",
       "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "残留清理者会误删我自己的文件吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "所有删除都先列清单让用户勾选，默认只勾空目录；删除前把文件整包移入隔离区，7 天内可按原路径还原；识别按产品规则匹配，不用「360」这类通用关键词横扫全盘。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "为什么残留清理者需要 .NET 8？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "界面用 Avalonia 12 开发，自包含发布体积过大，因此采用框架依赖包。在线安装包检测到缺少 .NET 8 会自动下载并静默安装运行时；完全离线的机器选「离线完整包」，运行时已内置。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "残留清理者能清微信、QQ 的聊天记录吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "能识别微信、QQ 的数据目录，但默认不勾选。聊天记录属于用户数据，必须用户自己明确勾选才会处理。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "残留清理者可以批量部署吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以。在一台机器上调好清理项保存为配置文件，U 盘带到目标机器，命令行加 --silent 即可无人值守执行，结束后生成汇总报告。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "残留清理者的源码公开吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "清理引擎、规则库、CLI 与发布包在 GitHub 公开；账号系统、评价专区、管理员后台和云端配置接口不开源，只发布打包好的程序。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "卸载删掉的东西能恢复吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "7 天内可以从隔离区按原路径还原，注册表项有 .reg 备份，双击可导回；超过 7 天隔离区自动清理，不再可恢复。"
-          }
-        }
+        { "@type": "Question", "name": "会不会误删我自己的文件？", "acceptedAnswer": { "@type": "Answer", "text": "所有删除先列清单让你勾，默认只勾空目录；删除前整包进隔离区，7 天内可还原。产品名按规则匹配，不会拿「360」三个字去横扫全盘。" } },
+        { "@type": "Question", "name": "为什么装完要 .NET 8？", "acceptedAnswer": { "@type": "Answer", "text": "界面用 Avalonia 12，运行时独立发布体积太大，所以 GUI 是框架依赖包。在线安装包发现缺 .NET 8 会自动下载并静默安装；离线机器选内嵌运行时的完整包；U 盘便携版和 rc.exe 是自包含单文件，目标机不需要装 .NET。" } },
+        { "@type": "Question", "name": "命令行会不会一敲就删？", "acceptedAnswer": { "@type": "Answer", "text": "rc clean 默认只预览。要走写操作，计划里每个步骤得写 confirm: true，命令行再加 --confirm，两道闸齐了才动手；缺一道就只跑只读步骤，写操作只回 would。" } },
+        { "@type": "Question", "name": "U 盘版要不要管理员权限？", "acceptedAnswer": { "@type": "Answer", "text": "便携包里的 rc.exe 是自包含单文件，设好 RC_DATA 就能跑，不写注册表、不需要安装；要动系统目录和计划任务时仍会要求提权，这一步绕不过。" } },
+        { "@type": "Question", "name": "局域网批量怎么用？", "acceptedAnswer": { "@type": "Answer", "text": "在被控机跑 rc agent --port=8737 --token=...，主控机 rc discover 找同网段，rc probe 巡检，rc push 把同一份计划并发下发并汇总。agent 是明文 HTTP，只适合内网或可信网段。" } },
+        { "@type": "Question", "name": "源码公开吗？", "acceptedAnswer": { "@type": "Answer", "text": "清理引擎、规则库、CLI 与发布包在 GitHub 公开，许可证为 MIT；账号、评价、管理员和云端配置接口不公开，只发布打包好的程序。" } }
       ]
     }
   ]
 }
 </script>
-<meta property="og:locale" content="zh_CN" />
-<meta property="og:image:width" content="1120" />
-<meta property="og:image:height" content="791" />
-<meta property="og:image:alt" content="残留清理者主界面：检测概览与四系软件列表" />
-<meta name="twitter:title" content="残留清理者 · Windows 流氓软件残留清理（四系 53 款）" />
-<meta name="twitter:description" content="残留清理者：Windows 流氓软件残留清理工具。卸载 360 / 2345 / 腾讯 / 金山四系 53 款全家桶，清理安装目录、注册表、服务、计划任务与失效右键菜单；删除前先进隔离区保留 7 天可还原，卸载前后快照对比，深度扫描与批量模式全部永久免费。" />
-<meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/free-home-20261218.png" />
 </head>
 <body>
 
+<div class="notice">
+  <div class="wrap">
+    <span class="tag">1.6.0</span>
+    <b>新增命令行、U 盘便携与局域网批量</b>
+    <span>13 条命令、JSON 计划任务、一台机器推一屋子；GUI 顺手把快捷搜索做成了独立窗口。</span>
+    <a href="changelog.html">更新日志 →</a>
+  </div>
+</div>
 
-<header class="nav">
-  <div class="wrap nav-in">
-    <div class="brand">
-      <span class="brand-mark"><img class="brand-gif" src="app-icon-glow-xs.gif" alt="" width="56" height="56" decoding="async" /></span>
-      <span class="brand-name">残留清理者</span>
-      <span class="brand-ver">1.6.0.270101.1</span>
-    </div>
-    <nav class="nav-links">
-      <a href="#why">它留下什么</a>
-      <a href="#ability">能力</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="#leaves">清除范围</a>
+      <a href="#cli">命令行</a>
       <a href="#brands">覆盖清单</a>
-      <a href="guide-360.html">清理手册</a>
       <a href="docs.html">文档</a>
-      <a href="#download">下载</a>
-      <a href="#pro">免费与支持</a>
-      <a href="#faq">常见问题</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="#download">下载</a>
     </nav>
-    <div class="nav-cta">
-      <a class="btn" href="#pro">永久免费</a>
-      <a class="btn btn-primary" href="#download">下载</a>
-    </div>
   </div>
 </header>
 
-<div class="hero">
-  <div class="wrap hero-in">
-    <div>
-      <span class="tagline"><span class="dot"></span><span>Windows 流氓软件残留清理 · 四系 53 款</span></span>
-      <img class="hero-badge" src="app-icon-glow.gif" alt="残留清理者图标" width="256" height="256" decoding="async" />
-      <h1>卸载结束的地方，<br />才是<em>清理</em>开始的地方</h1>
-      <p class="hero-sub">Windows 流氓软件残留清理工具。国产全家桶删了主程序，还会留下目录、服务、计划任务和写回程序；<b>残留清理者</b>按品牌成组拆干净，删除前先进隔离区，保留 7 天、随时还原。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#download">
-          <span>选择版本下载</span><span style="opacity:.7;font-size:12px">12 / 39 MB</span>
-        </a>
-        <a class="btn btn-lg" href="https://wwbsq.lanzouq.com/b01i61fcvg" target="_blank" rel="noopener"><span>蓝奏云文件夹</span></a>
-      </div>
-      <p class="hero-note">Windows 10 / 11 x64 · 在线安装包会自动补装 .NET 8，也可直接选「离线完整包」 · 蓝奏云提取码 <b>1234</b> · GitHub 与蓝奏云同步发布</p>
-      <p class="warn" style="margin-top:12px">1.4.1 及更早版本已停止服务：旧版打开即提示升级，任何功能都不再放行。账号、邮箱与反馈系统已补齐，1.4.4 重写深度扫描并修复文件名误判，1.4.5 把更新通道换成多条链路 + 多线程分段下载，后续版本持续优化版本比较、控件样式、评价反馈与卸载引擎——<b>现在全部功能永久免费</b>：全盘深度扫描、孤儿残留识别、对比报告、24 小时防写回、机房批量均直接开放，不需要激活码、体验卡或台数授权。</p>
-    </div>
-    <div class="hero-shot">
-      <img src="free-home-20261218.png" alt="残留清理者免费版主页" width="1120" height="791" decoding="async" fetchpriority="high" />
-      <div class="hero-shot-cap"><span>永久免费 · 主页与清理入口</span><span class="num">v1.5.0</span></div>
-    </div>
-  </div>
-</div>
-
-<div class="wrap">
-  <div class="stats">
-    <div class="stat"><div class="stat-n num">4<small>大品牌</small></div><div class="stat-l">360 · 2345 · 腾讯 · 金山</div></div>
-    <div class="stat"><div class="stat-n num">53<small>款应用</small></div><div class="stat-l">内置 53 · 规则库 v8</div></div>
-    <div class="stat"><div class="stat-n num">29<small>组在线签名</small></div><div class="stat-l">规则库 v8 · 可在客户端更新</div></div>
-    <div class="stat"><div class="stat-n num">7<small>天</small></div><div class="stat-l">隔离区保留，误删可还原</div></div>
-  </div>
-</div>
-
-<section id="why">
+<section class="hhero">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">WHY</div>
-        <h2>你要的不是「帮我删掉」，<br />而是「它到底留下了什么」</h2>
+    <div class="hhero-copy">
+      <p class="eyebrow">Windows 卸载残留清理 · 永久免费</p>
+      <h1>卸载只是开始，<br>把<em>留下的东西</em>一起带走</h1>
+      <p class="hsub">360、2345、腾讯、金山卸完还会剩下目录、注册表、服务、计划任务和快捷方式。残留清理者先把它们列成清单让你看，勾选后进隔离区，最后才删——删错了 7 天内还能还原。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="#download">选个包下载</a>
+        <a class="btn btn-lg btn-line" href="doc-cli.html">看命令行怎么用</a>
       </div>
-      <p class="sec-desc">卸载前后各拍一次快照，把文件、注册表、服务、计划任务四张表并排摆出来，差异一目了然，能导出 CSV 或 HTML。想手工清也行，按品牌看手册：<a href="guide-360.html">360 系 8 个残留位置</a>、<a href="guide-2345.html">2345 系与主页劫持</a>、<a href="guide-tencent-kingsoft.html">腾讯 / 金山系</a>。</p>
-    </div>
-    <div class="grid3">
-      <div class="cell reveal">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/></svg></span><span>文件与目录</span></h3>
-        <p>安装目录、ProgramData 共用目录、用户缓存、空壳子目录，按体积排序。</p>
-      </div>
-      <div class="cell reveal">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><path d="M11 7h6v6"/></svg></span><span>注册表</span></h3>
-        <p>Uninstall 项、Run 自启、右键菜单、文件关联，逐条列出键路径。</p>
-      </div>
-      <div class="cell reveal">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span>服务与驱动</span></h3>
-        <p>常驻服务、内核驱动、守护进程，卸载残留最容易藏在这里。</p>
-      </div>
-      <div class="cell reveal">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>计划任务</span></h3>
-        <p>定时更新、定时弹窗、定时装东西的任务，全部标出。</p>
-      </div>
-      <div class="cell reveal">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span>差异报告</span></h3>
-        <p>前后两次快照对比，只看「多了什么、少了什么」，一键导出留档。</p>
-      </div>
-      <div class="cell reveal">
-        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/></svg></span><span>24 小时防写回</span></h3>
-        <p>删完 24 小时内盯着关键路径与计划任务，一旦被写回来立刻提示。</p>
+      <div class="hhero-meta">
+        <span><b>53</b> 款内置识别</span><span class="dotsep"></span>
+        <span><b>13</b> 条命令</span><span class="dotsep"></span>
+        <span><b>7</b> 天隔离还原</span><span class="dotsep"></span>
+        <span>Windows 10 / 11 · x64</span>
       </div>
     </div>
-    <div class="chain">
-      <div class="chain-item"><div class="chain-k">步骤 01</div><div class="chain-v">扫描并列出清单</div></div>
-      <div class="chain-item"><div class="chain-k">步骤 02</div><div class="chain-v">勾选后进隔离区</div></div>
-      <div class="chain-item"><div class="chain-k">步骤 03</div><div class="chain-v">执行清理并留痕</div></div>
-      <div class="chain-item"><div class="chain-k">步骤 04</div><div class="chain-v">7 天内一键还原</div></div>
+    <div class="hhero-art">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><span>快捷搜索 · 独立窗口</span></div>
+        <img src="shot-qs.png" width="1015" height="706" alt="残留清理者 1.6.0 的快捷搜索独立窗口，左侧按文件类型分类，中间是文件列表，右侧显示大小与修改时间" fetchpriority="high" decoding="async">
+      </div>
+      <div class="float-card a"><b>本地索引</b>7,000+ 文件，不上传文件名</div>
+      <div class="float-card b"><b>Ctrl + K</b>任何栏目随时唤出</div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="ability">
+<div class="statband">
+  <div class="wrap">
+    <div class="stat"><b>56<small>款</small></b><span>四系 53 款 + 鲁大师 / 装机 / 快压</span></div>
+    <div class="stat"><b>13<small>条</small></b><span>rc 命令，五个支持 --json</span></div>
+    <div class="stat"><b>7<small>天</small></b><span>隔离区保留期，随时还原</span></div>
+    <div class="stat"><b>0<small>元</small></b><span>不激活、不限台数、不分档</span></div>
+  </div>
+</div>
+
+<section class="sec" id="leaves">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">ABILITY</div>
+        <p class="kicker">WHAT'S LEFT</p>
+        <h2>卸载完还剩六类东西，都在这儿</h2>
+      </div>
+      <p class="sec-sub">卸载器只负责删自己认识的那部分。目录、注册表、服务、计划任务、快捷方式、开机自启，落在系统各处的六类残留，扫描时逐项列出，不勾不动。</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="fcard">
+        <span class="no">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>安装目录与数据目录</h3>
+        <p>Program Files、AppData、ProgramData 下按厂商和产品名匹配，带大小估算，空目录和带内容的目录分开标。</p>
+      </div>
+      <div class="fcard">
+        <span class="no">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+        <h3>注册表键值</h3>
+        <p>Uninstall、Run 自启、软件项、文件关联、右键菜单、服务键，删除前先导出备份，隔离区里留档。</p>
+      </div>
+      <div class="fcard">
+        <span class="no">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>服务与驱动</h3>
+        <p>先停再删，删不动就排进「重启后删除」；被占用的目录先断占用，不会一句「访问被拒绝」就收工。</p>
+      </div>
+      <div class="fcard">
+        <span class="no">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>计划任务</h3>
+        <p>定时更新、定时弹窗、定时装东西的任务全部列出来，任务名、触发器、执行路径都写清楚再决定。</p>
+      </div>
+      <div class="fcard">
+        <span class="no">05</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4l6 0 1 3H8z"/><path d="M6 7h12l-1 13H7z"/></svg></div>
+        <h3>快捷方式与开始菜单</h3>
+        <p>桌面、开始菜单、快速启动里的死链，指向已不存在的程序时单独标出，可以一次清完。</p>
+      </div>
+      <div class="fcard">
+        <span class="no">06</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>开机自启与浏览器接管</h3>
+        <p>自启项、被劫持的打开方式与主页、装回来的浏览器插件，一并列出；改回默认走系统接口，不硬写注册表。</p>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step"><span class="k">STEP 01</span><b>扫描并列出清单</b><span>按品牌分组，逐项标大小与来源</span></div>
+      <div class="flow-step"><span class="k">STEP 02</span><b>勾选后进隔离区</b><span>文件打包、注册表导出，全留档</span></div>
+      <div class="flow-step"><span class="k">STEP 03</span><b>执行清理并留痕</b><span>删不动就断占用、排重启后删</span></div>
+      <div class="flow-step"><span class="k">STEP 04</span><b>7 天内一键还原</b><span>隔离区选中条目，点还原就回去</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="cli">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">1.6.0 · COMMAND LINE</p>
+        <h2>离开图形界面，也能把活干完</h2>
+      </div>
+      <p class="sec-sub">独立单文件 rc.exe，13 条命令。目标机不装 .NET、不联网也能跑；扫描、清理都默认只预览，想真动手得两道闸一起开。</p>
+    </div>
+
+    <div class="split">
+      <div class="split-copy">
+        <h3 style="margin:0 0 12px;font-size:19px">计划任务写成 JSON，预览和实跑同一条路径</h3>
+        <p>一份 <code>.json</code> 就是一张作业单：清哪个软件的残留、杀哪些进程、停哪些服务、跑哪条命令、等几秒，按顺序写进去。步骤里写 <code>"confirm": true</code>，命令行再给 <code>--confirm</code>，两道闸齐了才动手。</p>
+        <ul>
+          <li>九种步骤类型：<code>info</code> <code>scan</code> <code>clean</code> <code>uninstall</code> <code>kill</code> <code>service</code> <code>task</code> <code>cmd</code> <code>wait</code></li>
+          <li>缺一道闸，写操作只回 <code>would</code>（本来打算做什么），不落地</li>
+          <li>执行结果可写 CSV，路径支持 <code>{host}</code> <code>{date}</code> <code>{time}</code> 与 <code>%RC_REPORT%</code></li>
+          <li><code>rc plan new</code> 直接吐模板，改完就能用</li>
+        </ul>
+        <p class="mini-note">rc clean 不做备份、不进回收站，只删规则命中范围内的东西。真删之前先跑一遍不带 <code>--confirm</code> 的预览。</p>
+      </div>
+      <div class="split-art">
+        <div class="term">
+          <div class="tbar"><i></i><i></i><i></i><span>PowerShell · rc</span></div>
+          <pre><span class="c"># 先看清，不动手</span>
+<span class="p">rc</span> scan --brand=360 --size
+
+<span class="c"># 只预览：写操作全部回 would</span>
+<span class="p">rc</span> plan run .\clean-360.json
+
+<span class="c"># 两道闸齐了才真删</span>
+<span class="p">rc</span> plan run .\clean-360.json --confirm
+<span class="w">→ 12 步完成，3 项排入重启后删除</span>
+
+<span class="c"># 同一份计划推给一屋子</span>
+<span class="p">rc</span> push --targets=192.168.1.21:8737,192.168.1.22:8737 \
+   --plan=.\clean-360.json --token=**** --parallel=4</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="split rev" style="margin-top:64px">
+      <div class="split-copy">
+        <h3 style="margin:0 0 12px;font-size:19px">U 盘插上就用，换台电脑不用下载</h3>
+        <p>便携包解压到 U 盘，<code>开始.cmd</code> 会把 <code>RC_DATA</code> 指到 <code>%~dp0data</code>，日志、报告、配置全落在这个目录里——不写注册表、不用安装、不留痕在目标机。</p>
+        <ul>
+          <li>自带两份现成计划：体检（只看不动）、清 360 全家桶</li>
+          <li>附一份自定义模板，改名字改步骤就行</li>
+          <li><code>rc.exe</code> 是自包含单文件，约 35 MB，首次启动解压到临时目录会慢一两秒</li>
+          <li><code>rc sched</code> 用任务计划 XML 注册，不会卡在 <code>schtasks</code> 的密码提示上</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">直接拿便携包</a>
+          <a class="btn btn-line" href="doc-cli.html#portable">便携版怎么摆</a>
+        </div>
+      </div>
+      <div class="split-art">
+        <div class="term">
+          <div class="tbar"><i></i><i></i><i></i><span>U 盘 · E:\RC</span></div>
+          <pre>E:\RC\
+├─ <span class="b">rc.exe</span>              <span class="c"># 自包含，35 MB</span>
+├─ <span class="b">开始.cmd</span>            <span class="c"># 中文菜单，自己设 RC_DATA</span>
+├─ plans\
+│   ├─ 体检-只看不动.json
+│   ├─ 清360全家桶.json
+│   └─ 模板.json
+└─ data\                 <span class="c"># 日志 / 报告 / 配置都在这</span>
+
+<span class="w">C:\&gt;</span> E:\RC\rc.exe version
+<span class="p">1.6.0.270101.1 · 管理员：否 · 数据目录 E:\RC\data</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:64px">
+      <div class="split-copy">
+        <h3 style="margin:0 0 12px;font-size:19px">一个接收端，几台机器同时干</h3>
+        <p>被控机跑 <code>rc agent</code> 起一个极小的 HTTP 服务（自己写的收发，不吃 <code>http.sys</code>、不用配 URL ACL），主控机广播找机器、巡检、下发计划，最后汇总每台每一步的结果。</p>
+        <ul>
+          <li><code>rc discover</code> 走 UDP 8736 广播，同网段自动发现</li>
+          <li><code>rc probe</code> 先看对方系统、是否管理员、软件清单</li>
+          <li><code>rc push --parallel=4</code> 并发下发，汇总成一张表</li>
+          <li>令牌不对直接 401；<code>allowWrite=false</code> 的接收端收到写操作也只回 <code>would</code></li>
+        </ul>
+        <p class="mini-note">明文 HTTP，只适合内网或可信网段。跨公网请套隧道或反代，令牌换成长随机串；跨 VLAN、客户端隔离的 Wi-Fi 发现不到，直接 <code>--target</code> 点名 IP。</p>
+      </div>
+      <div class="split-art">
+        <div class="term">
+          <div class="tbar"><i></i><i></i><i></i><span>主控机 · PowerShell</span></div>
+          <pre><span class="p">rc</span> discover --seconds=3
+<span class="c">发现 6 台：192.168.1.21 .22 .23 .24 .31 .32</span>
+
+<span class="p">rc</span> probe --targets=192.168.1.21,192.168.1.22 --token=****
+<span class="c">21  Win11 管理员 已装 360 系 3 款</span>
+<span class="c">22  Win10 普通   已装 2345 系 2 款</span>
+
+<span class="p">rc</span> push --targets=@(Get-Content .\hosts.txt) \
+   --plan=.\clean-360.json --token=**** --parallel=4
+<span class="w">6/6 完成 · 失败 0 · 报告 .\reports\{host}.csv</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ability">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">ABILITY</p>
         <h2>九件事，做成能天天用的工具</h2>
       </div>
-      <p class="sec-desc">不是一次性脚本。规则每周更新，删错了能还原，装机店还能批量跑。</p>
+      <p class="sec-sub">不是一次性脚本。规则每周更新，删错了能还原，装机店还能批量跑。三套皮肤跟着系统主题色走。</p>
     </div>
-    <div class="grid2">
-      <div class="cell reveal">
-        <h3><span>隔离备份 · 7 天一键还原</span></h3>
-        <p>删除前先把文件打包进隔离区，保留 7 天。误删了，选中条目点还原就回去。这是默认开放的安全能力，不设付费门槛。</p>
+
+    <div class="feature-grid">
+      <div class="fcard"><span class="no">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+        <h3>隔离备份 · 7 天一键还原</h3>
+        <p>删除前先把文件打包进隔离区，保留 7 天。误删了，选中条目点还原就回去。默认开放，不设付费门槛。</p>
       </div>
-      <div class="cell reveal">
-        <h3><span>快照对比报告</span></h3>
-        <p>卸载前后四张表对比，导出 CSV 给同事、导出 HTML 存档，也可以从报告里查看对应清理条目。</p>
+      <div class="fcard"><span class="no">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v6H4zM13 13h7v6h-7zM11 8h3v8"/></svg></div>
+        <h3>快照对比报告</h3>
+        <p>卸载前后四张表对比，导出 CSV 给同事、导出 HTML 存档，也可以从报告里直接跳回对应清理条目。</p>
       </div>
-      <div class="cell reveal">
-        <h3><span>防重新出现</span></h3>
-        <p>国产软件的通病：删了又被装回来。24 小时内监控关键路径、服务与计划任务，命中就弹提示。</p>
+      <div class="fcard"><span class="no">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/></svg></div>
+        <h3>24 小时防写回</h3>
+        <p>国产软件的通病是删了又被装回来。24 小时内盯着关键路径、服务与计划任务，命中就弹提示等你确认。</p>
       </div>
-      <div class="cell reveal">
-        <h3><span>批量与机房模式</span></h3>
-        <p>按品牌分组一键清理，支持 <span class="num" style="font-family:ui-monospace,Consolas,monospace;background:#f3f4f6;padding:1px 5px">--silent --groups=360,tn</span> 静默参数，跑完输出汇总报告。装机店插 U 盘就能一台台过。</p>
+      <div class="fcard"><span class="no">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></div>
+        <h3>快捷搜索独立窗口</h3>
+        <p><span class="kbd-inline">Ctrl</span> + <span class="kbd-inline">K</span> 随时唤出，左侧按后缀分类，右侧看大小与修改时间，双击打开文件、右键打开所在目录。索引在本地，不外发文件名。</p>
       </div>
-      <div class="cell reveal">
-        <h3><span>规则库在线更新</span></h3>
-        <p>特征放在云端规则源，客户端自动拉取。你什么都不用做，就能持续获得新增软件识别规则。</p>
+      <div class="fcard"><span class="no">05</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M6 7v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/><path d="M10 11v5M14 11v5"/></svg></div>
+        <h3>垃圾深度清理</h3>
+        <p>系统临时文件、更新缓存、浏览器缓存、转储、缩略图、回收站，按类给出可回收体积，勾多少清多少。</p>
       </div>
-      <div class="cell reveal">
-        <h3><span>永久免费 · 无台数限制</span></h3>
-        <p>个人电脑、装机 U 盘和机房批量场景都可直接使用，不需要激活码、体验卡或按台数授权；断网时本地扫描和清理仍可运行。</p>
+      <div class="fcard"><span class="no">06</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h6l2-4 2 8 2-4h4"/></svg></div>
+        <h3>规则库在线更新</h3>
+        <p>特征放在云端规则源，客户端自动拉取。新品不用等整个客户端发版，规则先到就能认出来。</p>
       </div>
-      <div class="cell reveal">
-        <h3><span>1.5.0 大修 · 删得干净</span></h3>
-        <p>删 360 根目录闪退（Issue #1）修好了：重启管理器会话键写越界、目录递归栈溢出这两个致命点都换掉，接管所有权补上 Users 组，清理先断占用再删一轮，删不动就排进待重启删除。右键残留改成先把本机第三方项全列出来，失效的标「⚠ 已失效」并默认勾选，再让你决定。托盘白光扫描动效、防写回提示、评价区读写也一并修好，许可证换成标准 MIT。</p>
+      <div class="fcard"><span class="no">07</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M5 16l7 5 7-5"/></svg></div>
+        <h3>解除占用与提权</h3>
+        <p>目录被占着删不掉，先断占用；受保护进程单独提权处理，动作都写进日志，事后能追。</p>
       </div>
-      <div class="cell reveal">
-        <h3><span>1.4.9 修复 · 启动不挡路</span></h3>
-        <p>开机若查到残留被写回，不再一上来弹全屏清单压住主页，改成顶部一条提示写明命中几项，点「去处理」才展开；授权校验挪到后台，主界面先扫先出数，网络慢也不用对着空白概览干等。</p>
+      <div class="fcard"><span class="no">08</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div>
+        <h3>差异报告与全盘找残留</h3>
+        <p>前后两次快照只看「多了什么、少了什么」，一键导出留档；也能全盘扫 exe，找那些卸载器没清干净的家伙。</p>
       </div>
-      <div class="cell reveal">
-        <h3><span>1.4.8 新增 · 托盘与主动监护</span></h3>
-        <p>扫描或监护进行中，托盘图标显示白光扫描动效；有站内邮件时加红点并弹 Windows 通知。防写回监护开启后，右下角常驻「监护中」小窗，一旦发现被写回立刻弹窗等你确认再删；开机自启后可直接静默进入监护。</p>
-      </div>
-      <div class="cell reveal">
-        <h3><span>1.4.8 新增 · 更多功能</span></h3>
-        <p>垃圾深度清理（系统临时文件、更新缓存、浏览器缓存、转储、缩略图、回收站）、被劫持的打开方式一键还原、被占用目录解除占用与超级提权、以及全盘扫描 exe 找已卸载残留。左侧小黄条跟随 Windows 主题色，另有深空蓝 / 暗夜黑 / 冰川白三套皮肤。</p>
-      </div>
-      <div class="cell reveal">
-        <h3><span>1.5.0.261226.1 新增 · 快捷搜索</span></h3>
-        <p>任意栏目按 <span class="num" style="font-family:ui-monospace,Consolas,monospace;background:#f3f4f6;padding:1px 5px">Ctrl</span>+<span class="num" style="font-family:ui-monospace,Consolas,monospace;background:#f3f4f6;padding:1px 5px">K</span> 唤出搜索框，输入软件名、残留类型或功能名，直接跳到对应栏目与工具；16 条内置条目存在本地，断网照用。原来的「功能应用」栏目已移除，邮箱与账号数据改由 GitHub 快照承载。</p>
+      <div class="fcard"><span class="no">09</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l3 6 6 1-4.5 4.3 1 6-5.5-3-5.5 3 1-6L3 10l6-1z"/></svg></div>
+        <h3>永久免费 · 无台数限制</h3>
+        <p>个人电脑、装机 U 盘、机房批量都能直接使用，不需要激活码、体验卡或按台数授权；断网时本地扫描照跑。</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="brands">
+<section class="sec tint" id="quicksearch">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="split-copy">
+        <p class="kicker">QUICK SEARCH</p>
+        <h2 style="margin-top:0">找自己电脑里的文件，不必先开资源管理器</h2>
+        <p>1.6.0 把原来那个一点就开的浮层，换成了能单独开、单独关的窗口。窗口里左边是后缀分类，中间是结果，右边写清大小和修改时间。</p>
+        <ul>
+          <li>输入即筛，支持按后缀名分类、按修改时间排序</li>
+          <li>双击直接打开文件，右键打开所在目录</li>
+          <li>索引与搜索全在本机，文件名单一个都不外发</li>
+          <li>能搜哪些盘、排哪些目录，都在设置里自己定</li>
+        </ul>
+        <p class="mini-note">它只找文件，不删文件。要清理还是回主界面的清单里勾。</p>
+      </div>
+      <div class="split-art">
+        <div class="shot-row">
+          <figure class="shot">
+            <img src="shot-qs-png.png" width="1015" height="706" alt="快捷搜索按后缀筛选 png 的结果，左侧是文件类型分类" loading="lazy" decoding="async">
+            <figcaption>按后缀分类：左边点类型，右边留结果。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="shot-qs-index.png" width="1015" height="706" alt="快捷搜索首次建立本地索引的进度提示" loading="lazy" decoding="async">
+            <figcaption>首次建索引的进度，建完就留在本地。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="brands">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">COVERAGE</div>
+        <p class="kicker">COVERAGE</p>
         <h2>四系 53 款，2345 这套「下载王」也没放过</h2>
       </div>
-      <p class="sec-desc">产品清单来自规则库 v8，客户端每周自动同步。标「新」的是本次新增，认不出来的新品继续提，加进规则库就行。</p>
+      <p class="sec-sub">清单来自规则库，客户端每周自动同步，另有鲁大师、装机大师、快压三款常见单件，合计 56 款。认不出来的新品继续提，加进规则库就行。</p>
     </div>
-    <div class="brands">
-      <div class="bcol">
-        <div class="bcol-head"><span class="bcol-name">360 系</span><span class="bcol-count num">22 款</span></div>
-        <ul class="blist">
+
+    <div class="coverage">
+      <div class="cov">
+        <h4><span>360 系</span><em>22 款</em></h4>
+        <ul>
           <li><span>安全卫士 / 极速版 / 杀毒</span></li>
           <li><span>安全浏览器 / 极速版 / AI 浏览器</span></li>
           <li><span>压缩 / 驱动大师 / 软件管家</span></li>
@@ -541,151 +439,147 @@
           <li><span>儿童卫士 / AI 办公 / 小鸟壁纸</span></li>
         </ul>
       </div>
-      <div class="bcol">
-        <div class="bcol-head"><span class="bcol-name">2345 系</span><span class="bcol-count num">13 款</span></div>
-        <ul class="blist">
+      <div class="cov">
+        <h4><span>2345 系</span><em>13 款</em></h4>
+        <ul>
           <li><span>安全卫士</span></li>
           <li><span>加速浏览器 / 极速浏览器</span></li>
           <li><span>好压压缩</span></li>
           <li><span>看图王 / 王牌输入法</span></li>
           <li><span>软件管家 / 游戏大厅</span></li>
-          <li><span>影视大全</span><span class="new">新</span></li>
-          <li><span>天气王</span><span class="new">新</span></li>
-          <li><span>小说</span><span class="new">新</span></li>
-          <li><span>壁纸</span><span class="new">新</span></li>
-          <li><span>装机大师</span><span class="new">新</span></li>
+          <li><span>影视大全</span><i class="new">新</i></li>
+          <li><span>天气王</span><i class="new">新</i></li>
+          <li><span>小说</span><i class="new">新</i></li>
+          <li><span>壁纸</span><i class="new">新</i></li>
+          <li><span>装机大师</span><i class="new">新</i></li>
         </ul>
       </div>
-      <div class="bcol">
-        <div class="bcol-head"><span class="bcol-name">腾讯系</span><span class="bcol-count num">12 款</span></div>
-        <ul class="blist">
+      <div class="cov">
+        <h4><span>腾讯系</span><em>12 款</em></h4>
+        <ul>
           <li><span>QQ / TIM</span></li>
           <li><span>微信</span></li>
           <li><span>QQ 浏览器 / QQ 音乐</span></li>
           <li><span>腾讯视频 / 腾讯会议</span></li>
           <li><span>腾讯电脑管家</span></li>
-          <li><span>微信输入法</span><span class="new">新</span></li>
-          <li><span>腾讯微云</span><span class="new">新</span></li>
-          <li><span>QQ 影音</span><span class="new">新</span></li>
-          <li><span>QQ 拼音输入法</span><span class="new">新</span></li>
+          <li><span>微信输入法</span><i class="new">新</i></li>
+          <li><span>腾讯微云</span><i class="new">新</i></li>
+          <li><span>QQ 影音</span><i class="new">新</i></li>
+          <li><span>QQ 拼音输入法</span><i class="new">新</i></li>
         </ul>
       </div>
-      <div class="bcol">
-        <div class="bcol-head"><span class="bcol-name">金山系</span><span class="bcol-count num">6 款</span></div>
-        <ul class="blist">
+      <div class="cov">
+        <h4><span>金山系</span><em>6 款</em></h4>
+        <ul>
           <li><span>WPS Office</span></li>
           <li><span>金山毒霸</span></li>
           <li><span>猎豹浏览器</span></li>
           <li><span>金山打字通</span></li>
-          <li><span>驱动精灵</span><span class="new">新</span></li>
-          <li><span>金山词霸</span><span class="new">新</span></li>
+          <li><span>驱动精灵</span><i class="new">新</i></li>
+          <li><span>金山词霸</span><i class="new">新</i></li>
         </ul>
       </div>
     </div>
-    <p style="font-size:12.5px;color:var(--ink-3);margin-top:12px">当前安装包已内置上述应用识别规则；在线规则库会继续同步，以后补充新品不必等待完整客户端发版。</p>
+    <p class="cov-foot">另有鲁大师、装机大师、快压三款单件，合计 56 款。当前安装包已内置上述识别规则；在线规则库继续同步，补新品不必等完整客户端发版。</p>
   </div>
 </section>
 
-<section class="alt" id="download">
+<section class="sec tint" id="download">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">DOWNLOAD</div>
+        <p class="kicker">DOWNLOAD</p>
         <h2>选版本、选包型、选链路</h2>
       </div>
-      <p class="sec-desc">14 个带安装包的版本都在这里。默认给最新版：在线安装包会自动补装 .NET 8；没网或装到内网机器，就选离线完整包；只想解压即用，选 ZIP。</p>
+      <p class="sec-sub">默认给最新版。在线安装包会自动补装 .NET 8；没网或装到内网机器，选离线完整包；只想解压即用，选免安装 ZIP；要去别人电脑上跑命令和计划任务，拿便携包。</p>
     </div>
 
-    <div class="dl">
-      <div class="dl-row">
+    <div class="dlx">
+      <div class="dlx-row">
         <label for="dlVer">版本</label>
-        <div class="dl-pick">
-          <select id="dlVer" class="dl-select" aria-label="选择版本"></select>
-          <span class="dl-meta" id="dlVerMeta"></span>
+        <div class="dlx-pick">
+          <select id="dlVer" class="dlx-select" aria-label="选择版本"></select>
+          <span class="dlx-meta" id="dlVerMeta"></span>
         </div>
       </div>
-
-      <div class="dl-row">
-        <label>文件</label>
-        <div class="chips" id="dlFiles" role="group" aria-label="选择文件类型"></div>
+      <div class="dlx-row">
+        <label>包型</label>
+        <div class="segs" id="dlFiles" role="group" aria-label="选择包型"></div>
       </div>
-
-      <div class="dl-row">
+      <div class="dlx-row">
         <label>下载链路</label>
-        <div class="mirrors" id="dlMirrors" role="group" aria-label="选择下载链路"></div>
+        <div class="mirrors2" id="dlMirrors" role="group" aria-label="选择下载链路"></div>
       </div>
-
-      <div class="dl-actions">
+      <div class="dlx-actions">
         <a id="dlGo" class="btn btn-primary btn-lg" href="#" rel="noopener">开始下载</a>
         <button id="dlTest" class="btn btn-lg" type="button">测速选节点</button>
-        <a class="btn btn-lg" href="https://wwbsq.lanzouq.com/b01i61fcvg" target="_blank" rel="noopener">去蓝奏云（提取码 1234）</a>
+        <a class="btn btn-lg btn-line" href="https://wwbsq.lanzouq.com/b01i61fcvg" target="_blank" rel="noopener">蓝奏云（提取码 1234）</a>
       </div>
-
-      <div class="dl-hint" id="dlHint">
-        测速只测「首字节延迟」，用 4 次 HEAD 请求取最快值——它反映节点响应快慢，不等于实际下载速度（GitHub 会把文件重定向到对象存储，浏览器跨域拿不到真实带宽）。<br />
-        加速节点由第三方公益服务提供、随时可能失效；下载异常就切回 GitHub 直连或蓝奏云。
+      <p class="dlx-url" id="dlUrl"></p>
+      <div class="dlx-note" id="dlHint">
+        测速只测「首字节延迟」，用 2 次 HEAD 请求取最快值——它反映节点响应快慢，不等于实际下载速度（GitHub 会重定向到对象存储，浏览器跨域拿不到真实带宽）。<br>
+        加速节点由第三方公益服务提供、随时可能失效；下载异常就切回 GitHub 直连或蓝奏云。校验值见各版本附带的 <code>SHA256SUMS.txt</code>，1.4.1 及更早未附。
       </div>
-      <div class="dl-url" id="dlUrl"></div>
     </div>
 
-    <p style="font-size:12.5px;color:var(--ink-3);margin-top:14px">1.3.3 / 1.3.0 等早期标签只打了 tag、没附二进制文件，需要旧版源码请到仓库 Tags 页查看。校验值见各版本附带的 <span class="num">SHA256SUMS.txt</span>（1.4.1 及更早未附）。</p>
+    <p class="cov-foot">1.3.3 / 1.3.0 等早期标签只打了 tag、没附二进制文件，需要旧版源码请到仓库 Tags 页。每个版本的改动都记在<a href="changelog.html">更新日志</a>里。</p>
   </div>
 </section>
 
-<section id="pro">
+<section class="sec" id="free">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">FREE FOREVER</div>
+        <p class="kicker">FREE FOREVER</p>
         <h2>功能不再分档，永久免费</h2>
       </div>
-      <p class="sec-desc">深度扫描、对比报告、防写回和机房批量全部开放，不做订阅、不售激活码、不按机器台数收费。打赏完全自愿，不打赏也不影响任何功能。</p>
+      <p class="sec-sub">深度扫描、对比报告、防写回、命令行与机房批量全部开放，不做订阅、不售激活码、不按机器台数收费。打赏完全自愿，不打赏也不影响任何功能。</p>
     </div>
-    <div class="price">
+
+    <div class="freeband">
       <div class="plan hot">
         <span class="plan-badge">永久免费</span>
         <div class="plan-name">全部功能</div>
         <div class="plan-price"><b>¥0</b><span>无台数限制</span></div>
-        <div class="plan-seat">深度扫描、HTML 报告、防写回、批量模式全部直接可用</div>
+        <div class="plan-seat">GUI、命令行、便携版、局域网批量全在里面，装完直接就是完整版。</div>
       </div>
       <div class="plan">
         <div class="plan-name">自愿支持</div>
         <div class="plan-price"><b>打赏</b><span>不影响功能</span></div>
-        <div class="plan-seat">觉得有用再支持；未成年人请理性，几块钱的心意也足够</div>
+        <div class="plan-seat">觉得有用再支持；未成年人不提倡大额，几块钱的心意也足够。</div>
       </div>
     </div>
-    <div style="margin-top:22px">
-      <table class="table">
-        <thead>
-          <tr><th style="width:42%">能力</th><th style="width:22%">当前版本</th><th>说明</th></tr>
-        </thead>
+
+    <div class="table-wrap" style="margin-top:26px">
+      <table>
+        <thead><tr><th style="width:44%">能力</th><th style="width:18%">当前版本</th><th>说明</th></tr></thead>
         <tbody>
-          <tr><td>360 / 2345 / 腾讯 / 金山 四系清理</td><td class="yes">✓ 免费</td><td class="col-pro">全量清扫</td></tr>
-          <tr><td>隔离备份 · 7 天一键还原</td><td class="yes">✓ 免费</td><td class="col-pro">误删可恢复</td></tr>
-          <tr><td>卸载前后四张快照对比</td><td class="yes">✓ 免费</td><td class="col-pro">CSV / HTML 导出</td></tr>
-          <tr><td>卸载后 24h 防写回监控</td><td class="yes">✓ 免费</td><td class="col-pro">监控、提示与留痕</td></tr>
-          <tr><td>机房 / 装机批量（配置·静默·汇总）</td><td class="yes">✓ 免费</td><td class="col-pro">支持静默参数与汇总报告</td></tr>
-          <tr><td>规则库在线更新</td><td class="yes">✓ 免费</td><td class="col-pro">持续补充新软件特征</td></tr>
-          <tr><td>激活码、体验卡与台数授权</td><td class="yes">不需要</td><td class="col-pro">安装后直接使用全部功能</td></tr>
+          <tr><td>四系清理与残留识别</td><td>✓ 免费</td><td>53 款内置 + 3 款单件，全量清扫</td></tr>
+          <tr><td>隔离备份 · 7 天一键还原</td><td>✓ 免费</td><td>误删可恢复</td></tr>
+          <tr><td>卸载前后四张快照对比</td><td>✓ 免费</td><td>CSV / HTML 导出</td></tr>
+          <tr><td>24h 防写回监控</td><td>✓ 免费</td><td>监控、提示与留痕</td></tr>
+          <tr><td>命令行 rc · 13 条命令</td><td>✓ 免费</td><td>计划 JSON、CSV 汇总</td></tr>
+          <tr><td>U 盘便携 · 局域网批量</td><td>✓ 免费</td><td>目标机不装 .NET</td></tr>
+          <tr><td>规则库在线更新</td><td>✓ 免费</td><td>持续补充新软件特征</td></tr>
+          <tr><td>激活码、体验卡与台数授权</td><td>不需要</td><td>安装后直接使用全部功能</td></tr>
         </tbody>
       </table>
-      <p style="font-size:12.5px;color:var(--ink-3);margin-top:10px">隔离备份、报告、防写回和批量模式都不设付费门槛。删错了能还原，才敢让你放心点下去。</p>
     </div>
 
-    <div class="support" style="margin-top:34px">
+    <div class="support" style="margin-top:36px">
       <div>
         <div class="qr">
-          <img src="free-support-20261218.png" alt="残留清理者免费支持页与打赏入口" width="1120" height="791" decoding="async" loading="lazy" />
+          <img src="free-support-20261218.png" width="1120" height="791" alt="残留清理者客户端「支持作者」页与打赏入口" loading="lazy" decoding="async">
         </div>
         <div class="qr-cap">客户端「支持作者」页 · 打赏自愿</div>
       </div>
       <div class="support-copy">
-        <h3>打赏与支持</h3>
-        <p>如果软件帮到你，可以在客户端「支持作者」页自愿打赏（微信支付），备注昵称可在评价专区显示贡献者勋章。也可以加微信反馈问题或交流批量清理方案。</p>
-        <div class="kv"><b>微信</b><span class="num">15349221839</span></div>
+        <h3>打赏与反馈</h3>
+        <p>如果软件帮到你，可以在客户端「支持作者」页自愿打赏（微信支付），备注昵称可在评价专区显示贡献者勋章。也可以加微信反馈问题，或聊批量清理方案。</p>
+        <div class="kv"><b>微信</b><span>15349221839</span></div>
         <div class="kv"><b>技术帮助</b><span>同一个号，报错截图 + 版本号发过来</span></div>
         <div class="warn">未成年人不提倡大额打赏，几块钱的心意就够了。</div>
-        <p>所有打赏全部用于深耕卸载引擎、扩充特征库与云服务运维，不用于个人生活开支。</p>
+        <p style="margin-top:12px">打赏全部用于深耕卸载引擎、扩充特征库与云服务运维，不用于个人生活开支。</p>
         <p>也可以用《三角洲行动》官方赠礼系统，给干员 ID「关子肥」送点小礼物，同样算支持。</p>
         <p style="color:var(--ink-3);font-size:12.5px">留言、反馈、打赏或帮忙传播，都会记一次「一级贡献者」，发言时名字自带金色发光特效。</p>
       </div>
@@ -693,113 +587,135 @@
   </div>
 </section>
 
-<section id="faq">
+<section class="sec tint" id="faq">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">FAQ</div>
+        <p class="kicker">FAQ</p>
         <h2>几个免不了会被问的问题</h2>
       </div>
+      <p class="sec-sub">还有没答上的，去<a href="docs.html">文档专区</a>搜一下，或者直接把报错截图发微信。</p>
     </div>
-    <div class="faq">
-      <div class="faq-item">
-        <div class="faq-q"><span>会不会误删我自己的文件？</span><span class="faq-sign">+</span></div>
-        <div class="faq-a">所有删除都先列清单让你勾，默认只勾空目录；删除前整包进隔离区，7 天内可还原。产品名匹配按规则走，不会拿「360」三个字去横扫全盘。</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q"><span>为什么装完要 .NET 8？</span><span class="faq-sign">+</span></div>
-        <div class="faq-a">界面用 Avalonia 12，运行时独立发布体积太大，所以做成了框架依赖包。在线安装包发现缺 .NET 8 会自动下载并静默安装；完全离线的机器直接选 39 MB 的「离线完整包」，运行时已经内置。</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q"><span>能清聊天记录吗？</span><span class="faq-sign">+</span></div>
-        <div class="faq-a">能识别到微信、QQ 的数据目录，但默认不勾。清聊天记录属于用户数据，需要你自己明确勾选才会动。</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q"><span>装机能批量用吗？</span><span class="faq-sign">+</span></div>
-        <div class="faq-a">可以。在一台机器上调好清理项并存成配置文件，U 盘带过去，命令行加 <span class="num">--silent</span> 就能无人值守跑完，最后生成汇总报告。</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q"><span>源码公开吗？</span><span class="faq-sign">+</span></div>
-        <div class="faq-a">清理引擎、规则库、CLI 与发布包在 GitHub 提供；账号、评价、管理员和云端配置接口不公开，只发布打包好的程序。</div>
-      </div>
+    <div class="faq2">
+      <details open>
+        <summary>会不会误删我自己的文件？</summary>
+        <div class="ans"><p>所有删除都先列清单让你勾，默认只勾空目录；删除前整包进隔离区，7 天内可还原。产品名按规则匹配，不会拿「360」三个字去横扫全盘。</p></div>
+      </details>
+      <details>
+        <summary>为什么图形界面装完要 .NET 8？</summary>
+        <div class="ans"><p>界面用 Avalonia 12，运行时独立发布会把体积撑大，所以 GUI 做成框架依赖包。在线安装包发现缺 .NET 8 会自动下载并静默安装；完全离线的机器选内嵌运行时的完整包。</p><p>便携版 <code>rc.exe</code> 是自包含单文件，目标机不装 .NET 也能跑。</p></div>
+      </details>
+      <details>
+        <summary>命令行会不会一敲就删？</summary>
+        <div class="ans"><p>不会。<code>rc clean</code> 默认只预览；要走计划，每个写步骤得写 <code>"confirm": true</code>，命令行再加 <code>--confirm</code>，两道闸齐了才动手。缺一道就只跑只读步骤，写操作只回 <code>would</code>。</p></div>
+      </details>
+      <details>
+        <summary>U 盘版要不要装东西、要不要管理员？</summary>
+        <div class="ans"><p>不用装，也不写注册表。解压到 U 盘，<code>开始.cmd</code> 会把 <code>RC_DATA</code> 指到 <code>%~dp0data</code>，日志报告全在 U 盘里。要动系统目录、服务、计划任务时仍会要求提权，这一步绕不过。</p></div>
+      </details>
+      <details>
+        <summary>局域网批量怎么用，安全吗？</summary>
+        <div class="ans"><p>被控机跑 <code>rc agent --port=8737 --token=...</code>，主控机 <code>rc discover</code> 找机器、<code>rc probe</code> 巡检、<code>rc push</code> 下发。接收端是明文 HTTP，只适合内网或可信网段；跨公网请套隧道或反代，并把令牌换成长随机串。写操作同样受 <code>allowWrite</code> 与两道闸约束。</p></div>
+      </details>
+      <details>
+        <summary>装机能批量用吗？十年前的机器跑得动吗？</summary>
+        <div class="ans"><p>能。在一台机器上调好清理项，存成计划 JSON，U 盘带过去，<code>rc plan run --confirm</code> 无人值守跑完，最后生成汇总报告。扫描是只读遍历，老机器慢一点但不会拖垮系统。</p></div>
+      </details>
+      <details>
+        <summary>能清聊天记录吗？</summary>
+        <div class="ans"><p>能识别到微信、QQ 的数据目录，但默认不勾。聊天记录属于用户数据，要你自己明确勾选才会动；命令行里对应 <code>--allow-user-data</code>，不给就不碰。</p></div>
+      </details>
+      <details>
+        <summary>源码公开吗？</summary>
+        <div class="ans"><p>清理引擎、规则库、CLI 与发布包在 <a href="https://github.com/a13zhy/ResidualCleaner">GitHub</a> 提供，许可证为 MIT。账号、评价、管理员和云端配置接口不公开，只发布打包好的程序。</p></div>
+      </details>
+      <details>
+        <summary>为什么要做这个？</summary>
+        <div class="ans"><p>帮人修电脑，一台一台手动翻注册表和 AppData 翻到烦，就写成了工具。规则是一条条加出来的，难免有漏，遇到了提一声，比你自己删更安全。</p></div>
+      </details>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap foot">
-    <div>
-      <b>残留清理者 1.6.0.270101.1</b> · 2027-01-01 发布<br />
-      微信 15349221839 · 评价专区、反馈与自愿打赏入口在客户端内查看
+<footer class="site-foot">
+  <div class="fgrid">
+    <div class="fbrand">
+      <b>残留清理者 ResidualCleaner</b>
+      <p>Windows 卸载残留清理工具。四系 53 款内置识别，隔离区 7 天还原，命令行与局域网批量免费开放。引擎开源，界面闭源。</p>
+      <p>当前版本 1.6.0.270101.1 · 2027-01-01 发布</p>
     </div>
-    <div class="foot-links">
-      <a href="https://github.com/a13zhy/ResidualCleaner/releases/latest">GitHub 下载</a>
-      <a href="https://wwbsq.lanzouq.com/b01i61fcvg" target="_blank" rel="noopener">蓝奏云下载</a>
-      <a href="https://github.com/a13zhy/ResidualCleaner">GitHub</a>
-      <a href="https://github.com/a13zhy/ResidualCleaner/blob/main/RELEASE_NOTES.md">更新日志</a>
-      <a href="#pro">打赏与支持</a>
+    <div class="fcol">
+      <h5>产品</h5>
+      <a href="#leaves">清除范围</a>
+      <a href="#cli">命令行 / 便携 / 局域网</a>
+      <a href="#brands">覆盖清单</a>
+      <a href="#download">下载</a>
+      <a href="changelog.html">更新日志</a>
+    </div>
+    <div class="fcol">
+      <h5>文档</h5>
+      <a href="docs.html">文档目录</a>
+      <a href="doc-basics.html">安装与包型选择</a>
+      <a href="doc-cli.html">命令行 rc</a>
+      <a href="doc-quarantine.html">隔离区与还原</a>
+      <a href="doc-troubleshoot.html">疑难排查</a>
+    </div>
+    <div class="fcol">
+      <h5>其他</h5>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner/releases/latest" target="_blank" rel="noopener">Releases</a>
+      <a href="https://wwbsq.lanzouq.com/b01i61fcvg" target="_blank" rel="noopener">蓝奏云（1234）</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="#faq">常见问题</a>
+    </div>
+  </div>
+  <div class="fbottom">
+    <div class="in">
+      <span>微信 15349221839 · 评价专区与反馈入口在客户端内</span>
+      <span>© 2026–2027 zzsaa · 永久免费</span>
     </div>
   </div>
 </footer>
-
-<script>
-  const items = document.querySelectorAll('.faq-item');
-  items.forEach(function (item) {
-    const q = item.querySelector('.faq-q');
-    q.addEventListener('click', function () {
-      const open = item.classList.contains('open');
-      items.forEach(function (i) {
-        i.classList.remove('open');
-        const s = i.querySelector('.faq-sign');
-        if (s) s.textContent = '+';
-      });
-      if (!open) {
-        item.classList.add('open');
-        const s = item.querySelector('.faq-sign');
-        if (s) s.textContent = '−';
-      }
-    });
-  });
-</script>
 
 <script>
 (function () {
   var BASE = 'https://github.com/a13zhy/ResidualCleaner/releases/download/';
 
   var RELS = [
-    { v: 'v1.6.0.270101.1',    d: '2027-01-01', zip: 12616894, setup: 12640768, full: 41092096, sum: 447,    note: '最新版' },
-          { v: 'v1.5.0.261226.1',    d: '2026-12-26', zip: 12603804, setup: 12627456, full: 41078784, sum: 332,    note: '' },
-    { v: 'v1.5.0.261225.3',    d: '2026-12-25', zip: 12604397, setup: 12628480, full: 41079296, sum: 362,    note: '' },
-    { v: 'v1.4.9.261224.1',    d: '2026-12-24', zip: 12596396, setup: 12620288, full: 41071616, sum: 1778,   note: '' },
-    { v: 'v1.4.8.261220.1',    d: '2026-12-20', zip: 12594872, setup: 12618752, full: 41070080, sum: 1446,   note: '' },
-    { v: 'v1.4.7.261219.1',    d: '2026-12-19', zip: 12198338, setup: 12222464, full: 40673280, sum: 1114, note: '' },
-    { v: 'v1.4.7.261218.1',    d: '2026-12-18', zip: 12538072, setup: 12561920, full: 41013248, sum: 782,  note: '' },
-    { v: 'v1.4.6.261217.1',    d: '2026-12-17', zip: 12538244, setup: 12556800, full: 0,        sum: 668,  note: '' },
-    { v: 'v1.4.5.261214.12',   d: '2026-12-15', zip: 12554015, setup: 12572160, full: 0,        sum: 232,  note: '' },
-    { v: 'v1.4.5.261214.11',   d: '2026-12-14', zip: 12553727, setup: 12571648, full: 0,        sum: 232,  note: '' },
-    { v: 'v1.4.5.261214',      d: '2026-12-14', zip: 12553063, setup: 12571136, full: 0,        sum: 226,  note: '' },
-    { v: 'v1.4.4.261214',      d: '2026-12-14', zip: 12186469, setup: 12204544, full: 0,        sum: 226,  note: '' },
-    { v: 'v1.4.3.261214',      d: '2026-12-13', zip: 12537281, setup: 12555264, full: 0,        sum: 226,  note: '' },
-    { v: 'v1.4.2.261213',      d: '2026-12-13', zip: 12152700, setup: 12170752, full: 0,        sum: 226,  note: '' },
-    { v: 'v1.4.1.261213',      d: '2026-12-13', zip: 12505538, setup: 12523520, full: 0,        sum: 0,    note: '归档' },
-    { v: 'v1.4.0.261212',      d: '2026-12-12', zip: 12505076, setup: 12545024, full: 0,        sum: 0,    note: '归档' },
-    { v: 'v1.3.12.261212',     d: '2026-12-18', zip: 11940798, setup: 11980800, full: 0,        sum: 0,    note: '归档' },
-    { v: 'v1.3.11.261212',     d: '2026-12-12', zip: 11940830, setup: 11980800, full: 0,        sum: 0,    note: '归档' },
-    { v: 'v1.3.9.261211',      d: '2026-12-18', zip: 11914766, setup: 11954688, full: 0,        sum: 0,    note: '归档' }
+    { v: 'v1.6.0.270101.1',  d: '2027-01-01', zip: 12616894, setup: 12640768, full: 41092096, port: 30031493, sum: 438, note: '最新版' },
+    { v: 'v1.5.0.261226.1',  d: '2026-12-26', zip: 12603804, setup: 12627456, full: 41078784, port: 0, sum: 332, note: '' },
+    { v: 'v1.5.0.261225.3',  d: '2026-12-25', zip: 12604397, setup: 12628480, full: 41079296, port: 0, sum: 362, note: '' },
+    { v: 'v1.4.9.261224.1',  d: '2026-12-24', zip: 12596396, setup: 12620288, full: 41071616, port: 0, sum: 1778, note: '' },
+    { v: 'v1.4.8.261220.1',  d: '2026-12-20', zip: 12594872, setup: 12618752, full: 41070080, port: 0, sum: 1446, note: '' },
+    { v: 'v1.4.7.261219.1',  d: '2026-12-19', zip: 12198338, setup: 12222464, full: 40673280, port: 0, sum: 1114, note: '' },
+    { v: 'v1.4.7.261218.1',  d: '2026-12-18', zip: 12538072, setup: 12561920, full: 41013248, port: 0, sum: 782, note: '' },
+    { v: 'v1.4.6.261217.1',  d: '2026-12-17', zip: 12538244, setup: 12556800, full: 0, port: 0, sum: 668, note: '' },
+    { v: 'v1.4.5.261214.12', d: '2026-12-15', zip: 12554015, setup: 12572160, full: 0, port: 0, sum: 232, note: '' },
+    { v: 'v1.4.5.261214.11', d: '2026-12-14', zip: 12553727, setup: 12571648, full: 0, port: 0, sum: 232, note: '' },
+    { v: 'v1.4.5.261214',    d: '2026-12-14', zip: 12553063, setup: 12571136, full: 0, port: 0, sum: 226, note: '' },
+    { v: 'v1.4.4.261214',    d: '2026-12-14', zip: 12186469, setup: 12204544, full: 0, port: 0, sum: 226, note: '' },
+    { v: 'v1.4.3.261214',    d: '2026-12-13', zip: 12537281, setup: 12555264, full: 0, port: 0, sum: 226, note: '' },
+    { v: 'v1.4.2.261213',    d: '2026-12-13', zip: 12152700, setup: 12170752, full: 0, port: 0, sum: 226, note: '' },
+    { v: 'v1.4.1.261213',    d: '2026-12-13', zip: 12505538, setup: 12523520, full: 0, port: 0, sum: 0,   note: '归档' },
+    { v: 'v1.4.0.261212',    d: '2026-12-12', zip: 12505076, setup: 12545024, full: 0, port: 0, sum: 0,   note: '归档' },
+    { v: 'v1.3.12.261212',   d: '2026-12-18', zip: 11940798, setup: 11980800, full: 0, port: 0, sum: 0,   note: '归档' },
+    { v: 'v1.3.11.261212',   d: '2026-12-12', zip: 11940830, setup: 11980800, full: 0, port: 0, sum: 0,   note: '归档' },
+    { v: 'v1.3.9.261211',    d: '2026-12-18', zip: 11914766, setup: 11954688, full: 0, port: 0, sum: 0,   note: '归档' }
   ];
 
   var FILES = [
-    { id: 'setup', label: '在线安装包', ext: '-setup.exe',          hint: '自动补装 .NET 8' },
-    { id: 'full',  label: '离线完整包', ext: '-full-setup.exe',     hint: '内置 .NET 8' },
-    { id: 'zip',   label: '免安装 ZIP', ext: '-win64.zip',          hint: '解压即用' },
-    { id: 'sum',   label: '校验文件',   ext: null,                  hint: 'SHA256' }
+    { id: 'setup', label: '在线安装包', ext: '-setup.exe',      hint: '自动补装 .NET 8' },
+    { id: 'full',  label: '离线完整包', ext: '-full-setup.exe', hint: '内置 .NET 8' },
+    { id: 'zip',   label: '免安装 ZIP', ext: '-win64.zip',      hint: '解压即用' },
+    { id: 'port',  label: 'U 盘便携包', ext: null,              hint: '含 rc.exe' },
+    { id: 'sum',   label: '校验文件',   ext: null,              hint: 'SHA256' }
   ];
 
   var MIRRORS = [
-    { id: 'github',  name: 'GitHub 直连',      wrap: function (u) { return u; } },
-    { id: 'ghfast',  name: 'ghfast.top',       wrap: function (u) { return 'https://ghfast.top/' + u; } },
-    { id: 'ghproxy', name: 'gh-proxy.com',     wrap: function (u) { return 'https://gh-proxy.com/' + u; } },
-    { id: 'ghnet',   name: 'ghproxy.net',      wrap: function (u) { return 'https://ghproxy.net/' + u; } }
+    { id: 'github',  name: 'GitHub 直连',  wrap: function (u) { return u; } },
+    { id: 'ghfast',  name: 'ghfast.top',   wrap: function (u) { return 'https://ghfast.top/' + u; } },
+    { id: 'ghproxy', name: 'gh-proxy.com', wrap: function (u) { return 'https://gh-proxy.com/' + u; } },
+    { id: 'ghnet',   name: 'ghproxy.net',  wrap: function (u) { return 'https://ghproxy.net/' + u; } }
   ];
 
   var state = { ver: 0, file: 'setup', mirror: 'github', lat: {} };
@@ -812,14 +728,17 @@
   var $test = document.getElementById('dlTest');
   var $hint = document.getElementById('dlHint');
   var $url = document.getElementById('dlUrl');
+  if (!$ver) return;
 
   function mb(n) {
     if (!n) return '';
+    if (n < 1024) return n + ' B';
     return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
   }
 
   function assetName(rel, fileId) {
     if (fileId === 'sum') return rel.sum ? 'SHA256SUMS.txt' : null;
+    if (fileId === 'port') return rel.port ? 'ResidualCleaner-portable-' + rel.v.replace(/^v/, '') + '.zip' : null;
     var f = FILES.filter(function (x) { return x.id === fileId; })[0];
     return rel[fileId] ? 'ResidualCleaner-' + rel.v + f.ext : null;
   }
@@ -837,6 +756,12 @@
     return m.wrap(raw);
   }
 
+  function sizeOf(rel, id) {
+    if (id === 'sum') return rel.sum;
+    if (id === 'port') return rel.port;
+    return rel[id];
+  }
+
   function renderVersions() {
     $ver.innerHTML = RELS.map(function (r, i) {
       var label = r.v.replace(/^v/, '') + '  ·  ' + r.d + (r.note ? '  ·  ' + r.note : '');
@@ -846,24 +771,23 @@
 
   function renderFiles() {
     var rel = currentRel();
-    $files.innerHTML = FILES.map(function (f) {
-      var size = f.id === 'sum' ? rel.sum : rel[f.id];
-      var dis = size ? '' : ' disabled';
+    var avail = FILES.filter(function (f) { return sizeOf(rel, f.id); });
+    $files.innerHTML = avail.map(function (f) {
+      var size = sizeOf(rel, f.id);
       var pressed = (f.id === state.file) ? 'true' : 'false';
-      return '<button type="button" class="chip" data-file="' + f.id + '" aria-pressed="' + pressed + '"' + dis + '>' +
+      return '<button type="button" class="seg" data-file="' + f.id + '" aria-pressed="' + pressed + '">' +
         '<span>' + f.label + '</span>' +
-        '<small>' + (size ? mb(size) : '无') + '</small>' +
+        '<small>' + mb(size) + '</small>' +
         '</button>';
     }).join('');
 
-    var idx = FILES.filter(function (x) { return x.id === state.file; })[0];
-    var size = idx && (state.file === 'sum' ? rel.sum : rel[state.file]);
-    if (!size) {
+    if (!sizeOf(rel, state.file)) {
       state.file = rel.setup ? 'setup' : (rel.zip ? 'zip' : 'sum');
       renderFiles();
       return;
     }
-    $verMeta.textContent = rel.d + ' 发布' + (rel.sum ? ' · 附校验文件' : ' · 未附校验文件');
+    $verMeta.textContent = rel.d + ' 发布' + (rel.sum ? ' · 附校验文件' : ' · 未附校验文件') +
+      (rel.port ? ' · 含便携包' : '');
   }
 
   function renderMirrors() {
@@ -883,7 +807,7 @@
       }
       var rec = (m.id === recommended) ? '<span class="rec">推荐</span>' : '';
       var pressed = (m.id === state.mirror) ? 'true' : 'false';
-      return '<button type="button" class="mirror" data-mirror="' + m.id + '" aria-pressed="' + pressed + '">' +
+      return '<button type="button" class="mirror2" data-mirror="' + m.id + '" aria-pressed="' + pressed + '">' +
         '<span>' + m.name + '</span><span class="' + cls + '">' + txt + rec + '</span></button>';
     }).join('');
 
@@ -950,7 +874,7 @@
       var ok = Object.keys(state.lat).filter(function (k) { return state.lat[k] >= 0; }).length;
       $hint.innerHTML = ok
         ? '本次测到 ' + ok + ' 条可用链路，已自动选中延迟最低的一条。延迟只代表节点响应速度；文件实际速度受带宽、时段和 GitHub 对象存储影响。'
-        : '四条链路都没反应：可能被网络策略拦掉了。请改用下面的蓝奏云，或在浏览器里直接打开 GitHub Releases 页。';
+        : '四条链路都没反应：可能被网络策略拦掉了。请改用蓝奏云，或在浏览器里直接打开 GitHub Releases 页。';
     });
   }
 
@@ -964,7 +888,7 @@
   });
 
   $files.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    var btn = e.target.closest ? e.target.closest('.seg') : null;
     if (!btn || btn.disabled) return;
     state.file = btn.getAttribute('data-file');
     state.lat = {};
@@ -975,7 +899,7 @@
   });
 
   $mirrors.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('.mirror') : null;
+    var btn = e.target.closest ? e.target.closest('.mirror2') : null;
     if (!btn) return;
     state.mirror = btn.getAttribute('data-mirror');
     renderMirrors();
@@ -997,9 +921,6 @@
   renderMirrors();
 })();
 </script>
-
+<script src="doc.js?v=5"></script>
 </body>
 </html>
-
-
-

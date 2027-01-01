@@ -1,0 +1,25 @@
+{
+  "name": "残留清理者 ResidualCleaner",
+  "short_name": "残留清理者",
+  "description": "Windows 卸载残留清理工具的官方站点：四系 53 款覆盖清单、隔离区 7 天还原、命令行与局域网批量、完整文档与更新日志。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#1f5fd0",
+  "categories": ["utilities", "productivity", "developer"],
+  "icons": [
+    { "src": "app-icon-64.png", "sizes": "64x64", "type": "image/png", "purpose": "any" },
+    { "src": "app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "下载", "url": "./index.html#download" },
+    { "name": "文档", "url": "./docs.html" },
+    { "name": "命令行", "url": "./doc-cli.html" },
+    { "name": "更新日志", "url": "./changelog.html" }
+  ]
+}

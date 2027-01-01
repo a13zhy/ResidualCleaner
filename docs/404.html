@@ -1,54 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>页面不存在 · 残留清理者</title>
-<meta name="robots" content="noindex,follow" />
-<link rel="icon" href="app-icon-64.png" />
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/ResidualCleaner/app-icon-64.png">
+<link rel="stylesheet" href="/ResidualCleaner/doc.css">
 <style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: #0f1115; color: #e6e9ef; padding: 32px;
-    font: 16px/1.7 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+  .nf{max-width:680px;margin:0 auto;padding:13vh 24px 70px;position:relative}
+  .nf .code{
+    font-family:var(--mono);font-size:clamp(72px,16vw,132px);line-height:1;font-weight:800;
+    letter-spacing:-.05em;color:transparent;
+    background:linear-gradient(120deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;
+    opacity:.85;
   }
-  .box { max-width: 620px; width: 100%; }
-  .code { font: 700 64px/1 ui-monospace, Consolas, monospace; color: #2f3646; letter-spacing: 2px; }
-  h1 { font-size: 24px; margin: 12px 0 10px; font-weight: 600; }
-  p { margin: 0 0 18px; color: #a6adbb; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  a {
-    display: inline-block; padding: 9px 16px; border-radius: 8px; text-decoration: none;
-    background: #1b2029; color: #d6dbe5; border: 1px solid #2a3140; font-size: 14px;
-    transition: background .18s, border-color .18s;
-  }
-  a:hover { background: #222836; border-color: #3a4356; }
-  a.main { background: #2f6df6; border-color: #2f6df6; color: #fff; }
-  a.main:hover { background: #3f7bff; }
-  .hint { margin-top: 26px; font-size: 13px; color: #6d7484; }
-  ul { margin: 0; padding-left: 20px; color: #a6adbb; font-size: 14px; }
-  li { margin: 4px 0; }
+  .nf h1{margin:10px 0 14px;font-size:26px;line-height:1.4;letter-spacing:-.02em}
+  .nf p{color:var(--ink-2);line-height:1.85;font-size:15px;margin:0 0 22px}
+  .nf .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 26px}
+  .nf .links a{border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--ink);font-size:14px}
+  .nf .links a:hover{border-color:var(--blue);text-decoration:none;background:var(--blue-soft);color:var(--blue)}
+  .nf .links a span{display:block;font-size:12px;color:var(--ink-3);margin-top:3px}
+  .nf .links a:hover span{color:var(--blue)}
+  @media (max-width:600px){.nf .links{grid-template-columns:1fr}}
 </style>
+<script>(function(){try{var t=localStorage.getItem('rc_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
-<div class="box">
+<div class="nf">
   <div class="code">404</div>
-  <h1>这个地址没有内容</h1>
-  <p>可能是版本页链接过期，或者地址拼错了一个字符。下面几个入口是常用的：</p>
-  <ul>
-    <li>最新版本与下载：Releases 页</li>
-    <li>使用说明与原理：文档专区 9 篇</li>
-    <li>手动清理手册：360 / 2345 / 腾讯金山 三篇</li>
-  </ul>
+  <h1>这页不在了，通常是链接少了后缀，或者旧地址改过名</h1>
+  <p>文档改版时换过几个文件名：旧的在线服务中心与功能应用页已经撤掉，其余页面都还在。从下面进，比翻历史记录快。</p>
   <div class="links">
-    <a class="main" href="./">回主页</a>
-    <a href="docs.html">文档专区</a>
-    <a href="guide-360.html">360 残留手册</a>
-    <a href="https://github.com/a13zhy/ResidualCleaner/releases" target="_blank" rel="noopener">下载最新版</a>
+    <a href="/ResidualCleaner/">首页：功能、覆盖清单与下载<span>选包型、选链路、测速</span></a>
+    <a href="/ResidualCleaner/docs.html">文档目录<span>十篇正篇 + 更新日志</span></a>
+    <a href="/ResidualCleaner/doc-cli.html">命令行 rc<span>13 条命令、计划 JSON、局域网批量</span></a>
+    <a href="/ResidualCleaner/changelog.html">更新日志<span>每个版本改了什么</span></a>
   </div>
-  <div class="hint">残留清理者 ResidualCleaner · 永久免费，引擎开源</div>
+  <p style="font-size:12.5px;color:var(--ink-3)">找不到想要的东西，加微信 15349221839 说一声，或者直接去 GitHub 提 Issue。</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="/ResidualCleaner/">回首页</a>
+    <a class="btn btn-line" href="https://github.com/a13zhy/ResidualCleaner/issues" target="_blank" rel="noopener">提 Issue</a>
+  </div>
 </div>
 </body>
 </html>

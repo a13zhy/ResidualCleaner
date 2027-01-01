@@ -3,104 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>快捷搜索与更多功能 · 残留清理者文档</title>
-<meta name="description" content="残留清理者的快捷搜索：Ctrl+K 随时唤出，输入软件名、残留类型或功能名，直接跳到对应栏目或工具；一张本地静态表，不联网也能用。附 16 条内置条目、匹配规则、与更多功能四张卡的分工，以及可复制的自测命令。">
+<title>快捷搜索：在自己的电脑里找文件 · 残留清理者文档</title>
+<meta name="description" content="残留清理者 1.6.0 的快捷搜索独立窗口：Ctrl + K 唤出，左侧按后缀分类，右侧看大小与修改时间，双击打开文件、右键打开所在目录；索引与搜索都在本地，不外发文件名。">
 <link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-search.html">
-<link rel="stylesheet" href="doc.css">
-<style>
-/* 本页专用：搜索框逐字输入的纯 CSS 演示，不依赖脚本 */
-.qsdemo{position:relative;margin:22px 0 26px;padding:26px 26px 30px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fbfcfe,#f6f8fb);overflow:hidden}
-.qsdemo .qs-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-bottom:14px}
-.qsdemo .qs-title{font-weight:600;color:var(--ink);font-size:15px}
-.qsdemo .qs-box{position:relative;height:42px;border:1px solid var(--line-2);border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);overflow:hidden}
-.qsdemo .qs-box::before{content:"鲁大师";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink);white-space:nowrap}
-.qsdemo .qs-box::after{content:"";position:absolute;left:58px;top:50%;width:1px;height:18px;margin-top:-9px;background:var(--blue);animation:qscaret 1.1s steps(2,end) infinite}
-@keyframes qscaret{0%,49%{opacity:1}50%,100%{opacity:0}}
-.qsdemo .qs-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;animation:qsrow 7s ease infinite}
-.qsdemo .qs-row .nm{font-size:14px;color:var(--ink);font-weight:600}
-.qsdemo .qs-row .hint{font-size:12px;color:var(--ink-3)}
-@keyframes qsrow{0%,42%{box-shadow:0 0 0 0 rgba(31,95,208,0)}50%{box-shadow:0 0 0 3px rgba(31,95,208,.14)}100%{box-shadow:0 0 0 0 rgba(31,95,208,0)}}
-.qsdemo .qs-note{position:absolute;right:18px;bottom:12px;font-size:12px;color:var(--ink-3)}
-@media (prefers-reduced-motion: reduce){.qsdemo .qs-box::after{animation:none}.qsdemo .qs-row{animation:none}}
-</style>
+<link rel="stylesheet" href="doc.css?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5fd0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<style>html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}</style>
+<script>(function(){try{var t=localStorage.getItem('rc_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "@id": "https://a13zhy.github.io/ResidualCleaner/doc-search.html#article",
-  "headline": "快捷搜索与更多功能",
-  "name": "快捷搜索与更多功能 · 残留清理者文档",
-  "description": "残留清理者的快捷搜索：Ctrl+K 随时唤出，输入软件名、残留类型或功能名，直接跳到对应栏目或工具；一张本地静态表，不联网也能用。附 16 条内置条目、匹配规则、与更多功能四张卡的分工。",
+  "headline": "快捷搜索：在自己的电脑里找文件",
+  "name": "快捷搜索：在自己的电脑里找文件 · 残留清理者文档",
+  "description": "残留清理者 1.6.0 的快捷搜索独立窗口：Ctrl + K 唤出，左侧按后缀分类，右侧看大小与修改时间，双击打开文件、右键打开所在目录；索引与搜索都在本地。",
   "inLanguage": "zh-CN",
   "url": "https://a13zhy.github.io/ResidualCleaner/doc-search.html",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://a13zhy.github.io/ResidualCleaner/doc-search.html"
-  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://a13zhy.github.io/ResidualCleaner/doc-search.html" },
   "datePublished": "2026-12-26",
-  "dateModified": "2026-12-26",
-  "image": "https://a13zhy.github.io/ResidualCleaner/shots/search-151.png",
+  "dateModified": "2027-01-01",
+  "image": "https://a13zhy.github.io/ResidualCleaner/shot-qs.png",
   "articleSection": "功能",
-  "author": {
-    "name": "zzsaa",
-    "@type": "Person",
-    "url": "https://github.com/a13zhy"
-  },
-  "publisher": {
-    "name": "zzsaa",
-    "@type": "Person",
-    "url": "https://github.com/a13zhy"
-  },
-  "isPartOf": {
-    "@id": "https://a13zhy.github.io/ResidualCleaner/#website",
-    "name": "残留清理者 ResidualCleaner",
-    "@type": "WebSite"
-  },
-  "about": {
-    "operatingSystem": "Windows 10, Windows 11",
-    "applicationCategory": "SecurityApplication",
-    "name": "残留清理者 ResidualCleaner",
-    "@type": "SoftwareApplication"
-  }
+  "author": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+  "publisher": { "@type": "Person", "name": "zzsaa", "url": "https://github.com/a13zhy" },
+  "isPartOf": { "@type": "WebSite", "@id": "https://a13zhy.github.io/ResidualCleaner/#website", "name": "残留清理者 ResidualCleaner" },
+  "about": { "@type": "SoftwareApplication", "name": "残留清理者 ResidualCleaner", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication" }
 }
 </script>
-<meta property="og:locale" content="zh_CN" />
-<meta property="og:site_name" content="残留清理者" />
-<meta property="og:type" content="article" />
-<meta property="og:title" content="快捷搜索与更多功能 · 残留清理者文档" />
-<meta property="og:description" content="Ctrl+K 唤出，输入软件名或功能名直接跳过去；16 条内置条目、匹配规则与更多功能四张卡的分工。" />
-<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/doc-search.html" />
-<meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/shots/search-151.png" />
-<meta property="og:image:width" content="1124" />
-<meta property="og:image:height" content="759" />
-<meta property="og:image:alt" content="快捷搜索：输入鲁大师，匹配到 360 系栏目" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="快捷搜索与更多功能 · 残留清理者文档" />
-<meta name="twitter:description" content="Ctrl+K 唤出，输入软件名或功能名直接跳过去；16 条内置条目、匹配规则与更多功能四张卡的分工。" />
-<meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/shots/search-151.png" />
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="残留清理者">
+<meta property="og:type" content="article">
+<meta property="og:title" content="快捷搜索：在自己的电脑里找文件 · 残留清理者文档">
+<meta property="og:description" content="1.6.0 起快捷搜索是独立窗口：按后缀分类、按修改时间看、双击打开、右键开目录，索引全在本地。">
+<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/doc-search.html">
+<meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/shot-qs.png">
+<meta property="og:image:width" content="1015">
+<meta property="og:image:height" content="706">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="快捷搜索：在自己的电脑里找文件 · 残留清理者文档">
+<meta name="twitter:description" content="1.6.0 起快捷搜索是独立窗口：按后缀分类、按修改时间看、双击打开、右键开目录，索引全在本地。">
+<meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/shot-qs.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {
-      "item": "https://a13zhy.github.io/ResidualCleaner/",
-      "name": "残留清理者",
-      "@type": "ListItem",
-      "position": 1
-    },
-    {
-      "item": "https://a13zhy.github.io/ResidualCleaner/docs.html",
-      "name": "文档专区",
-      "@type": "ListItem",
-      "position": 2
-    },
-    {
-      "item": "https://a13zhy.github.io/ResidualCleaner/doc-search.html",
-      "name": "快捷搜索与更多功能",
-      "@type": "ListItem",
-      "position": 3
-    }
+    { "@type": "ListItem", "position": 1, "name": "残留清理者", "item": "https://a13zhy.github.io/ResidualCleaner/" },
+    { "@type": "ListItem", "position": 2, "name": "文档专区", "item": "https://a13zhy.github.io/ResidualCleaner/docs.html" },
+    { "@type": "ListItem", "position": 3, "name": "快捷搜索", "item": "https://a13zhy.github.io/ResidualCleaner/doc-search.html" }
   ]
 }
 </script>
@@ -115,6 +68,8 @@
       <a href="docs.html" aria-current="page">文档</a>
       <a href="guide-360.html">清理手册</a>
       <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+      <a href="changelog.html">更新日志</a>
+      <a class="nav-cta" href="index.html#download">下载</a>
     </nav>
   </div>
 </header>
@@ -122,12 +77,12 @@
 <section class="hero">
   <div class="hero-in">
     <p class="eyebrow">功能 · 第 7 篇</p>
-    <h1>快捷搜索与更多功能</h1>
-    <p class="lead">左侧十栏之外，还有一条更快的路：按住 <kbd>Ctrl</kbd>+<kbd>K</kbd> 输入你要找的东西，直接落点。这一篇讲它搜什么、怎么匹配、以及它和「更多功能」四张卡片怎么分工。</p>
+    <h1>快捷搜索：在自己的电脑里找文件</h1>
+    <p class="lead">1.6.0 把它从一点就散的浮层，换成了能单独开、单独关的窗口。左侧按后缀分类，右侧看大小和修改时间，双击打开，右键去目录。</p>
     <div class="hero-meta">
-      <span class="chip">唤出 <b>Ctrl + K</b></span>
-      <span class="chip">内置条目 <b>16 条</b></span>
-      <span class="chip">离线可用 <b>不联网</b></span>
+      <span class="chip"><b>Ctrl</b> + <b>K</b> 唤出</span>
+      <span class="chip">按<b>后缀</b>分类</span>
+      <span class="chip">索引进<b>本地</b></span>
     </div>
   </div>
 </section>
@@ -136,157 +91,132 @@
   <aside class="toc">
     <h4>本页目录</h4>
     <ul>
-      <li><a href="#what">它是干什么的</a></li>
-      <li><a href="#how">怎么用：三个动作</a></li>
-      <li><a href="#items">16 条内置条目</a></li>
-      <li><a href="#match">匹配规则</a></li>
-      <li><a href="#more">更多功能四张卡</a></li>
-      <li><a href="#why">为什么不做成联网搜索</a></li>
+      <li><a href="#what">它解决什么</a></li>
+      <li><a href="#open">打开与建索引</a></li>
+      <li><a href="#type">按后缀分类</a></li>
+      <li><a href="#time">按修改时间看</a></li>
+      <li><a href="#act">打开文件与目录</a></li>
+      <li><a href="#scope">索引范围与隐私</a></li>
+      <li><a href="#keys">快捷键</a></li>
+      <li><a href="#clean">和清理的关系</a></li>
       <li><a href="#faq">常见问题</a></li>
     </ul>
   </aside>
 
   <div class="prose">
 
-    <h2 id="what">它是干什么的</h2>
-    <p>清理一台机器时，真正花时间的不是点按钮，而是<b>找按钮</b>：隔离区在哪、右键残留怎么进、想清垃圾点哪。栏目一多，这个成本就显出来了。</p>
-    <p>快捷搜索把「栏目、工具、常用动作」编成一张本地表，输入几个字就跳过去。它的定位不是全局文件搜索，也不是规则库检索——它只回答一个问题：<b>你想干的那件事，在界面上的哪一格。</b></p>
     <div class="callout">
       <div class="ic">i</div>
       <div>
-        <b class="t">和站内信、评价区的关系</b>
-        <p>三者互不替代：搜索负责"找地方"，站内信负责"看消息"，评价区负责"说问题"。搜索里也有「站内信箱」这一条，就是用来跳到消息的。</p>
+        <b class="t">先分清两个搜索</b>
+        <p>这一页讲的是「找文件」——你电脑里的 docx、png、zip。要找功能入口、命令、路径写法，那是本站右上角的文档搜索，按 <span class="kbd-inline">/</span> 唤出。</p>
       </div>
     </div>
 
-    <h2 id="how">怎么用：三个动作</h2>
+    <h2 id="what">它解决什么</h2>
+    <p>清理残留时经常要顺手看一眼：这个目录里到底是什么文件、那个安装包还在不在、上次导出的报告放哪了。开资源管理器、等它加载、再一层层点进去，比清理本身还费时间。</p>
+    <p>快捷搜索就是把这步省掉：一个窗口、一个输入框，输入文件名的一部分，结果立刻出来，顺带告诉你它多大、什么时候改的。</p>
+
+    <h2 id="open">打开与建索引</h2>
+    <p>在任意栏目按 <span class="kbd-inline">Ctrl</span> + <span class="kbd-inline">K</span>，窗口就出来。它不是浮在主界面上的遮罩，可以拖到旁边、可以单独关掉，搜索时不影响你继续点主界面的东西。</p>
+    <p>第一次打开会先建索引，窗口里显示进度。建完之后结果都在本地，之后再搜不用等。</p>
+
+    <div class="shot-row">
+      <figure class="shot">
+        <img src="shot-qs.png" width="1015" height="706" alt="快捷搜索窗口默认状态，左侧是文件类型，中间是文件列表，右侧显示大小与修改时间" loading="lazy" decoding="async">
+        <figcaption>默认状态：左边是类型，中间是列表，右边写清大小与修改时间。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shot-qs-index.png" width="1015" height="706" alt="快捷搜索首次建立索引的进度提示" loading="lazy" decoding="async">
+        <figcaption>第一次打开先建索引，有进度可看。</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="type">按后缀分类</h2>
+    <p>左侧那一列是文件类型，按后缀归好类：文档、图片、压缩包、视频、音频、程序与其他。点一下就只看这一类，再在输入框里继续缩小范围。</p>
+    <p>找东西时不用先想「它在哪个文件夹」，只想「它是个什么文件」就够了。清理完想确认某个安装包删没删，点压缩包那一栏比全盘翻快得多。</p>
+
+    <figure class="shot">
+      <img src="shot-qs-png.png" width="1015" height="706" alt="快捷搜索按 png 后缀筛选后的结果列表" loading="lazy" decoding="async">
+      <figcaption>搜 png：左边类型收窄，右边只剩图片，大小和修改时间都在行尾。</figcaption>
+    </figure>
+
+    <h2 id="time">按修改时间看</h2>
+    <p>每条结果都带修改时间，列表按时间排。判断一个目录该不该清，看的往往不是名字而是「上次动它是什么时候」——三年没改过的驱动残留，和今天刚写回来的配置，处理方式完全不同。</p>
+    <p>配合<a href="doc-guard.html">防写回监护</a>一起用：昨天刚清完的路径，今天又冒出一批新文件，时间戳就是最直接的证据。</p>
+
+    <h2 id="act">打开文件与目录</h2>
     <div class="step">
       <span class="n">1</span>
-      <h3>在任意栏目按 Ctrl + K</h3>
-      <p>全局快捷键，不管当前停在哪一页都能唤出。也可以从「更多功能 → 快捷搜索 → 搜一下」进。</p>
+      <h3>双击一行 = 用默认程序打开</h3>
+      <p>和资源管理器里双击一样，该用什么开就用什么开。只打开，不动文件。</p>
     </div>
     <div class="step">
       <span class="n">2</span>
-      <h3>敲关键词，结果实时收窄</h3>
-      <p>每输入一个字都会重算一次，标题里给了匹配项数量，最多列 20 条。不会出现"按回车才出结果"的等待。</p>
+      <h3>右键 = 打开所在目录</h3>
+      <p>想看看它旁边还有什么、想把整个目录一起处理，走这一条。资源管理器会打开并选中该文件。</p>
     </div>
     <div class="step">
       <span class="n">3</span>
-      <h3>回车跳第一条，或直接点</h3>
-      <p><kbd>Enter</kbd> 执行当前第一条结果；鼠标点任意一条也行。<kbd>Esc</kbd> 或右上角「关闭」收起遮罩，不改动任何状态。</p>
+      <h3>找不到就换个词</h3>
+      <p>匹配的是文件名片段，不区分大小写。中文名、英文名、扩展名都能当关键词。</p>
     </div>
 
-    <div class="qsdemo">
-      <div class="qs-head"><span class="qs-title">快捷搜索 · 示意</span><span>匹配 1 项</span></div>
-      <div class="qs-box"></div>
-      <div class="qs-row"><span class="nm">360 / 全家桶</span><span class="hint">卸载 360 系列与残留</span></div>
-      <div class="qs-note">输入「鲁大师」→ 落到 360 系栏目</div>
-    </div>
-
-    <div class="shot-row single">
-      <figure class="shot">
-        <img src="shots/search-151.png" alt="快捷搜索遮罩：输入鲁大师，匹配 1 项，结果为 360 / 全家桶" loading="lazy" width="1124" height="759" decoding="async" />
-        <figcaption>实际界面（1.5.0.261226.1）。输入「鲁大师」后只剩一条：360 / 全家桶——因为鲁大师的残留规则挂在 360 系里。</figcaption>
-      </figure>
-    </div>
-
-    <h2 id="items">16 条内置条目</h2>
-    <p>表是静态的，跟着程序走，不发网络请求。下面是全部条目，按界面顺序：</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>条目</th><th>落到哪</th><th>关键词示例</th></tr></thead>
-        <tbody>
-          <tr><td>主页</td><td>主页栏目</td><td>主页、概览、数字</td></tr>
-          <tr><td>360 / 全家桶</td><td>360 系栏目</td><td>360、卫士、杀毒、鲁大师、驱动大师、压缩</td></tr>
-          <tr><td>2345 卸载</td><td>2345 系栏目</td><td>2345、好压、看图王、加速浏览器</td></tr>
-          <tr><td>腾讯 / 金山</td><td>腾讯与金山栏目</td><td>QQ、微信、WPS、毒霸、电脑管家</td></tr>
-          <tr><td>右键残留</td><td>右键菜单栏目</td><td>右键、菜单、失效项、推荐删除</td></tr>
-          <tr><td>隔离区</td><td>隔离区栏目</td><td>隔离、还原、恢复、7 天</td></tr>
-          <tr><td>评价专区</td><td>评价区栏目</td><td>评价、差评、反馈、回复</td></tr>
-          <tr><td>更多功能</td><td>更多功能栏目</td><td>工具、扩展</td></tr>
-          <tr><td>支持作者</td><td>赞助页</td><td>打赏、赞助、支持</td></tr>
-          <tr><td>设置</td><td>设置页</td><td>设置、皮肤、主题、开机</td></tr>
-          <tr><td>垃圾深度清理</td><td>更多功能内工具</td><td>垃圾、临时文件、缓存、回收站</td></tr>
-          <tr><td>被锁定的打开方式更改</td><td>更多功能内工具</td><td>打开方式、关联、文件类型</td></tr>
-          <tr><td>目录解除占用 / 超级提权</td><td>更多功能内工具</td><td>占用、拒绝访问、提权、删不掉</td></tr>
-          <tr><td>其他残留项扫描</td><td>更多功能内工具</td><td>孤儿、残留 exe、全盘扫描</td></tr>
-          <tr><td>站内信箱</td><td>站内信窗口</td><td>邮件、消息、信箱</td></tr>
-          <tr><td>检查更新</td><td>更新检查</td><td>更新、新版、升级</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>「关键词示例」不是固定清单——匹配是子串包含，上面列的只是常见说法。想确认某条到底在不在，直接在搜索框里敲它的名字。</p>
-
-    <h2 id="match">匹配规则</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>行为</th><th>规则</th></tr></thead>
-        <tbody>
-          <tr><td>输入</td><td>大小写不敏感的子串匹配，标题、说明、关键词三处都参与</td></tr>
-          <tr><td>空输入</td><td>列出全部 16 条，相当于一份功能目录</td></tr>
-          <tr><td>结果上限</td><td>最多 20 条，超出部分不再显示（当前表只有 16 条，实际不会触顶）</td></tr>
-          <tr><td>排序</td><td>按表内顺序，不按匹配度重排——位置稳定，手熟之后可以盲按</td></tr>
-          <tr><td>执行</td><td>切栏目、开工具、开信箱、触发检查更新，四种动作</td></tr>
-          <tr><td>关闭</td><td>Esc、关闭按钮，或执行任意一条后自动收起</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <h2 id="scope">索引范围与隐私</h2>
+    <p>索引和搜索都在本机完成：文件名、路径、大小、时间只存在你自己的索引里，不上传、不联网核对，断网照用。</p>
+    <p>搜哪些位置由你设置的搜索范围决定。范围越大，第一次建索引越久；只想找某个盘或某几个工作目录，就把范围收窄，索引更快、结果也更集中。</p>
     <div class="callout warn">
       <div class="ic">!</div>
       <div>
-        <b class="t">它不会替你删东西</b>
-        <p>搜索结果只是一次跳转。跳到栏目之后，扫描、勾选、确认，还是原来那套流程。搜索框里没有任何"一键清理"的暗门。</p>
+        <b class="t">它只读不写</b>
+        <p>快捷搜索不会删、不会移、不会改任何文件。要清理还是回主界面的清单里勾选——那里的每一步都有隔离区兜着，这里没有。</p>
       </div>
     </div>
 
-    <h2 id="more">更多功能四张卡</h2>
-    <p>搜索能跳过去的四个工具，本体都挂在「更多功能」下面。它们的说明可以复制到自己笔记里：</p>
-    <div class="codeblock">
-      <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>更多功能 · 四项工具</div>
-      <pre><code>垃圾深度清理          系统临时文件 / Windows 更新缓存 / 浏览器缓存 /
-                      回收站等可再生成垃圾，独立引擎扫描
-被锁定的打开方式更改  识别并修复被 360 / 2345 / 百度 / 腾讯劫持的
-                      文件关联，一键还原 Windows 默认打开方式
-目录解除占用 / 超级提权 结束占用进程 + 接管所有权并授予完全控制，
-                      专治 360 等根目录删不掉
-其他残留项扫描        全盘查找已卸载程序的残留 exe / 目录，
-                      也可以指定目录手动扫描</code></pre>
-    </div>
-    <div class="shot-row single">
-      <figure class="shot">
-        <img src="shots/more-151.png" alt="更多功能页：快捷搜索卡片在最上，下面是垃圾深度清理、打开方式、解除占用、其他残留项扫描" loading="lazy" width="1124" height="759" decoding="async" />
-        <figcaption>更多功能页（1.5.0.261226.1）。「快捷搜索」排在第一张；下面四张是原有工具，位置没有变动。</figcaption>
-      </figure>
+    <h2 id="keys">快捷键</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:34%">按键</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>Ctrl</code> + <code>K</code></td><td>在任意栏目唤出 / 收起快捷搜索</td></tr>
+          <tr><td><code>↑</code> / <code>↓</code></td><td>在结果里上下移动</td></tr>
+          <tr><td><code>Enter</code></td><td>打开当前选中的文件</td></tr>
+          <tr><td><code>Esc</code></td><td>关掉窗口</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <h2 id="why">为什么不做成联网搜索</h2>
-    <p>三个理由，都是取舍不是偷懒：</p>
-    <ul>
-      <li><b>断网也得能用。</b>清理工具最常见的场景就是"网络已经乱了，先把机器收拾干净"。搜索要是依赖云端，这时候正好失效。</li>
-      <li><b>条目极少，本地表就够。</b>16 条，二十几 KB 的内存开销，换来零延迟。为这点数据建接口，运维成本反而是负担。</li>
-      <li><b>可预期。</b>静态表意味着同样的输入永远给同样的结果。用户按熟了可以盲按方向键，不用每次重新读结果。</li>
-    </ul>
+    <h2 id="clean">和清理的关系</h2>
+    <p>两者是分开的：搜索负责「看清」，清理负责「动手」。这个分工是有意的——找文件是高频动作，不该每次都弹一个能删东西的界面出来。</p>
+    <p>真要清理，流程还是：主界面扫描 → 勾选条目 → 进隔离区 → 执行。搜索最多帮你确认「这个目录里还有东西」，删不删由你在清单里决定。</p>
 
     <h2 id="faq">常见问题</h2>
-    <h3>按 Ctrl + K 没反应？</h3>
-    <p>两种可能：焦点在输入框里（评价区正写着内容），或者遮罩已经开着。先在空白处点一下，再按一次。</p>
-
-    <h3>搜「鲁大师」为什么出来的是 360？</h3>
-    <p>因为鲁大师的卸载与残留规则归在 360 系里，跳过去之后在同一个页面里勾选。这是规则库的组织方式，不是写错。</p>
-
-    <h3>能搜规则库里的软件名吗？</h3>
-    <p>能搜到它所属的系。名录本身在 <a href="doc-paths.html">路径速查表</a> 与 <a href="doc-rules.html">规则库说明</a> 里，比在搜索框里试要快。</p>
-
-    <h3>搜索结果会记住上次输入吗？</h3>
-    <p>不会。每次唤出都是空输入、全量列表。这样不会出现"上次那半句话"造成的困惑。</p>
+    <div class="faq2" style="border-top:1px solid var(--line);margin-top:14px">
+      <details>
+        <summary>搜不到刚建的文件？</summary>
+        <div class="ans"><p>索引是建好那一刻的快照。刚新建的文件要么等索引刷新，要么在窗口里手动重建一次索引。</p></div>
+      </details>
+      <details>
+        <summary>第一次打开很慢，是不是卡了？</summary>
+        <div class="ans"><p>在建索引。文件多、范围大的时候会慢一些，窗口里有进度，建完就好了；之后每次打开都很快。</p></div>
+      </details>
+      <details>
+        <summary>能不能搜文件内容？</summary>
+        <div class="ans"><p>不能，只按文件名和后缀匹配。要按内容找，用系统自带索引或专门的全文检索工具。</p></div>
+      </details>
+      <details>
+        <summary>1.5.x 那个「16 条快捷入口」还在吗？</summary>
+        <div class="ans"><p>那个浮层已经被这个窗口取代。栏目跳转仍然用左侧导航，搜索的位置留给了更常用的找文件。</p></div>
+      </details>
+    </div>
 
     <div class="promo">
-      <div class="k">接着读</div>
-      <h4>想解决"删不掉"，第 8 篇更快</h4>
-      <p>目录被占用、拒绝访问、杀软拦、扫 0 项——按现象查原因，比在群里问一句"怎么回事"省时间。</p>
+      <div class="k">下一步</div>
+      <h4>看清之后，轮到清理</h4>
+      <p>扫描会把六类残留列成清单，删除前先进隔离区，7 天内可还原。命令行批量与 U 盘便携的做法在另一篇。</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="doc-troubleshoot.html">第 8 篇：排查</a>
-        <a class="btn" href="index.html#download">下载最新版</a>
+        <a class="btn ghost" href="doc-scan.html">扫描与清理的原理</a>
+        <a class="btn ghost" href="doc-cli.html">命令行与批量部署</a>
       </div>
     </div>
 
@@ -306,6 +236,6 @@
   </div>
 </footer>
 
-<script src="doc.js"></script>
+<script src="doc.js?v=5"></script>
 </body>
 </html>

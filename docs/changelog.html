@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新日志 · 残留清理者 ResidualCleaner</title>
+<meta name="description" content="残留清理者从 1.3.9 到 v1.6.0.270101.1 的全部版本改动：1.6.0 增加 13 条命令的 rc.exe、JSON 计划任务、U 盘便携与局域网批量；1.5.x 修删 360 闪退、防写回监护与快捷搜索。每条都写明改了什么、还有什么限制。">
+<link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/changelog.html">
+<link rel="icon" href="app-icon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5fd0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<style>html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}</style>
+<script>(function(){try{var t=localStorage.getItem('rc_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="doc.css?v=5">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="残留清理者">
+<meta property="og:type" content="article">
+<meta property="og:title" content="更新日志 · 残留清理者">
+<meta property="og:description" content="从 1.3.9 到 v1.6.0.270101.1 的全部改动，含 1.6.0 的命令行、便携与局域网批量。">
+<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/changelog.html">
+<meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/app-icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="更新日志 · 残留清理者">
+<meta name="twitter:description" content="从 1.3.9 到 v1.6.0.270101.1 的全部改动，含 1.6.0 的命令行、便携与局域网批量。">
+<meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/app-icon-512.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://a13zhy.github.io/ResidualCleaner/changelog.html#page",
+  "name": "更新日志",
+  "url": "https://a13zhy.github.io/ResidualCleaner/changelog.html",
+  "inLanguage": "zh-CN",
+  "isPartOf": { "@id": "https://a13zhy.github.io/ResidualCleaner/#website" },
+  "about": { "@id": "https://a13zhy.github.io/ResidualCleaner/#app" },
+  "dateModified": "2027-01-01"
+}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">残</span>残留清理者</a>
+    <nav class="topnav">
+      <a href="index.html">首页</a>
+      <a href="docs.html">文档</a>
+      <a href="changelog.html" aria-current="page">更新日志</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="index.html#download">下载</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">CHANGELOG · 21 个版本</p>
+    <h1>每一次改动都写在这里</h1>
+    <p class="lead">从 2026-12-11 的第一版到 v1.6.0.270101.1，哪一版修了闪退、哪一版加了命令行、哪一版还有没解决的问题，都按时间倒着排。内容取自仓库的 RELEASE_NOTES.md，随发版同步。</p>
+    <div class="hero-meta">
+      <span class="chip">当前 <b>v1.6.0.270101.1</b></span>
+      <span class="chip">共 <b>21</b> 个版本</span>
+      <span class="chip">最新发布 <b>2027-01-01</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="layout" style="grid-template-columns:216px minmax(0,1fr)">
+  <aside class="toc">
+    <h4>本页目录</h4>
+    <ul>
+      <li><a href="#top-list">近期版本</a></li>
+      <li><a href="#archive">更早的版本</a></li>
+      <li><a href="docs.html">文档目录</a></li>
+    </ul>
+  </aside>
+  <div class="prose" style="max-width:52em">
+    <div class="callout ok">
+      <div class="ic">✓</div>
+      <div>
+        <b class="t">口径</b>
+        <p>版本号格式为「主.次.修.日期.序号」，日期段里的 <code>270101</code> 就是 2027-01-01。安装包内显示的四段版本号会省略最后一段。</p>
+      </div>
+    </div>
+
+    <h2 id="top-list">近期版本</h2>
+    <div class="tl" id="latestList">
+  <div class="year-sep">2027</div>
+  <article class="tl-item is-latest" id="v1.6.0.270101.1">
+    <div class="tl-head">
+      <span class="tl-ver">v1.6.0.270101.1</span>
+      <span class="tl-date">2027-01-01</span>
+      <span class="tl-badge">最新版</span>
+    </div>
+    <p class="tl-title">rc 命令行、U 盘便携、局域网批量</p>
+    <div class="tl-body"><p>这一版给「卸载残留清理」之外补了一套能离开图形界面的手脚：独立命令行 <code>rc.exe</code>（自包含单文件，目标机不装 .NET、不联网也能跑）、可存的 JSON「计划任务」、整个目录塞 U 盘就走的便携版，以及在同一局域网里一次点名几十台机器的 <code>agent</code> / <code>discover</code> / <code>push</code>。GUI 同时把「更多功能」里的快捷搜索换成了独立窗口。清理规则本身没有改动。</p></div>
+    <div class="tl-body"><ul>
+      <li><strong>独立 CLI <code>rc.exe</code></strong>：13 条命令——<code>version</code> <code>list</code> <code>scan</code> <code>clean</code> <code>uninstall</code> <code>plan</code> <code>agent</code> <code>push</code> <code>probe</code> <code>discover</code> <code>sched</code> <code>q</code> <code>rules</code>。<code>scan</code> <code>clean</code> <code>list</code> <code>push</code> <code>probe</code> 支持 <code>--json</code>，方便被别的脚本接着处理；<code>scan</code> / <code>clean</code> 支持 <code>--brand=360</code> 只打某个品牌。</li>
+      <li><strong>JSON 计划任务（plan）</strong>：一个 <code>.json</code> 就是一份作业单，步骤类型有 <code>info</code> <code>scan</code> <code>clean</code> <code>uninstall</code> <code>kill</code> <code>service</code> <code>task</code> <code>cmd</code> <code>wait</code>。两道闸——步骤里写 <code>"confirm": true</code>，加上命令行 <code>--confirm</code> 才真动手；缺一道就只跑只读步骤，写操作一律只回 <code>would</code>（本来是打算做什么），预览和实跑同一条路径。<code>rc plan new</code> 直接吐模板。</li>
+      <li><strong>结果留档</strong>：每次计划执行可选写 CSV 汇总，路径支持 <code>{host}</code> <code>{date}</code> <code>{time}</code> 占位与 <code>%RC_REPORT%</code>，表头只在文件不存在时写一次，几十台机器的报告可以直接拼起来看。</li>
+      <li><strong>U 盘便携</strong>：<code>RC_DATA</code> 环境变量一设，日志、报告、配置全落在指定目录，不需要管理员、不写注册表也能用。便携包里带 <code>开始.cmd</code>（中文菜单，自己就把 <code>RC_DATA</code> 指到 <code>%~dp0data</code>）、两份现成计划（体检只看不动 / 清 360 全家桶）、一份自定义模板。换台新电脑插上就能用，不用下载、不用安装。</li>
+      <li><strong>局域网批量</strong>：<code>rc agent --port=8737 --token=...</code> 在被控机起一个极小的 HTTP 服务（自己写的收发，不吃 http.sys、不用配 URL ACL）；<code>rc discover</code> 走 UDP 8736 广播找同网段的机器；<code>rc probe</code> 巡检一台或多台的软件清单、是否管理员、是否允许写入；<code>rc push</code> 把同一份计划并发下发到一批机器，汇总各步骤结果。令牌不对直接 401，<code>allowWrite=false</code> 的 agent 收到写操作也只回 <code>would</code>。</li>
+      <li><strong>计划任务（sched）</strong>：<code>rc sched --at=03:30 --daily --name=RC-xxx --plan=...</code> 用任务计划 XML 注册，登录态交互式、最高权限可用，不会再卡在 <code>schtasks</code> 的密码提示上；<code>--delete</code> 可撤销。</li>
+      <li><strong>快捷搜索改独立窗口</strong>：从「更多功能」里的一点浮层，换成能单独开、单独关的窗口，<code>Ctrl</code>+<code>K</code> 唤出。左侧按后缀分类，右侧显示大小与修改时间，双击打开文件、右键打开所在目录，索引与搜索都在本地，不外发任何文件名。</li>
+    </ul></div>
+    <div class="tl-links"><a href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">命令行文档</a><a href="https://github.com/a13zhy/ResidualCleaner/releases/tag/v1.6.0.270101.1" target="_blank" rel="noopener">Release 附件</a><a href="https://github.com/a13zhy/ResidualCleaner/commits/main" target="_blank" rel="noopener">对应提交</a></div>
+  </article>
+  <div class="year-sep">2026</div>
+  <article class="tl-item" id="v1.5.0.261226.1">
+    <div class="tl-head">
+      <span class="tl-ver">v1.5.0.261226.1</span>
+      <span class="tl-date">2026-12-26</span>
+    </div>
+    <p class="tl-title">减一栏、加一搜，站内信与账号改走 GitHub</p>
+    <div class="tl-body"><p>只修不加的一版。左侧去掉「功能应用」，换回一栏的空间；「更多功能」顶部新增快捷搜索；站内信、账号、封禁三张表从 NocoDB 迁到 GitHub 静态快照，NocoDB 只剩写入通道与兜底。</p></div>
+    <div class="tl-body"><ul>
+      <li><strong>去掉「功能应用」栏目</strong>：左侧由 11 栏回到 10 栏。应用清单拉取、卡片详情、直链下载、<code>rc-app.txt</code> 已安装识别这些代码一并移除，界面上不再有入口；配套文档换成《快捷搜索与更多功能》，旧地址做了重定向说明。</li>
+      <li><strong>新增快捷搜索</strong>：挂在「更多功能」第一张卡，全局 <code>Ctrl</code>+<code>K</code> 可在任意栏目唤出。16 条本地条目覆盖十栏导航、四个工具、站内信箱与检查更新；输入即筛（标题 / 说明 / 关键词子串匹配，最多列 20 条），<code>Enter</code> 执行首条，<code>Esc</code> 或「关闭」收起。表在本地，断网可用；它只做跳转，不会替你删任何东西。</li>
+      <li><strong>站内信改读 GitHub 快照</strong>：消息来自数据仓库的 <code>mail.json</code>；已读、已领取记在本地 <code>mail-state.json</code>；写失败先落 <code>mail-outbox.json</code>，下次刷新自动回放，不会丢。</li>
+      <li><strong>账号与封禁改读快照</strong>：注册占用、登录、找回、封禁判定都按 <code>accounts.json</code> / <code>bans.json</code> 里的哈希键比对，旧接口只作快照缺失时的兜底；写失败落 <code>accounts-outbox.json</code>，找回密码失败时给出 GitHub Issue 预填链接，不用干等。</li>
+      <li><strong>隐私处理</strong>：公开快照里用户名一律存 SHA-256 哈希，站内信正文中 7 位以上连续数字打码，找回申请与申诉正文不出本机，授权码与试用表不导出。</li>
+      <li><strong>其他修补</strong>：删栏目后遗留的导航高亮与小条错位、遮罩互斥（搜索、垃圾清理、残留清单不会两层叠着）、托盘与防写回监护的若干边角问题一并处理。</li>
+    </ul></div>
+    <div class="tl-links"><a href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">命令行文档</a><a href="https://github.com/a13zhy/ResidualCleaner/releases/tag/v1.5.0.261226.1" target="_blank" rel="noopener">Release 附件</a><a href="https://github.com/a13zhy/ResidualCleaner/commits/main" target="_blank" rel="noopener">对应提交</a></div>
+  </article>
+  <article class="tl-item" id="v1.5.0.261225.3">
+    <div class="tl-head">
+      <span class="tl-ver">v1.5.0.261225.3</span>
+      <span class="tl-date">2026-12-25</span>
+    </div>
+    <p class="tl-title">只读数据换到 GitHub 快照</p>
+    <div class="tl-body"><p>NocoDB 免费额度快用完了，本版把只读流量整体搬走：评价与论坛、主页公告与轮播、功能应用，改成读 GitHub 上的静态快照（仓库 <a href="https://github.com/a13zhy/ResidualCleaner-data" target="_blank" rel="noopener">a13zhy/ResidualCleaner-data</a>），写入仍走原通道。功能本身没有改动。</p></div>
+    <div class="tl-body"><ul>
+      <li><strong>只读走 CDN</strong>：按 jsDelivr → Fastly → raw.githubusercontent → 加速镜像依次尝试，全挂才回落原接口，最后退回本机缓存。原来每开一次评价区要拉 6 页 598 条记录，现在是一个静态文件。</li>
+      <li><strong>快照自动同步</strong>：GitHub Actions 每 2 小时从 NocoDB 导出并提交，token 存在仓库 secret 里，不落到客户端。</li>
+      <li><strong>本地兜底</strong>：刚发出的评价先记本机（保留 7 天），快照追上之前自己那条也显示得出来。</li>
+      <li><strong>写入未动</strong>：发评价、回复、上报仍走原接口，失败时照旧给错误提示。</li>
+    </ul></div>
+    <div class="tl-links"><a href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">命令行文档</a><a href="https://github.com/a13zhy/ResidualCleaner/releases/tag/v1.5.0.261225.3" target="_blank" rel="noopener">Release 附件</a><a href="https://github.com/a13zhy/ResidualCleaner/commits/main" target="_blank" rel="noopener">对应提交</a></div>
+  </article>
+  <article class="tl-item" id="v1.5.0.261225.2">
+    <div class="tl-head">
+      <span class="tl-ver">v1.5.0.261225.2</span>
+      <span class="tl-date">2026-12-25</span>
+    </div>
+    <p class="tl-title">评价区真正能读</p>
+    <div class="tl-body"><p>1.5.0 首版上线后自查发现：云端评价表的列名是中文（用户 / 软件 / 评价类型 / 评价 / 开发者回复 / 版本），客户端此前按英文列名读写，两边对不上，整表读写都是空的——评价区一直“暂无评价、好评 0”、日志附件不显示的根因就在这里。本版把这一处改掉。</p></div>
+    <div class="tl-body"><ul>
+      <li><strong>列名自适应</strong>：启动时探测云端实际列名并缓存，读写全部走实际列名，中文列、英文列都能对上；云端不存在的列直接跳过，不再整表读写空白。</li>
+      <li><strong>实机验证</strong>：评价专区已正确显示好评差评、开发者回复、日志附件（表格）与相对时间；写入链路用自建记录验证通过后已删除测试数据。</li>
+    </ul></div>
+    <div class="tl-links"><a href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">命令行文档</a><a href="https://github.com/a13zhy/ResidualCleaner/releases/tag/v1.5.0.261225.2" target="_blank" rel="noopener">Release 附件</a><a href="https://github.com/a13zhy/ResidualCleaner/commits/main" target="_blank" rel="noopener">对应提交</a></div>
+  </article>
+  <article class="tl-item" id="v1.5.0.261225.1">
+    <div class="tl-head">
+      <span class="tl-ver">v1.5.0.261225.1</span>
+      <span class="tl-date">2026-12-25</span>
+    </div>
+    <p class="tl-title">删得干净、评价能用、界面不叠</p>
+    <div class="tl-body"><ul>
+      <li>右键残留改为"先列全部第三方项，再推荐删除"：失效项打「⚠ 已失效」并默认勾选，ScanAll 上限 300 项，状态栏显示"共 N 项，其中 M 项已失效"。</li>
+      <li>新品种：鲁大师、鲁大师装机 / 驱动、快压（驱动精灵补全规则，此前只有基础特征）；新增"疑似破解 / 绿色版"标记（破解、crack、patch、注册机、keygen、绿色版、免安装、汉化版）。规则库 v9，远端规则 32 条，内置清单 46 条，合并后覆盖 56 款。</li>
+      <li>评价发布区加提示条与联系方式输入框（最多 60 字）。</li>
+    </ul></div>
+    <div class="tl-links"><a href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">命令行文档</a><a href="https://github.com/a13zhy/ResidualCleaner/releases/tag/v1.5.0.261225.1" target="_blank" rel="noopener">Release 附件</a><a href="https://github.com/a13zhy/ResidualCleaner/commits/main" target="_blank" rel="noopener">对应提交</a></div>
+  </article>
+  <article class="tl-item" id="v1.4.9.261224.1">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.9.261224.1</span>
+      <span class="tl-date">2026-12-24</span>
+    </div>
+    <p class="tl-title">启动体验修复</p>
+    <div class="tl-links"><a href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">命令行文档</a><a href="https://github.com/a13zhy/ResidualCleaner/releases/tag/v1.4.9.261224.1" target="_blank" rel="noopener">Release 附件</a><a href="https://github.com/a13zhy/ResidualCleaner/commits/main" target="_blank" rel="noopener">对应提交</a></div>
+  </article>
+  <article class="tl-item" id="v1.4.8.261220.1">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.8.261220.1</span>
+      <span class="tl-date">2026-12-20</span>
+    </div>
+    <p class="tl-title">托盘、主动监护、更多功能与应用商店</p>
+    <div class="tl-links"><a href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">命令行文档</a><a href="https://github.com/a13zhy/ResidualCleaner/releases/tag/v1.4.8.261220.1" target="_blank" rel="noopener">Release 附件</a><a href="https://github.com/a13zhy/ResidualCleaner/commits/main" target="_blank" rel="noopener">对应提交</a></div>
+  </article>
+  <article class="tl-item" id="v1.4.7.261219.1">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.7.261219.1</span>
+      <span class="tl-date">2026-12-19</span>
+    </div>
+    <p class="tl-title">主页加载动效与四处体验修复</p>
+    <div class="tl-body"><ul>
+      <li>修复 360 页勾选后「卸载选中」计数仍显示 0：勾选框状态变化现在会立即刷新计数。</li>
+      <li>修复勾选卸载时闪退：卸载、残留扫描、清理改到后台线程执行，不再阻塞 UI；同时补上 UI 线程未处理异常的兜底（写日志、不退出）。</li>
+      <li>修复评价专区图片附件不显示：帖子数据补齐图片与日志字段，支持 <code>data:</code> 内联图与 http(s) 图片，按 1280@80 → 640@52 逐级压到 360 KB 内。</li>
+      <li>修复评价专区日志附件不显示：帖子支持展开/收起日志（最近 160 行、上限 12000 字符）。</li>
+      <li>修复右侧发布区拥挤：列宽 252 → 282，附件按钮改流式换行，发布按钮整行，附件说明独立成行。</li>
+      <li>发布失败时显示云端返回的具体原因（超时从 12s 放宽到 45s），不再只有「发布失败」。</li>
+    </ul></div>
+    <div class="tl-links"><a href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">命令行文档</a><a href="https://github.com/a13zhy/ResidualCleaner/releases/tag/v1.4.7.261219.1" target="_blank" rel="noopener">Release 附件</a><a href="https://github.com/a13zhy/ResidualCleaner/commits/main" target="_blank" rel="noopener">对应提交</a></div>
+  </article>
+
+    </div>
+
+    <h2 id="archive">更早的版本</h2>
+    <p>下面这些版本只在本页留一条记录，二进制文件仍挂在 GitHub Releases 上。</p>
+    <div class="tl tl-compact">
+  <article class="tl-item" id="v1.4.7.261218.1">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.7.261218.1</span>
+      <span class="tl-date">2026-12-18</span>
+    </div>
+    <p class="tl-title">永久免费 + 运行时自动安装</p>
+  </article>
+  <article class="tl-item" id="v1.4.6.261217.1">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.6.261217.1</span>
+      <span class="tl-date">2026-12-17</span>
+    </div>
+    <p class="tl-title">全面免费</p>
+  </article>
+  <article class="tl-item" id="v1.4.5.261214.12">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.5.261214.12</span>
+      <span class="tl-date">2026-12-14</span>
+    </div>
+    <p class="tl-title">控件样式统一与细节清理</p>
+    <div class="tl-body"><ul>
+      <li>软件下拉框从两项扩到四项：360 / 2345 / 腾讯·金山 / 其它·通用；入库按真实分类，主页 360 / 2345 人次统计不受影响。</li>
+    </ul></div>
+  </article>
+  <article class="tl-item" id="v1.4.5.261214.11">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.5.261214.11</span>
+      <span class="tl-date">2026-12-14</span>
+    </div>
+    <p class="tl-title">版本号体系重写</p>
+  </article>
+  <article class="tl-item" id="v1.4.5.261214">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.5.261214</span>
+      <span class="tl-date">2026-12-14</span>
+    </div>
+    <p class="tl-title">更新提速与评价区重做</p>
+  </article>
+  <article class="tl-item" id="v1.4.4.261214">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.4.261214</span>
+      <span class="tl-date">2026-12-14</span>
+    </div>
+    <p class="tl-title">卸载引擎升级</p>
+    <div class="tl-body"><ul>
+      <li>「残余项目」面板此前只能由清理完成或防复活命中打开，且深度扫描结果不回填；现在主页新增「残留深度扫描」入口，扫描结束即显示结果与统计。</li>
+      <li>空目录判定遇到链接目录直接判为非空，避免顺着联接点误删。</li>
+      <li>深度扫描触达项数上限、时间预算或被中断时，界面明确提示结果不完整。</li>
+    </ul></div>
+  </article>
+  <article class="tl-item" id="v1.4.3.261214">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.3.261214</span>
+      <span class="tl-date">2026-12-14</span>
+    </div>
+    <p class="tl-title">账号与运营体系</p>
+    <div class="tl-body"><ul>
+      <li><strong>账号体系</strong>：标题栏右侧与主页右上都能看到当前用户名，登录 / 注册 / 修改密码 / 找回账户密码 / 注销登录集中在这里；注册必须勾选用户协议与社区管理规定。</li>
+      <li><strong>内置邮箱</strong>：系统通知、管理员消息、激活成功、开发者回复、奖励发放统一进「邮箱」，未读带红色角标；奖励可在邮箱里直接领取，不用激活码。</li>
+      <li><strong>一次性激活码</strong>：激活即绑定本机与该账号，随即失效，无法二次分发。</li>
+      <li><strong>功能体验卡</strong>：单功能体验卡（深度扫描 / 对比报告 / 防写回 / 批量模式），免激活、单次可用；老用户会被推荐 Pro 并赠送一张。</li>
+      <li><strong>主页后台可控</strong>：公告条、轮播海报、快捷卡片、品牌大按钮（360 / 2345 / 腾讯 / 金山）全部从云端配置读取，改完下次启动生效。</li>
+      <li><strong>评价反馈专区</strong>：表情、Markdown 可视化编辑、图片（不超过 25MB，自动压缩）、可选上传日志；开发者回复自动投递站内信。</li>
+      <li><strong>管理能力</strong>：删评、封号（到期自动解封，登录时告知解封时间）、发 Pro 奖励，都在本机运营后台 <code>admin/index.html</code> 里可视化操作（该文件不随仓库发布，密钥内置，只能在本机双击打开）。</li>
+    </ul></div>
+  </article>
+  <article class="tl-item" id="v1.4.2.261213">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.2.261213</span>
+      <span class="tl-date">2026-12-13</span>
+    </div>
+    <p class="tl-title">正式收费版</p>
+  </article>
+  <article class="tl-item" id="v1.4.1.261213">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.1.261213</span>
+      <span class="tl-date">2026-12-13</span>
+    </div>
+    <p class="tl-title">已停止服务</p>
+    <div class="tl-body"><ul>
+      <li><strong>规则库 v8：53 款适配</strong>（原 42 款 + 11 款）。2345 系补上影视大全、天气王、小说、壁纸、装机大师（下载器全家桶）；腾讯系补上微信输入法、微云、QQ 影音、QQ 拼音；金山系补上驱动精灵、金山词霸。每款都带安装目录、注册表项、服务名、进程名与关键词特征。</li>
+      <li><strong>规则可直接新增应用</strong>：客户端现在会按规则里的 <code>name / desc / brand / category</code> 自动建条目，排在对应品牌页，图标按分类取（媒体 / 键盘 / 工具等）。以后补新软件只改 <code>rules/apps.json</code>，不用等客户端发版。</li>
+    </ul></div>
+  </article>
+  <article class="tl-item" id="v1.4.0.261212">
+    <div class="tl-head">
+      <span class="tl-ver">v1.4.0.261212</span>
+      <span class="tl-date">2026-12-12</span>
+    </div>
+    <p class="tl-title">正式发布</p>
+    <div class="tl-body"><ul>
+      <li><strong>Pro 与支持页</strong>：权益对照单（免费 / Pro 逐项对比）、价格（个人版 ¥9.9 1 人 3 台，机房 / 装机店 / 企业 ¥19.9 10 台）、微信 15349221839 一键复制、购买四步说明。激活仍需联网校验台数。</li>
+      <li><strong>打赏与支持</strong>：内置打赏码，界面与文档都写明"未成年人不提倡大额打赏""打赏只用于卸载引擎、特征库与云端运维，不用于个人生活"。同时说明可用《三角洲行动》官方赠礼系统给干员 ID「关子肥」送礼。</li>
+      <li><strong>勋章体系</strong>：一级贡献者在评价专区发言时名字带金色发光动效；Pro 用户发言带钻石动效并显示 PRO 标识；右侧用户卡同步显示。管理员可在 Pro 页「开发者工具」按用户名授予勋章，云端正写回该用户全部记录（<code>contributor</code> 标记）。</li>
+      <li><strong>账号体系完善</strong>：注册用户名唯一、本机保存，匿名用户按 <code>匿名用户_0001</code> 递增，管理员回复自动置顶并带开发者标识。</li>
+    </ul></div>
+  </article>
+  <article class="tl-item" id="v1.3.12.261212">
+    <div class="tl-head">
+      <span class="tl-ver">v1.3.12.261212</span>
+      <span class="tl-date">2026-12-12</span>
+    </div>
+    <p class="tl-title">预览版 · 非生产就绪</p>
+  </article>
+  <article class="tl-item" id="v1.3.11.261212">
+    <div class="tl-head">
+      <span class="tl-ver">v1.3.11.261212</span>
+      <span class="tl-date">2026-12-12</span>
+    </div>
+    <p class="tl-title">预览版 · 非生产就绪</p>
+    <div class="tl-body"><ul>
+      <li><strong>隔离备份与一键还原</strong>：删除前把文件复制进隔离区，注册表先导出为 .reg，默认保留 7 天。隔离区页面支持单项或批量还原、永久删除、清空过期项。</li>
+      <li><strong>卸载前后快照对比报告</strong>：文件与目录、快捷方式、注册表、服务、计划任务五类，判定「已清理 / 仍存在 / 疑似写回」，可导出 CSV 与 HTML。</li>
+      <li><strong>防复活监控</strong>：卸载后 24 小时内复查登记的目录、注册表项、服务与计划任务，发现写回即弹回清理列表。</li>
+      <li><strong>批量与机房模式</strong>：360 系、2345 系、腾讯·金山、全部品牌一键批量，支持 <code>--silent --groups=360,tn</code> 无人值守。</li>
+      <li><strong>规则库在线更新</strong>：特征规则放在本仓库 <code>rules/apps.json</code>，客户端每 12 小时拉取并合并到本地清单（当前 v7，34 条附加特征）。</li>
+      <li><strong>授权体系</strong>：激活码经 NocoDB 在线校验，按套餐校验绑定台数，校验不通过即锁定 Pro。个人版 ¥9.9（1 人 3 台），机房 / 装机店 / 企业 ¥19.9（10 台）。<strong>本预览版全部功能免费。</strong></li>
+    </ul></div>
+  </article>
+  <article class="tl-item" id="v1.3.9.261211">
+    <div class="tl-head">
+      <span class="tl-ver">v1.3.9.261211</span>
+      <span class="tl-date">2026-12-11</span>
+    </div>
+  </article>
+
+    </div>
+
+    <div class="promo">
+      <div class="k">给老机器</div>
+      <h4>还在用 1.4.x？直接上最新版就行</h4>
+      <p>1.6.0 只加功能、换掉运行时依赖的两个致命点，配置文件与隔离区格式兼容，覆盖安装不会丢已保存的清理项。</p>
+      <div class="btn-row">
+        <a class="btn ghost" href="index.html#download">去下载页</a>
+        <a class="btn ghost" href="doc-basics.html">安装与包型选择</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>残留清理者 ResidualCleaner · v1.6.0.270101.1</span>
+    <span class="sep">|</span>
+    <a href="index.html">首页</a>
+    <a href="docs.html">文档目录</a>
+    <a href="https://github.com/a13zhy/ResidualCleaner/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener">RELEASE_NOTES.md</a>
+    <span class="sep">|</span>
+    <span>永久免费，引擎开源。</span>
+  </div>
+</footer>
+
+<script src="doc.js?v=5"></script>
+</body>
+</html>

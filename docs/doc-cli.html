@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>命令行 rc：批量处理与写进脚本 · 残留清理者文档</title>
-<meta name="description" content="残留清理者命令行工具 rc 的完整用法：scan / entries / clean / q / rules 五个子命令与参数、退出码 0/1/2 的含义、graph 界面的 --silent 批量模式、放进任务计划定期巡检的写法。">
+<meta name="description" content="残留清理者命令行 rc 的完整用法：13 条命令与参数、退出码 0/1/2、JSON 计划任务的两道确认闸、U 盘便携版的 RC_DATA、局域网 agent / discover / probe / push 批量，以及用任务计划 XML 定期巡检的写法。">
 <link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">
-<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="doc.css?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5fd0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<style>html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}</style>
+<script>(function(){try{var t=localStorage.getItem('rc_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -14,7 +19,7 @@
   "@id": "https://a13zhy.github.io/ResidualCleaner/doc-cli.html#article",
   "headline": "命令行与批量部署",
   "name": "命令行 rc：批量处理与写进脚本 · 残留清理者文档",
-  "description": "残留清理者命令行工具 rc 的完整用法：scan / entries / clean / q / rules 五个子命令与参数、退出码 0/1/2 的含义、graph 界面的 --silent 批量模式、放进任务计划定期巡检的写法。",
+  "description": "残留清理者命令行 rc 的完整用法：13 条命令与参数、退出码 0/1/2、JSON 计划任务的两道确认闸、U 盘便携版的 RC_DATA、局域网 agent / discover / probe / push 批量，以及用任务计划 XML 定期巡检的写法。",
   "inLanguage": "zh-CN",
   "url": "https://a13zhy.github.io/ResidualCleaner/doc-cli.html",
   "mainEntityOfPage": {
@@ -52,7 +57,7 @@
 <meta property="og:site_name" content="残留清理者" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="命令行 rc：批量处理与写进脚本 · 残留清理者文档" />
-<meta property="og:description" content="残留清理者命令行工具 rc 的完整用法：scan / entries / clean / q / rules 五个子命令与参数、退出码 0/1/2 的含义、graph 界面的 --silent 批量模式、放进任务计划定期巡检的写法。" />
+<meta property="og:description" content="残留清理者命令行 rc 的完整用法：13 条命令与参数、退出码 0/1/2、JSON 计划任务的两道确认闸、U 盘便携版的 RC_DATA、局域网 agent / discover / probe / push 批量，以及用任务计划 XML 定期巡检的写法。" />
 <meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/doc-cli.html" />
 <meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/app-icon-512.png" />
 <meta property="og:image:width" content="512" />
@@ -60,7 +65,7 @@
 <meta property="og:image:alt" content="残留清理者图标" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="命令行 rc：批量处理与写进脚本 · 残留清理者文档" />
-<meta name="twitter:description" content="残留清理者命令行工具 rc 的完整用法：scan / entries / clean / q / rules 五个子命令与参数、退出码 0/1/2 的含义、graph 界面的 --silent 批量模式、放进任务计划定期巡检的写法。" />
+<meta name="twitter:description" content="残留清理者命令行 rc 的完整用法：13 条命令与参数、退出码 0/1/2、JSON 计划任务的两道确认闸、U 盘便携版的 RC_DATA、局域网 agent / discover / probe / push 批量，以及用任务计划 XML 定期巡检的写法。" />
 <meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/app-icon-512.png" />
 <script type="application/ld+json">
 {
@@ -99,7 +104,8 @@
       <a href="docs.html" aria-current="page">文档</a>
       <a href="guide-360.html">清理手册</a>
       <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
-    </nav>
+          <a href="changelog.html">更新日志</a>
+      <a class="nav-cta" href="index.html#download">下载</a>    </nav>
   </div>
 </header>
 
@@ -107,11 +113,12 @@
   <div class="hero-in">
     <p class="eyebrow">进阶 · 第 5 篇</p>
     <h1>命令行 rc：批量、便携、局域网</h1>
-    <p class="lead">九个命令，全部参数都在这一页。适合写 .bat、适合装 U 盘跑别人的电脑、适合一次推给一屋子机器。</p>
+    <p class="lead">13 条命令，全部参数都在这一页。适合写 .bat、适合装 U 盘跑别人的电脑、适合一次推给一屋子机器。</p>
     <div class="hero-meta">
       <span class="chip">退出码 <b>0 / 1 / 2</b></span>
       <span class="chip">默认<b>只预览</b></span>
-      <span class="chip">单文件 <b>约 34 MB</b></span>
+      <span class="chip">自包含单文件 <b>约 35 MB</b></span>
+      <span class="chip">便携包 <b>已内置</b></span>
     </div>
   </div>
 </section>
@@ -146,6 +153,13 @@
     </div>
 
     <h2 id="get">rc.exe 从哪来</h2>
+    <div class="callout ok">
+      <div class="ic">✓</div>
+      <div>
+        <b class="t">最省事的路：拿 U 盘便携包</b>
+        <p>从<a href="index.html#download">下载页</a>选「U 盘便携包」，解压后 <code>rc.exe</code> 就在里面——自包含单文件，目标机不装 .NET 也能跑。下面这段是给想自己编译、或者要改命令的人看的。</p>
+      </div>
+    </div>
     <div class="codeblock">
       <div class="cb-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span>PowerShell · 需要 .NET 8 SDK</div>
       <pre><code>git clone https://github.com/a13zhy/ResidualCleaner.git
@@ -468,6 +482,6 @@ rc.exe sched --delete --name=RC-体检</code></pre>
   </div>
 </footer>
 
-<script src="doc.js"></script>
+<script src="doc.js?v=5"></script>
 </body>
 </html>

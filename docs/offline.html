@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离线 · 残留清理者</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="app-icon-64.png">
+<link rel="stylesheet" href="doc.css?v=5">
+<style>
+  html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+  .off{max-width:640px;margin:0 auto;padding:14vh 24px 60px}
+  .off .kicker{margin-bottom:14px}
+  .off h1{margin:0 0 14px;font-size:32px;letter-spacing:-.02em}
+  .off p{color:var(--ink-2);line-height:1.85;font-size:15px;margin:0 0 14px}
+  .off .list{border-top:1px solid var(--line);margin:24px 0}
+  .off .list a{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+  .off .list a span:last-child{color:var(--ink-3);font-size:12px}
+  .off .list a:hover{color:var(--blue);text-decoration:none}
+</style>
+<script>(function(){try{var t=localStorage.getItem('rc_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<div class="off">
+  <p class="kicker">OFFLINE</p>
+  <h1>现在离线，能看的这几页已经存好了</h1>
+  <p>本站会把你读过的页面缓存到本地，断网时仍能翻文档。等网络回来刷新一次，就能拿到最新版本。</p>
+  <div class="list">
+    <a href="index.html"><span>首页：功能与下载</span><span>已缓存</span></a>
+    <a href="docs.html"><span>文档目录</span><span>已缓存</span></a>
+    <a href="doc-cli.html"><span>命令行 rc</span><span>已缓存</span></a>
+    <a href="changelog.html"><span>更新日志</span><span>已缓存</span></a>
+    <a href="doc-troubleshoot.html"><span>疑难排查</span><span>已缓存</span></a>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink-3)">下载安装包需要联网。断网时也可以直接去 GitHub Releases 或蓝奏云拿包。</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="index.html#download">回到下载页</a>
+    <a class="btn btn-line" href="docs.html">文档目录</a>
+  </div>
+</div>
+</body>
+</html>

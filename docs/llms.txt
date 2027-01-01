@@ -108,13 +108,13 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 ## 版本
 
 - 最新：1.6.0.270101.1（2027-01-01）
-- 更新日志：https://github.com/a13zhy/ResidualCleaner/blob/main/RELEASE_NOTES.md
+- 更新日志：https://a13zhy.github.io/ResidualCleaner/changelog.html （源文件 RELEASE_NOTES.md）
 - 版本清单（JSON，客户端更新检查用）：https://raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/version.json
 - 软件规则清单（JSON，v9 / 32 条，覆盖四系 53 款 + 单机 3 款）：https://raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/apps.json
 
 ## 文档专区
 
-站点设有文档专区（https://a13zhy.github.io/ResidualCleaner/docs.html），九篇正篇 + 三篇手工手册：
+站点设有文档专区（https://a13zhy.github.io/ResidualCleaner/docs.html），十篇正篇 + 三篇手工手册，全站可搜索、可离线缓存：
 
 - 入门（怎么选包、首屏四个数字、三步清理）：/doc-basics.html
 - 原理（八类条目、固定七道工序、用户数据边界、体积口径）：/doc-scan.html
@@ -122,9 +122,10 @@ Windows 上装了 360、2345、腾讯、金山这类全家桶，用官方卸载�
 - 守护（24 小时防写回、托盘三态、开机巡检与注册表兜底）：/doc-guard.html
 - 命令行（rc 13 条命令、JSON 计划任务、便携、局域网批量、退出码 0/1/2）：/doc-cli.html
 - 规则库（apps.json 九个字段、12 小时缓存、自己加一条）：/doc-rules.html
-- 快捷搜索与更多功能（Ctrl+K、16 条条目、匹配规则、四个工具）：/doc-search.html
+- 快捷搜索（独立窗口、Ctrl+K、按后缀分类与修改时间、双击打开、右键去目录、本地索引）：/doc-search.html
 - 排查（占用、拒绝访问、扫描 0 项、杀软误报、主页准备中）：/doc-troubleshoot.html
 - 速查（360 / 2345 / 腾讯 / 金山四系的残留目录、服务名、计划任务、进程，附自查命令与删除顺序）：/doc-paths.html
+- 更新日志（21 个版本的时间线，每版写明改动与已知限制）：/changelog.html
 
 手工清理手册：/guide-360.html、/guide-2345.html、/guide-tencent-kingsoft.html
 

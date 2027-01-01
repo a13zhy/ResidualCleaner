@@ -6,7 +6,12 @@
 <title>文档专区 · 残留清理者 ResidualCleaner</title>
 <meta name="description" content="残留清理者的完整文档：两种安装包怎么选、扫描与清理的原理、隔离区与还原、24 小时防写回监护、命令行批量处理、规则库 apps.json 写法、快捷搜索、四系残留路径速查表，以及各类疑难问题的排查。全站支持搜索。">
 <link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/docs.html">
-<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="doc.css?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5fd0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<style>html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}</style>
+<script>(function(){try{var t=localStorage.getItem('rc_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -134,7 +139,8 @@
       <a href="docs.html" aria-current="page">文档</a>
       <a href="guide-360.html">清理手册</a>
       <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
-    </nav>
+          <a href="changelog.html">更新日志</a>
+      <a class="nav-cta" href="index.html#download">下载</a>    </nav>
   </div>
 </header>
 
@@ -142,9 +148,9 @@
   <div class="hero-in">
     <p class="eyebrow">文档专区</p>
     <h1>把这个工具用到底，而不是点完就忘</h1>
-    <p class="lead">九篇正篇讲清楚软件本身怎么用、为什么这么设计，三篇手册讲不装软件时怎么手删。右上角搜索框能搜全站正文，按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd>+<kbd>K</kbd> 随时唤出。</p>
+    <p class="lead">十篇正篇讲清楚软件本身怎么用、为什么这么设计，三篇手册讲不装软件时怎么手删。右上角搜索框能搜全站正文，按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd>+<kbd>K</kbd> 随时唤出。</p>
     <div class="hero-meta">
-      <span class="chip">当前版本 <b>1.5.0</b></span>
+      <span class="chip">当前版本 <b>1.6.0</b></span>
       <span class="chip">规则库 <b>v8</b> · 29 条</span>
       <span class="chip">永久免费 · 引擎开源</span>
     </div>
@@ -201,11 +207,11 @@
         <div class="foot"><em>7 节</em><em>含代码</em></div>
       </a>
 
-      <a class="card" href="doc-cli.html" data-search="命令行 rc CLI 批量 silent groups 退出码 任务计划 脚本">
+      <a class="card" href="doc-cli.html" data-search="命令行 rc CLI 13 条命令 plan 计划 JSON 便携 portable RC_DATA 局域网 agent discover probe push 令牌 退出码 任务计划 脚本 批量">
         <div class="no">05 · 进阶</div>
-        <h3>命令行 rc：批量处理与写进脚本</h3>
-        <p>五个子命令与全部参数、退出码 0/1/2 怎么判、图形界面的 --silent 批量、以及塞进任务计划定期跑。</p>
-        <div class="foot"><em>7 节</em><em>含脚本</em></div>
+        <h3>命令行 rc：批量、便携、局域网</h3>
+        <p>13 条命令与全部参数、JSON 计划任务的两道确认闸、U 盘便携的 RC_DATA、agent / discover / push 局域网批量，附退出码与任务计划写法。</p>
+        <div class="foot"><em>12 节</em><em>含脚本</em></div>
       </a>
 
       <a class="card" href="doc-rules.html" data-search="规则库 apps.json 自定义 字段 key dirs services tasks regs keywords 更新 TTL 12 小时">
@@ -215,11 +221,11 @@
         <div class="foot"><em>6 节</em><em>含 JSON</em></div>
       </a>
 
-      <a class="card" href="doc-search.html" data-search="快捷搜索 Ctrl+K 更多功能 跳转 关键词 匹配 16 条 离线 垃圾清理 提权 打开方式 其他残留项">
+      <a class="card" href="doc-search.html" data-search="快捷搜索 Ctrl+K 独立窗口 文件 后缀 分类 修改时间 双击 打开目录 索引 本地 隐私 更多功能">
         <div class="no">07 · 功能</div>
-        <h3>快捷搜索与更多功能</h3>
-        <p>Ctrl+K 唤出，输入软件名或功能名直接跳过去：16 条内置条目、匹配规则，以及更多功能那四张卡各管什么。</p>
-        <div class="foot"><em>7 节</em><em>含示意动画</em></div>
+        <h3>快捷搜索：找自己电脑里的文件</h3>
+        <p>独立窗口，左侧按后缀分类，右侧看大小与修改时间，双击打开、右键去目录；索引在本地，不外发文件名。</p>
+        <div class="foot"><em>9 节</em><em>含界面图</em></div>
       </a>
 
       <a class="card" href="doc-troubleshoot.html" data-search="排查 占用 拒绝访问 权限 takeown icacls 卸载后 重建 扫不到 误报 杀软 日志 报告 主页 准备中">
@@ -234,6 +240,13 @@
         <h3>四系残留路径速查表</h3>
         <p>360、2345、腾讯、金山四系卸完之后还剩什么：目录、服务名、计划任务、进程逐条列，附自查命令与删除顺序。</p>
         <div class="foot"><em>8 节</em><em>29 条规则</em></div>
+      </a>
+
+      <a class="card" href="changelog.html" data-search="更新日志 版本 改动 发布 1.6.0 1.5.0 RELEASE_NOTES 修复 已知限制 时间线">
+        <div class="no">10 · 记录</div>
+        <h3>更新日志：每个版本改了什么</h3>
+        <p>从 1.3.9 到最新版的时间线，写清哪一版修了闪退、哪一版加了命令行，以及每版还留着的已知限制。</p>
+        <div class="foot"><em>21 个版本</em><em>随发版同步</em></div>
       </a>
 
     </div>
@@ -299,6 +312,6 @@
   </div>
 </footer>
 
-<script src="doc.js"></script>
+<script src="doc.js?v=5"></script>
 </body>
 </html>

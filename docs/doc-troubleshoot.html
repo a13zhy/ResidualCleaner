@@ -6,7 +6,12 @@
 <title>清不掉、扫不到、被拦了 · 残留清理者文档</title>
 <meta name="description" content="残留清理者的常见问题排查：目录被占用、拒绝访问的 takeown 与 icacls 处理、扫描结果为 0、杀软报警、主页一直显示准备中、日志与对比报告的位置、以及提交问题时要带什么。">
 <link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/doc-troubleshoot.html">
-<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="doc.css?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5fd0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<style>html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}</style>
+<script>(function(){try{var t=localStorage.getItem('rc_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,7 +104,8 @@
       <a href="docs.html" aria-current="page">文档</a>
       <a href="guide-360.html">清理手册</a>
       <a href="https://github.com/a13zhy/ResidualCleaner" target="_blank" rel="noopener">GitHub</a>
-    </nav>
+          <a href="changelog.html">更新日志</a>
+      <a class="nav-cta" href="index.html#download">下载</a>    </nav>
   </div>
 </header>
 
@@ -313,6 +319,6 @@ RmEndSession        → 关会话</code></pre>
   </div>
 </footer>
 
-<script src="doc.js"></script>
+<script src="doc.js?v=5"></script>
 </body>
 </html>
