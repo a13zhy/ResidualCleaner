@@ -183,7 +183,8 @@ dotnet publish src\ResidualCleaner.Cli\ResidualCleaner.Cli.csproj `
           <tr><td><code>rc scan</code></td><td>扫描目标软件及其残留</td><td><code>--brand=</code>、<code>--size</code>、<code>--json</code></td></tr>
           <tr><td><code>rc clean</code></td><td>清理某个软件的残留</td><td><code>--app=&lt;key&gt;</code>、<code>--yes</code>、<code>--allow-user-data</code></td></tr>
           <tr><td><code>rc uninstall</code></td><td>调用软件自带的卸载器</td><td><code>--name=</code>、<code>--silent</code>、<code>--yes</code></td></tr>
-          <tr><td><code>rc plan run</code></td><td>执行一份计划 JSON</td><td><code>--confirm</code>、<code>--json</code></td></tr>
+          <tr><td><code>ResidualCleaner.exe --purge-brand=</code></td><td>按品牌整片根除残留（服务 / 计划任务 / 卸载项 / 注册表枝 / 目录 / 快捷方式），不建窗口</td><td><code>--purge-brand=360,lds</code>（品牌：360 / lds / 2345 / tn / ks）</td></tr>
+<tr><td><code>rc plan run</code></td><td>执行一份计划 JSON</td><td><code>--confirm</code>、<code>--json</code></td></tr>
           <tr><td><code>rc agent</code></td><td>本机开局域网接收端</td><td><code>--port=8737</code>、<code>--token=</code>、<code>--allow-write</code></td></tr>
           <tr><td><code>rc discover</code></td><td>广播找同网段的接收端</td><td><code>--seconds=3</code></td></tr>
           <tr><td><code>rc probe</code></td><td>巡检对方：系统、管理员、软件数</td><td><code>--targets=</code>、<code>--token=</code></td></tr>

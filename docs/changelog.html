@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 · 残留清理者 ResidualCleaner</title>
-<meta name="description" content="残留清理者从 1.3.9 到 v1.6.0.270102.1 的全部版本改动：1.6.0 增加 13 条命令的 rc.exe、JSON 计划任务、U 盘便携与局域网批量；1.5.x 修删 360 闪退、防写回监护与快捷搜索。每条都写明改了什么、还有什么限制。">
+<meta name="description" content="残留清理者从 1.3.9 到 v1.6.1.270102.2 的全部版本改动：1.6.0 增加 13 条命令的 rc.exe、JSON 计划任务、U 盘便携与局域网批量；1.5.x 修删 360 闪退、防写回监护与快捷搜索。每条都写明改了什么、还有什么限制。">
 <link rel="canonical" href="https://a13zhy.github.io/ResidualCleaner/changelog.html">
 <link rel="icon" href="app-icon-64.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,12 +17,12 @@
 <meta property="og:site_name" content="残留清理者">
 <meta property="og:type" content="article">
 <meta property="og:title" content="更新日志 · 残留清理者">
-<meta property="og:description" content="从 1.3.9 到 v1.6.0.270102.1 的全部改动，含 1.6.0 的命令行、便携与局域网批量。">
+<meta property="og:description" content="从 1.3.9 到 v1.6.1.270102.2 的全部改动，含 1.6.0 的命令行、便携与局域网批量。">
 <meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/changelog.html">
 <meta property="og:image" content="https://a13zhy.github.io/ResidualCleaner/app-icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="更新日志 · 残留清理者">
-<meta name="twitter:description" content="从 1.3.9 到 v1.6.0.270102.1 的全部改动，含 1.6.0 的命令行、便携与局域网批量。">
+<meta name="twitter:description" content="从 1.3.9 到 v1.6.1.270102.2 的全部改动，含 1.6.0 的命令行、便携与局域网批量。">
 <meta name="twitter:image" content="https://a13zhy.github.io/ResidualCleaner/app-icon-512.png">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -55,9 +55,9 @@
   <div class="hero-in">
     <p class="eyebrow">CHANGELOG · 22 个版本</p>
     <h1>每一次改动都写在这里</h1>
-    <p class="lead">从 2026-12-11 的第一版到 v1.6.0.270102.1，哪一版修了闪退、哪一版加了命令行、哪一版还有没解决的问题，都按时间倒着排。内容取自仓库的 RELEASE_NOTES.md，随发版同步。</p>
+    <p class="lead">从 2026-12-11 的第一版到 v1.6.1.270102.2，哪一版修了闪退、哪一版加了命令行、哪一版还有没解决的问题，都按时间倒着排。内容取自仓库的 RELEASE_NOTES.md，随发版同步。</p>
     <div class="hero-meta">
-      <span class="chip">当前 <b>v1.6.0.270102.1</b></span>
+      <span class="chip">当前 <b>v1.6.1.270102.2</b></span>
       <span class="chip">共 <b>22</b> 个版本</span>
       <span class="chip">最新发布 <b>2027-01-02</b></span>
     </div>
@@ -85,7 +85,26 @@
     <h2 id="top-list">近期版本</h2>
     <div class="tl" id="latestList">
   <div class="year-sep">2027</div>
-  <article class="tl-item is-latest" id="v1.6.0.270102.1">
+  <article class="tl-item is-latest" id="v1.6.1.270102.2">
+    <div class="tl-head">
+      <span class="tl-ver">v1.6.1.270102.2</span>
+      <span class="tl-date">2027-01-02</span>
+      <span class="tl-badge">最新版</span>
+    </div>
+    <p class="tl-title">界面按品牌分家，卸载升级成真根除</p>
+    <div class="tl-body"><p>主页被越堆越多的卡片挤得又长又乱，卸载也只删文件：360 的防护服务往那儿一坐，目录永远「无法访问」。这一版把界面改成「一个品牌一格、图标就是按钮」，并把卸载做成拆自保护、系统级删除、开机补删的完整链路。</p></div>
+    <div class="tl-body"><ul>
+      <li><strong>主页品牌墙</strong>：360 系 / 鲁大师·驱动精灵 / 2345 系 / 腾讯系 / 金山系 五格，用各家真 logo 当按钮，格子下面写「已装 N 款」，第六格是蓝底的「一键根除」。鲁大师的白色字标垫了蓝底 <code>#1450D8</code>。</li>
+      <li><strong>点图标进分区清单</strong>：五家各一份，不再混排；原来三套重复的品牌面板合并成一套，后续加品牌不用复制 XAML。空分区给空状态提示。</li>
+      <li><strong>先断电再动手</strong>：卸载前按本次要卸的品牌停掉并删除对应防护服务、驱动与受保护进程，只动这一家，不会顺手停别人家的服务。</li>
+      <li><strong>系统级删除</strong>：取 TrustedInstaller 令牌，以系统身份接管所有权后删除，绕开「当前用户没有权限访问」。删不掉的项目登记为 SYSTEM 计划任务 + RunOnce + PendingFileRenameOperations，下次开机补删，删净后自动注销。</li>
+      <li><strong>深度根除本区残留</strong>：品牌页新增按钮，按特征词清扫服务与驱动、计划任务、卸载注册表项、厂商注册表枝、开机启动项、安装/数据目录、桌面与开始菜单快捷方式，一次报出删了几处。</li>
+      <li><strong>不误伤在用软件</strong>：卸载项指向的安装目录仍在、或目录属于已安装产品时自动跳过并写日志；腾讯、金山只认产品级名字，不碰微信与 WPS。浏览器、压缩这类正常软件已移出结束名单。</li>
+      <li><strong>命令行批量根除</strong>：<code>ResidualCleaner.exe --purge-brand=360,lds</code>，不建窗口，适合脚本、局域网批处理与 U 盘逐台跑。</li>
+    </ul></div>
+    <div class="tl-links"><a href="https://a13zhy.github.io/ResidualCleaner/doc-cli.html">命令行文档</a><a href="https://github.com/a13zhy/ResidualCleaner/releases/tag/v1.6.1.270102.2" target="_blank" rel="noopener">Release 附件</a><a href="https://github.com/a13zhy/ResidualCleaner/commits/main" target="_blank" rel="noopener">对应提交</a></div>
+  </article>
+  <article class="tl-item" id="v1.6.0.270102.1">
     <div class="tl-head">
       <span class="tl-ver">v1.6.0.270102.1</span>
       <span class="tl-date">2027-01-02</span>
