@@ -7,10 +7,10 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.6.0.1</Version>
+    <Version>1.6.0.2</Version>
     <Company>a13zhy</Company>
     <Product>残留清理者 · 命令行</Product>
-    <InformationalVersion>1.6.0.270101.1</InformationalVersion>
+    <InformationalVersion>1.6.0.270102.1</InformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>

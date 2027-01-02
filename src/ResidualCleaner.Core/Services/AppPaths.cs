@@ -1,4 +1,5 @@
 using System.IO;
+using System.Reflection;
 
 namespace ResidualCleaner.Core.Services;
 
@@ -6,8 +7,39 @@ public static class AppPaths
 {
     public static string AppName { get; } = "残留清理者";
     public static string AppNameEn { get; } = "ResidualCleaner";
-    public static string AppVersion { get; } = "1.6.0.270101.1";
+
+    /// <summary>
+    /// 版本号以入口程序集（rc.exe / 宿主）的 InformationalVersion 为准，避免再出现「打了新版本、程序仍自称旧版本」。
+    /// 取不到时逐级回退到本程序集、FileVersion、AssemblyVersion。
+    /// </summary>
+    public static string AppVersion { get; } = ResolveVersion();
+
     public static string Tagline { get; } = "Windows 深度卸载与残留清理";
+
+    private static string ResolveVersion()
+    {
+        try
+        {
+            var asm = Assembly.GetEntryAssembly() ?? typeof(AppPaths).Assembly;
+            var info = asm.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+            if (!string.IsNullOrWhiteSpace(info))
+            {
+                var plus = info.IndexOf('+');
+                if (plus > 0) info = info[..plus];
+                info = info.Trim().TrimStart('v', 'V');
+                if (info.Length > 0) return info;
+            }
+            var file = asm.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+            if (!string.IsNullOrWhiteSpace(file)) return file!;
+            var ver = asm.GetName().Version;
+            if (ver != null) return ver.ToString();
+        }
+        catch
+        {
+            // 读不到程序集信息不阻断运行
+        }
+        return "0.0.0.0";
+    }
 
     public static string ProgramFiles { get; } = Environment.GetEnvironmentVariable("ProgramFiles") ?? @"C:\Program Files";
     public static string ProgramFilesX86 { get; } = Environment.GetEnvironmentVariable("ProgramFiles(x86)") ?? @"C:\Program Files (x86)";
